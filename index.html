@@ -5,21 +5,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Join</title>
+
+    <script src="./scripts/include.js"></script>
+    <script src="script.js"></script>
 </head>
 
-<body>
+<body onload="init()">
+    <div data-include="html/components/sidebar.html"></div>
 
-    <body>
-        <div data-include="html/components/sidebar.html"></div>
+    <div class="content-wrapper">
+        <div data-include="html/components/header.html"></div>
 
-        <div class="content-wrapper">
-            <div data-include="html/components/header.html"></div>
+        <main class="main-content">
 
-            <main class="main-content">
+        </main>
+    </div>
 
-            </main>
-        </div>
-    </body>
 </body>
 
 </html>
