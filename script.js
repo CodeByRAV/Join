@@ -26,7 +26,7 @@ function toggleUserMenu() {
  * @param {string} path - The database path to read from, e.g. "/tasks".
  * @returns {Promise<*>} The parsed JSON data at the given path, or `null` if no data exists there.
  */
-async function getDataFromDatabase(path) {
+async function getDataFromDatabase(path="") {
   let response = await fetch(BASE_URL + path + ".json");
   let responseToJson = await response.json();
   return responseToJson;
@@ -44,7 +44,7 @@ async function getDataFromDatabase(path) {
 async function postDataToDatabase(path="", data) {
   let response = await fetch(BASE_URL + path + ".json", {
     headers: {
-      "Content-Type": "application/json"
+      "Content-Type": "application/json",
     },
     method: "POST",
     body: JSON.stringify(data),
@@ -61,10 +61,10 @@ async function postDataToDatabase(path="", data) {
  * @param {Object} data - The complete new data of the entry.
  * @returns {Promise<void>} Resolves when the request has finished.
  */
-async function putDataToDatabase(path = "", data) {
+async function putDataToDatabase(path="", data) {
   let response = await fetch(BASE_URL + path + ".json", {
     headers: {
-      "Content-Type": "application/json"
+      "Content-Type": "application/json",
     },
     method: "PUT",
     body: JSON.stringify(data),
@@ -81,7 +81,7 @@ async function putDataToDatabase(path = "", data) {
  */
 async function deleteDataFromDatabase(path="") {
   let response = await fetch(BASE_URL + path + ".json", {
-    method: "DELETE"
+    method: "DELETE",
   });
 }
 
@@ -93,25 +93,64 @@ async function deleteDataFromDatabase(path="") {
  * @param {string} path - The database path to read from, e.g. "/contacts".
  * @returns {Promise<Object[]>} All entries with their Firebase `id`, or an empty array if there is no data.
  */
-async function getDatabaseElementsWithFirebaseIdAsArray(path) {
+async function getDatabaseElementsWithFirebaseIdsAsArray(path) {
   let data = await getDataFromDatabase(path);
   let array = Object.entries(data || {}).map(([id, data]) => ({ id, ...data }));
   return array;
 }
 
 /**
- * Updates an existing task in the database: removes the local `id` and writes
- * the remaining data with PUT to the path built from `path` and the task's `id`.
- * Only for tasks that already exist in the database and therefore have an `id`.
- * The request is started but not awaited.
+ * Loads all tasks at the given path and converts them into the local format.
+ * `subtasks` and `assignedTo` are stored as JSON strings and are parsed into arrays;
+ * fields that Firebase did not store (empty or `null`) are set to default values,
+ * so that every task has all fields.
+ *
+ * @async
+ * @param {string} path - The database path of the tasks, e.g. "/tasks".
+ * @returns {Promise<Object[]>} All tasks with their Firebase `id`, `subtasks` and `assignedTo` as arrays
+ *   and `priority` set to `null` if no priority was stored.
+ */
+async function getTasksFromDatabaseAsArray(path) {
+  let array = await getDatabaseElementsWithFirebaseIdsAsArray(path);
+  for (let taskindex = 0; taskindex < array.length; taskindex++) {
+    array[taskindex].subtasks = array[taskindex].subtasks === undefined ? [] : JSON.parse(array[taskindex].subtasks);
+    array[taskindex].assignedTo = array[taskindex].assignedTo === undefined ? [] : JSON.parse(array[taskindex].assignedTo);
+    array[taskindex].priority = array[taskindex].priority === undefined ? [] : null;
+  }
+  return array;
+}
+
+/**
+ * Converts a task into the database format and updates it in the database:
+ * `subtasks` and `assignedTo` are turned into JSON strings, then the task is
+ * written with `updateEntryInDatabase`.
+ * Note: the given task object itself is changed, so afterwards its `subtasks`
+ * and `assignedTo` are strings, also in the local `tasks` array.
+ * The update is started but not awaited.
  *
  * @param {string} path - The parent path including a trailing slash, e.g. "/tasks/".
  * @param {Object} task - The local task including its Firebase `id`.
  * @returns {void}
  */
-async function prepareDataForPutDataToDatabase(path, task) {
-  const { id, ...taskData } = task;
-  await putDataToDatabase(path + id, taskData);
+function prepareTaskForUpdateInDatabase(path, task) {
+  task.subtasks = JSON.stringify(task.subtasks);
+  task.assignedTo = JSON.stringify(task.assignedTo);
+  updateEntryInDatabase(path, task);
+}
+
+/**
+ * Updates an existing task in the database: removes the local `id` and writes
+ * the remaining data with PUT to the path built from `path` and the task's `id`.
+ * Only for tasks that already exist in the database and therefore have an `id`.
+ *
+ * @async
+ * @param {string} path - The parent path including a trailing slash, e.g. "/tasks/".
+ * @param {Object} task - The local task including its Firebase `id`.
+ * @returns {Promise<void>} Resolves when the task has been written.
+ */
+async function updateEntryInDatabase(path, entry) {
+  const { id, ...entryData } = entry;
+  await putDataToDatabase(path + id, entryData);
 }
 
 /**
@@ -122,6 +161,14 @@ async function prepareDataForPutDataToDatabase(path, task) {
  * @returns {Promise<void>} Resolves when both arrays have been filled.
  */
 async function loadBoardDataFromDatabase() {
-  contacts = await getDatabaseElementsWithFirebaseIdAsArray("/contacts");
-  tasks = await getDatabaseElementsWithFirebaseIdAsArray("/tasks");
+  contacts = await getDatabaseElementsWithFirebaseIdsAsArray("/contacts");
+  users = await getDatabaseElementsWithFirebaseIdsAsArray("/users");
+  tasks = await getTasksFromDatabaseAsArray("/tasks");
+  log();
+}
+
+function log() {
+  console.log(contacts);
+  console.log(tasks);
+  console.log(users);
 }
