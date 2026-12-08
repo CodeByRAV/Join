@@ -1,7 +1,7 @@
 async function init() {
-  // await includeHTML();
-  // setActiveNavLink();
-  // initHeaderEvents();
+  await includeHTML();
+  setActiveNavLink();
+  initHeaderEvents();
   await loadBoardDataFromDatabase();
 }
 
@@ -34,7 +34,6 @@ async function getDataFromDatabase(path="") {
 
 /**
  * Adds a new entry under the given path in the Database.
- * Firebase generates a unique ID for the new entry.
  *
  * @async
  * @param {string} [path=""] - The database path to add the entry to, e.g. "/tasks".
@@ -53,11 +52,10 @@ async function postDataToDatabase(path="", data) {
 }
 
 /**
- * Updates an existing entry at the given path in the Database
- * by completely replacing its data.
+ * Updates an existing entry at the given path in the Database.
+ * 
  * @async
  * @param {string} [path=""] - The path of the existing entry, e.g. "/tasks/-P8Bv2SKnK5w4bKT4unx".
- *   An empty path targets the database root and overwrites the whole database.
  * @param {Object} data - The complete new data of the entry.
  * @returns {Promise<void>} Resolves when the request has finished.
  */
@@ -75,8 +73,7 @@ async function putDataToDatabase(path="", data) {
  * Deletes the data at the given path from the Database.
  *
  * @async
- * @param {string} [path=""] - The database path to delete, e.g. "/tasks/-P8Bv2SKnK5w4bKT4unx".
- *   An empty path targets the database root and deletes the whole database.
+ * @param {string} [path=""] - The database path to delete an entry, e.g. "/tasks/-P8Bv2SKnK5w4bKT4unx".
  * @returns {Promise<void>} Resolves when the request has finished.
  */
 async function deleteDataFromDatabase(path="") {
@@ -101,56 +98,129 @@ async function getDatabaseElementsWithFirebaseIdsAsArray(path) {
 
 /**
  * Loads all tasks at the given path and converts them into the local format.
- * `subtasks` and `assignedTo` are stored as JSON strings and are parsed into arrays;
- * fields that Firebase did not store (empty or `null`) are set to default values,
- * so that every task has all fields.
+ * Add a placeholder for unset elements.
  *
  * @async
  * @param {string} path - The database path of the tasks, e.g. "/tasks".
- * @returns {Promise<Object[]>} All tasks with their Firebase `id`, `subtasks` and `assignedTo` as arrays
- *   and `priority` set to `null` if no priority was stored.
+ * @returns {Promise<Object[]>} All tasks with their Firebase `id`
  */
 async function getTasksFromDatabaseAsArray(path) {
   let array = await getDatabaseElementsWithFirebaseIdsAsArray(path);
   for (let taskindex = 0; taskindex < array.length; taskindex++) {
+    array[taskindex].description = array[taskindex].description === undefined ? null : array[taskindex].description;
     array[taskindex].subtasks = array[taskindex].subtasks === undefined ? [] : JSON.parse(array[taskindex].subtasks);
     array[taskindex].assignedTo = array[taskindex].assignedTo === undefined ? [] : JSON.parse(array[taskindex].assignedTo);
-    array[taskindex].priority = array[taskindex].priority === undefined ? [] : null;
+    array[taskindex].priority = array[taskindex].priority === undefined ? null : array[taskindex].priority;
   }
   return array;
 }
 
 /**
- * Converts a task into the database format and updates it in the database:
- * `subtasks` and `assignedTo` are turned into JSON strings, then the task is
- * written with `updateEntryInDatabase`.
- * Note: the given task object itself is changed, so afterwards its `subtasks`
- * and `assignedTo` are strings, also in the local `tasks` array.
- * The update is started but not awaited.
- *
- * @param {string} path - The parent path including a trailing slash, e.g. "/tasks/".
- * @param {Object} task - The local task including its Firebase `id`.
- * @returns {void}
+ * Create the path to the target entry.
+ * 
+ * @param {string} tablename - name of the targettable in the database. 
+ * @param {string} id - Id of the target entry.
+ * @returns {string} The path to the entry, e.g. "/tasks/-P8Bv2SKnK5w4bKT4unx".
  */
-function prepareTaskForUpdateInDatabase(path, task) {
-  task.subtasks = JSON.stringify(task.subtasks);
-  task.assignedTo = JSON.stringify(task.assignedTo);
-  updateEntryInDatabase(path, task);
+function createPathForDataManipulation(tablename, id) {
+  return `/${tablename}/${id}`;
 }
 
 /**
- * Updates an existing task in the database: removes the local `id` and writes
- * the remaining data with PUT to the path built from `path` and the task's `id`.
- * Only for tasks that already exist in the database and therefore have an `id`.
+ * Delete entry from database and from the local array.
  *
  * @async
- * @param {string} path - The parent path including a trailing slash, e.g. "/tasks/".
- * @param {Object} task - The local task including its Firebase `id`.
- * @returns {Promise<void>} Resolves when the task has been written.
+ * @param {string} tablename - name of the targettable in the database.
+ * @param {Object[]} arrayname - The local array to remove the entry from, e.g. `contacts`.
+ * @param {Object} entry - The entry to delete, including its Firebase `id`.
+ * @returns {Promise<void>} Resolves when the entry has been deleted.
  */
-async function updateEntryInDatabase(path, entry) {
+async function deleteEntryFromDatabase(tablename, arrayname, entry) {
   const { id, ...entryData } = entry;
-  await putDataToDatabase(path + id, entryData);
+  let combinedPath = createPathForDataManipulation(tablename, id);
+  await deleteDataFromDatabase(combinedPath);
+  deleteEntryFromArray(arrayname, id)
+}
+
+/**
+ * Delete entry from local array.
+ *
+ * @param {Object[]} arrayname - The local array to remove the entry from, e.g. `contacts`.
+ * @param {string} entryId - The Firebase `id` of the entry to remove.
+ * @returns {void}
+ */
+function deleteEntryFromArray(arrayname, entryId) {
+  let indexOfElementWithEntryId = arrayname.findIndex(element => element.id === entryId);
+  if (indexOfElementWithEntryId !== -1) {
+    arrayname.splice(indexOfElementWithEntryId, 1);
+  }
+}
+
+/**
+ * Converts a task into the database format and updates it in the database.
+ *
+ * @async
+ * @param {string} tablename - name of the targettable in the database. 
+ * @param {Object} task - The local task including its Firebase `id`.
+ * @returns {Promise<void>} Resolves when the task has been updated.
+ */
+async function updateTaskInDatabase(tablename, task) {
+  let databaseEntry = {...task,
+  "description": (task.description != "") ? task.description : null,
+  "subtasks": (task.subtasks.length != 0) ? JSON.stringify(task.subtasks) : null,
+  "assignedTo":(task.assignedTo.length != 0) ? JSON.stringify(task.assignedTo) : null
+}
+  await updateEntryInDatabase(tablename, databaseEntry);
+}
+
+/**
+ * Updates an existing entry in the database: removes the local `id` and writes
+ * the remaining data with PUT to the path built from `tablename` and the entry's `id`.
+ *
+ * @async
+ * @param {string} tablename - name of the targettable in the database. 
+ * @param {Object} entry - The local entry including its Firebase `id`.
+ * @returns {Promise<void>} Resolves when the entry has been written.
+ */
+async function updateEntryInDatabase(tablename, entry) {
+  const { id, ...entryData } = entry;
+  let combinedPath = createPathForDataManipulation(tablename, id);
+  await putDataToDatabase(combinedPath, entryData);
+}
+
+/**
+ * Adds a new task to the database and to the local array.
+ *
+ * @async
+ * @param {string} tablename - The name of the target collection in the database, e.g. "tasks".
+ * @param {Object[]} array - The local array the new task is added to, e.g. `tasks`.
+ * @param {Object} task - The new task without `id`.
+ * @returns {Promise<void>} Resolves when the task has been stored and added to the array.
+ */
+async function addTaskToDatabase(tablename, array, task) {
+  let databaseEntry = {...task,
+  "description": (task.description != "") ? task.description : null,  
+  "subtasks": (task.subtasks.length != 0) ? JSON.stringify(task.subtasks) : null,
+  "assignedTo": (task.assignedTo.length != 0) ? JSON.stringify(task.assignedTo) : null
+  }
+  let entryId = await postDataToDatabase(tablename, databaseEntry);
+  task.id = entryId.name;
+  array.push(task);
+}
+
+/**
+ * Adds a new entry to the database and to the local array.
+ *
+ * @async
+ * @param {string} tablename - The name of the target collection in the database, e.g. "contacts".
+ * @param {Object[]} array - The local array the new entry is added to, e.g. `contacts`.
+ * @param {Object} entry - The new entry without `id`.
+ * @returns {Promise<void>} Resolves when the entry has been stored and added to the array.
+ */
+async function addDataToDatabase(tablename, array, entry) {
+  let entryId = await postDataToDatabase(tablename, entry);
+  entry.id = entryId.name;
+  array.push(entry);
 }
 
 /**
@@ -162,13 +232,6 @@ async function updateEntryInDatabase(path, entry) {
  */
 async function loadBoardDataFromDatabase() {
   contacts = await getDatabaseElementsWithFirebaseIdsAsArray("/contacts");
-  users = await getDatabaseElementsWithFirebaseIdsAsArray("/users");
   tasks = await getTasksFromDatabaseAsArray("/tasks");
-  log();
 }
 
-function log() {
-  console.log(contacts);
-  console.log(tasks);
-  console.log(users);
-}
