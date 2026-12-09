@@ -1,29 +1,43 @@
 /**
- * Loads all HTML fragments marked with a data-include attribute.
+ * Loads all component files marked with a data-include attribute.
  * @returns {Promise<void>}
  */
 async function includeHTML() {
-  const elements = document.querySelectorAll("[data-include]");
-  for (const element of elements) {
-    if (element instanceof HTMLElement) await loadElement(element);
+  const containers = document.querySelectorAll("[data-include]");
+  for (const container of containers) {
+    if (container instanceof HTMLElement) await loadComponent(container);
   }
 }
 
 /**
- * Fetches an HTML fragment and injects its markup into the target element.
- * @param {HTMLElement} element - Target container with data-include attribute.
+ * Fetches a component file and places its body content into the container.
+ * @param {HTMLElement} container - Element with a data-include path.
  * @returns {Promise<void>}
  */
-async function loadElement(element) {
-  const filePath = element.getAttribute("data-include");
-  if (!filePath) return;
+async function loadComponent(container) {
+  const componentPath = container.getAttribute("data-include");
+  if (!componentPath) return;
   try {
-    const response = await fetch(filePath);
-    if (!response.ok) throw new Error(`Failed to load ${filePath}`);
-    element.innerHTML = await response.text();
+    const response = await fetch(componentPath);
+    if (!response.ok) throw new Error(`Failed to load ${componentPath}`);
+    const componentDocumentHtml = await response.text();
+    container.innerHTML = extractBodyHtml(componentDocumentHtml);
   } catch (error) {
     console.error(error);
   }
+}
+
+/**
+ * Returns the inner markup of the body element of a complete HTML document.
+ * @param {string} componentDocumentHtml - Full HTML text of a component file.
+ * @returns {string}
+ */
+function extractBodyHtml(componentDocumentHtml) {
+  const parsedDocument = new DOMParser().parseFromString(
+    componentDocumentHtml,
+    "text/html",
+  );
+  return parsedDocument.body.innerHTML;
 }
 
 /**
