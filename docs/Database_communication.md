@@ -4,16 +4,26 @@ Alle Daten liegen in der Firebase Realtime Database in drei Bereichen: `users`, 
 
 ## Wichtig vorab
 
-- **Pfad oder Tabellenname:** GET bekommt einen Pfad **mit** Schrägstrich (`"/tasks"`). Alle anderen Funktionen bekommen den Tabellennamen **ohne** Schrägstrich (`"tasks"`).
+- **Tabellenname:** Alle Funktionen bekommen den Tabellennamen **ohne** Schrägstrich, z. B. `"tasks"`.
 - **Die `id`:** Jeder geladene Eintrag hat ein Feld `id`, das ist die Firebase-ID. Ändern und Löschen brauchen diese `id`, deshalb übergebt ihr immer den ganzen Eintrag.
 - **Immer `await`:** Alle Funktionen sind asynchron. Ruft sie mit `await` auf, sonst sind die Daten noch nicht da bzw. noch nicht gespeichert.
+- **Fehler fangen:** Schlägt eine Anfrage fehl, werfen alle Funktionen einen Fehler, und das lokale Array bleibt unverändert. Fangt ihn dort, wo der User etwas auslöst (Klick-Handler, `init`), mit `try/catch` und zeigt eine Meldung an. Kein `console.log`.
+
+```js
+try {
+  await addTaskToDatabase("tasks", tasks, newTask);
+  // Erfolgsmeldung anzeigen
+} catch {
+  // Fehlermeldung anzeigen
+}
+```
 
 ## GET: Daten laden
 
 ```js
-users = await getDatabaseElementsWithFirebaseIdsAsArray("/users");
-contacts = await getDatabaseElementsWithFirebaseIdsAsArray("/contacts");
-tasks = await getTasksFromDatabaseAsArray("/tasks");
+users = await getDatabaseElementsWithFirebaseIdsAsArray("users");
+contacts = await getDatabaseElementsWithFirebaseIdsAsArray("contacts");
+tasks = await getTasksFromDatabaseAsArray("tasks");
 ```
 
 Ergebnis ist ein Array. Jeder Eintrag hat seine Firebase-ID als `id`:
@@ -44,18 +54,26 @@ Firebase erzeugt die ID. Die Funktion schreibt sie in `entry.id` und legt den Ei
 ## PUT: Bestehenden Eintrag ändern
 
 ```js
-contact.phonenumber = "+491709999999";
-await updateEntryInDatabase("contacts", contact);
+let changedContact = { ...contact };
+changedContact.phonenumber = "+491709999999";
+await updateEntryInDatabase("contacts", contacts, changedContact);
 
-task.status = "done";
-await updateTaskInDatabase("tasks", task);
+let changedTask = structuredClone(task);
+changedTask.status = "done";
+await updateTaskInDatabase("tasks", tasks, changedTask);
 ```
 
-Parameter: `(tablename, entry)`
+Parameter: `(tablename, array, entry)`
 
-- `entry`: der **vollständige** Eintrag inklusive `id`, z. B. direkt aus dem `contacts`-Array
+- `array`: das lokale Array, in dem der Eintrag ersetzt wird. **Ohne Anführungszeichen** übergeben (`contacts`, nicht `"contacts"`).
+- `entry`: eine **Kopie** des vollständigen Eintrags inklusive `id`, mit euren Änderungen
 
-PUT ersetzt den ganzen Eintrag in der Datenbank. Fehlt ein Feld im übergebenen Objekt, ist es danach auch in der Datenbank weg. Ändert deshalb das geladene Objekt und übergebt es komplett.
+**Immer eine Kopie ändern, nie das Objekt aus dem Array.** Das Objekt aus dem Array ist kein Duplikat, sondern derselbe Eintrag. Ändert ihr es direkt, ist das Array schon geändert, bevor gespeichert wurde. Schlägt das Speichern fehl, weichen Array und Datenbank voneinander ab. Die Funktionen übernehmen eure Kopie erst nach erfolgreichem Speichern ins Array.
+
+- Kontakte und User: `{ ...contact }` reicht.
+- Tasks: `structuredClone(task)` verwenden. `{ ...task }` kopiert `subtasks` und `assignedTo` nicht mit, Änderungen daran würden sonst trotzdem das Original im Array ändern.
+
+PUT ersetzt den ganzen Eintrag in der Datenbank. Fehlt ein Feld im übergebenen Objekt, ist es danach auch in der Datenbank weg. Kopiert deshalb immer den ganzen Eintrag und ändert nur die Felder, die sich ändern sollen.
 
 PUT nur für Einträge verwenden, die es schon gibt. Neue Einträge immer mit POST anlegen, damit Firebase die ID vergibt.
 
