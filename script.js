@@ -2,6 +2,7 @@ async function init() {
   await includeHTML();
   setActiveNavLink();
   initHeaderEvents();
+  await loadBoardDataFromDatabase();
 }
 
 function initHeaderEvents() {
@@ -17,3 +18,5 @@ function toggleUserMenu() {
     menu.classList.toggle("d-none");
   }
 }
+
+
