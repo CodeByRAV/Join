@@ -18,8 +18,7 @@
         <p>Kanban Project Management Tool</p>
     </div>
     <div class="header-actions">
-        <button class="help"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"
-                xmlns="http://www.w3.org/2000/svg">
+        <button class="help"><svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <mask id="mask0_525336_4379" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="32"
                     height="32">
                     <rect width="32" height="32" fill="#D9D9D9" />
@@ -30,6 +29,14 @@
                         fill="#686868" />
                 </g>
             </svg></button>
-        <button class="user-icon"></button>
+        <div class="user-menu-wrapper">
+            <button id="user-btn" class="user-icon">G</button>
+            <nav id="user-dropdown" class="user-dropdown d-none">
+                <a href="help.html" class="mobile-only">Help</a>
+                <a href="legal-notice.html">Legal Notice</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <button id="logout-btn" type="button">Log out</button>
+            </nav>
+        </div>
     </div>
 </header>
