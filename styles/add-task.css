@@ -1,14 +1,14 @@
 label,
 input {
     display: flex;
-    width: 400px;
+    border-radius: 10px;
+    border-width: 1px;
+    width: 200px;
     padding: 10px;
 }
 
-.separator {
-    border: 1px solid #ccc;
-    align-self: stretch;
-    border-radius: 5px;
+input {
+    margin-bottom: 12px;
 }
 
 form {
@@ -16,10 +16,11 @@ form {
     align-items: center;
     justify-content: center;
 }
+
 .form-container {
     width: 100%;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: space-evenly;
 }
-
