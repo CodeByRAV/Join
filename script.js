@@ -42,7 +42,7 @@ function toggleUserMenu(event) {
   event.stopPropagation();
   const menu = document.getElementById("user-dropdown");
   if (menu) {
-    menu.classList.toggle("d-none");
+    menu.classList.toggle("display-none");
   }
 }
 
@@ -60,7 +60,7 @@ function closeMenuOnOutsideClick(event) {
     event.target instanceof Node &&
     !wrapper.contains(event.target)
   ) {
-    menu.classList.add("d-none");
+    menu.classList.add("display-none");
   }
 }
 

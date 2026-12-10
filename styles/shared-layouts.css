@@ -1,5 +1,5 @@
-.d-none {
-    display: none;
+.display-none {
+    display: none !important;
 }
 
 .content-wrapper {
@@ -30,7 +30,7 @@
 }
 
 .header-title p {
-    margin: 0;
+    margin-left: clamp(64px, 8vw, 116px);
 
     font-size: clamp(16px, 1.4vw, 20px);
     color: #000000;
@@ -50,9 +50,20 @@
     width: 32px;
     height: 32px;
 
+    padding: 0;
+
+    background-color: transparent;
+
     border-radius: 50%;
     border: none;
+
     transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.help svg {
+    display: block;
+    width: 28px;
+    height: 28px;
 }
 
 .help:hover {
@@ -166,7 +177,16 @@
 
 .sidebar-logo {
     flex-shrink: 0;
-    margin-bottom: 24px;
+    margin-bottom: clamp(64px, 8vw, 116px);
+}
+
+.sidebar-logo svg {
+    display: block;
+
+    width: clamp(64px, 15vw, 100px);
+    height: auto;
+
+    margin: 0 auto;
 }
 
 .sidebar-nav {
@@ -214,7 +234,9 @@
 
     width: 100%;
 
+    margin-top: auto;
     padding-left: clamp(28px, 4vw, 52px);
+    padding-bottom: 16px;
 }
 
 .sidebar-legal a {
@@ -273,6 +295,8 @@
         height: 80px;
 
         padding: 4px 8px;
+
+        overflow: hidden;
     }
 
     .sidebar-logo,
