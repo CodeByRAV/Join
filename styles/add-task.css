@@ -2,19 +2,27 @@ label,
 input {
     display: flex;
     border-radius: 10px;
-    border-width: 1px;
-    width: 200px;
-    padding: 10px;
+    width: 250px;
+}
+
+label {
+    margin-bottom: 5px;
 }
 
 input {
-    margin-bottom: 12px;
+    padding: 4px 22px;
+    margin-bottom: 24px;
+    outline-color: black;
+    border-style: solid;
+    border-width: 1.5px;
+    border-color:gray;
 }
 
 form {
     display: flex;
     align-items: center;
     justify-content: center;
+    
 }
 
 .form-container {
@@ -23,4 +31,10 @@ form {
     flex-direction: column;
     align-items: center;
     justify-content: space-evenly;
+}
+
+.calendar-icon {
+background:url(../Content/images/user.png) right 10px center no-repeat;
+padding-right:40px;
+background-size: 20px;
 }

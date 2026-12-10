@@ -7,7 +7,8 @@
     <title>Join</title>
     <link rel="stylesheet" href="../style.css">
     <link rel="stylesheet" href="../styles/add-task.css">
-    <link rel="stylesheet" hred="../styles/add-task-media.css">
+    <link rel="stylesheet" href="../styles/add-task-media.css">
+    <link rel="stylesheet" href="../styles/font.css">
 
     <script src="../scripts/include.js"></script>
     <script src="../scripts/add-task.js"></script>
@@ -30,7 +31,7 @@
                         required>
 
                     <label for="task-due-date">Due date<span class="required">*</span></label>
-                    <input type="text" placeholder="Enter a due date" id="task-due-date" name="task-due-date" required>
+                    <input class="calendar-icon" type="text" placeholder="dd/mm/yyyy" id="task-due-date" name="task-due-date" required>
                 </div>
                 <div class="separator">
                 </div>
@@ -49,6 +50,7 @@
                     <label for="task-subtasks">Subtasks</label>
                     <input type="text" id="task-subtasks" placeholder="Add a new subtask" name="task-subtasks">
                 </div>
+            </div>
         </form>
     </main>
 </body>
