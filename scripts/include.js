@@ -5,7 +5,9 @@
 async function includeHTML() {
   const containers = document.querySelectorAll("[data-include]");
   for (const container of containers) {
-    if (container instanceof HTMLElement) await loadComponent(container);
+    if (container instanceof HTMLElement) {
+      await loadComponent(container).catch(showComponentError(container));
+    }
   }
 }
 
@@ -17,14 +19,12 @@ async function includeHTML() {
 async function loadComponent(container) {
   const componentPath = container.getAttribute("data-include");
   if (!componentPath) return;
-  try {
-    const response = await fetch(componentPath);
-    if (!response.ok) throw new Error(`Failed to load ${componentPath}`);
-    const componentDocumentHtml = await response.text();
-    container.innerHTML = extractBodyHtml(componentDocumentHtml);
-  } catch (error) {
-    console.error(error);
+  const response = await fetch(componentPath);
+  if (!response.ok) {
+    throw new Error(`Failed to load ${componentPath}: ${response.status}`);
   }
+  const componentDocumentHtml = await response.text();
+  container.innerHTML = extractBodyHtml(componentDocumentHtml);
 }
 
 /**
@@ -64,4 +64,16 @@ function toggleActiveClass(link, currentPage) {
   if (link.getAttribute("href") === currentPage) {
     link.classList.add("active");
   }
+}
+
+/**
+ * Creates an error handler that shows a message inside the failing container.
+ * @param {HTMLElement} container - Element whose component failed to load.
+ * @returns {(error: unknown) => void}
+ */
+function showComponentError(container) {
+  return (error) => {
+    const message = error instanceof Error ? error.message : String(error);
+    container.textContent = message;
+  };
 }

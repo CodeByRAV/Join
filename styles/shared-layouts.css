@@ -72,6 +72,10 @@
     transform: scale(1.05);
 }
 
+.mobile-only {
+    display: none;
+}
+
 /* User Button & Dropdown */
 .user-menu-wrapper {
     position: relative;
@@ -279,7 +283,7 @@
         display: none;
     }
 
-    .dropdown-help {
+    .mobile-only {
         display: block;
     }
 
