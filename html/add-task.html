@@ -68,8 +68,8 @@
                     </div>
                     <label for="category-selection">Category<span class="required">*</span></label>
                     <div class="dropdown">
-                        <button type="button" id="category-selection"
-                            onclick="toggleDropdown('category-content')" required>Select task category</button>
+                        <button type="button" id="category-selection" onclick="toggleDropdown('category-content')"
+                            required>Select task category</button>
                         <div class="content d-none" id="category-content">
                             <a href="#">Technical Task</a>
                             <a href="#">User Story</a>
@@ -78,6 +78,8 @@
                     <label for="task-subtasks">Subtasks</label>
                     <input type="text" id="task-subtasks" placeholder="Add a new subtask" name="task-subtasks">
                 </div>
+                <input type='reset' value='Reset' name='reset' onclick="return resetForm(this.form);">
+                <button>Create Task<img src=""></button>
             </div>
         </form>
     </main>
