@@ -57,7 +57,9 @@
     border-radius: 50%;
     border: none;
 
-    transition: transform 0.15s ease, background-color 0.15s ease;
+    cursor: pointer;
+
+    transition: transform 0.15s ease;
 }
 
 .help svg {
@@ -67,9 +69,7 @@
 }
 
 .help:hover {
-    background-color: #efefef;
-
-    transform: scale(1.05);
+    transform: scale(1.2);
 }
 
 .mobile-only {
@@ -254,11 +254,6 @@
 .sidebar-legal a:hover,
 .sidebar-legal a.active {
     color: #29abe2;
-}
-
-.main-content {
-    flex: 1;
-    padding: clamp(16px, 3vw, 40px);
 }
 
 /* Mobile Layout */

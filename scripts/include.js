@@ -28,6 +28,18 @@ async function loadComponent(container) {
 }
 
 /**
+ * Creates an error handler that shows a message inside the failing container.
+ * @param {HTMLElement} container - Element whose component failed to load.
+ * @returns {(error: unknown) => void}
+ */
+function showComponentError(container) {
+  return (error) => {
+    const message = error instanceof Error ? error.message : String(error);
+    container.textContent = message;
+  };
+}
+
+/**
  * Returns the inner markup of the body element of a complete HTML document.
  * @param {string} componentDocumentHtml - Full HTML text of a component file.
  * @returns {string}
@@ -64,16 +76,4 @@ function toggleActiveClass(link, currentPage) {
   if (link.getAttribute("href") === currentPage) {
     link.classList.add("active");
   }
-}
-
-/**
- * Creates an error handler that shows a message inside the failing container.
- * @param {HTMLElement} container - Element whose component failed to load.
- * @returns {(error: unknown) => void}
- */
-function showComponentError(container) {
-  return (error) => {
-    const message = error instanceof Error ? error.message : String(error);
-    container.textContent = message;
-  };
 }
