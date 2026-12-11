@@ -11,7 +11,7 @@ label {
 
 input {
     padding: 4px 22px;
-    margin-bottom: 24px;
+    margin-bottom: 24px;    
     outline-color: black;
     border-style: solid;
     border-width: 1.5px;
@@ -38,3 +38,55 @@ background:url(../Content/images/user.png) right 10px center no-repeat;
 padding-right:40px;
 background-size: 20px;
 }
+
+.button-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.prio-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 10px;
+    background-color: white;
+    box-shadow: 0 0 4px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+}
+
+.prio-btn img {
+    width: 20px;
+    height: 20px;
+}
+
+.prio-btn .icon-active {
+    display: none;
+}
+
+.prio-btn.active .icon-normal {
+    display: none;
+}
+
+.prio-btn.active .icon-active {
+    display: block;
+}
+
+.prio-btn.active {
+    color: white;
+}
+
+.prio-urgent.active {
+    background-color: #ff3d00;
+}
+
+.prio-medium.active {
+    background-color: #ffa800;
+}
+
+.prio-low.active {
+    background-color: #7ae229;
+}
+

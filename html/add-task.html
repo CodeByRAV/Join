@@ -31,10 +31,30 @@
                         required>
 
                     <label for="task-due-date">Due date<span class="required">*</span></label>
-                    <input class="calendar-icon" type="text" placeholder="dd/mm/yyyy" id="task-due-date" name="task-due-date" required>
+                    <input class="calendar-icon" type="text" placeholder="dd/mm/yyyy" id="task-due-date"
+                        name="task-due-date" required>
                 </div>
                 <div class="separator">
                 </div>
+                <div class="button-row" role="group" aria-labelledby="priority-label">
+                    <label id="priority-label">Priority</label>
+                    <button type="button" class="prio-btn prio-urgent" onclick="selectPriority(this)">
+                        Urgent
+                        <img class="icon-normal" src="../assets/icons/prio-urgent.svg" alt="">
+                        <img class="icon-active" src="../assets/icons/prio-urgent-white.svg" alt="">
+                    </button>
+                    <button type="button" class="prio-btn prio-medium" onclick="selectPriority(this)">
+                        Medium
+                        <img class="icon-normal" src="../assets/icons/prio-medium.svg" alt="">
+                        <img class="icon-active" src="../assets/icons/prio-medium-white.svg" alt="">
+                    </button>
+                    <button type="button" class="prio-btn prio-low" onclick="selectPriority(this)">
+                        Low
+                        <img class="icon-normal" src="../assets/icons/prio-low.svg" alt="">
+                        <img class="icon-active" src="../assets/icons/prio-low-white.svg" alt="">
+                    </button>
+                </div>
+                
                 <div>
                     <label for="assigned-to">Assigned to</label>
                     <button type="button" id="assigned-to-dropdown">Select a user</button>
