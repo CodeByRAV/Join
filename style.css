@@ -4,3 +4,7 @@
 .required {
     color: red;
 }
+
+.d-none {
+    display: none;
+}

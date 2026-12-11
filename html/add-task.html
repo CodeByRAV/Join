@@ -36,7 +36,7 @@
                 </div>
                 <div class="separator">
                 </div>
-                <div role="group" aria-labelledby="priority-label">
+                <div class="button-group" role="group" aria-labelledby="priority-label">
                     <label id="priority-label">Priority</label>
                     <div class="button-row">
                         <button type="button" class="prio-btn prio-urgent" onclick="selectPriority(this)">
@@ -63,8 +63,8 @@
                     <input type="dropdown" id="assigned-to" name="assigned-to">
 
                     <div class="dropdown">
-                        <button type="button" id="category-selection">Select task category</button>
-                        <div class="content">
+                        <button type="button" id="category-selection" onclick="toggleDropdown('category-content')">Select task category</button>
+                        <div class="content d-none" id="category-content">
                             <a href="#">Technical Task</a>
                             <a href="#">User Story</a>
                         </div>

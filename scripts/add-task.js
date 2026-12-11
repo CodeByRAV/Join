@@ -10,3 +10,13 @@ function selectPriority(button) {
     document.querySelectorAll('.prio-btn').forEach(btn => btn.classList.remove('active'));
     button.classList.add('active');
 }
+
+/**
+ * When an onclick has this function, it opens or closes a dropwdown list.
+ * It adds the "d-none" class if the dropdown list is visible and removes it if it is hidden.
+ *
+ * @param {string} id - The id of the dropdown list to open or close.
+ */
+function toggleDropdown(id) {
+    document.getElementById(id).classList.toggle('d-none');
+}
