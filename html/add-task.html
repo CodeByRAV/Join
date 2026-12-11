@@ -27,8 +27,7 @@
                     <input type="text" placeholder="Enter a title" id="task-name" name="task-name" required>
 
                     <label for="task-description">Description</label>
-                    <input type="text" placeholder="Enter a description" id="task-description" name="task-description"
-                        required>
+                    <input type="text" placeholder="Enter a description" id="task-description" name="task-description">
 
                     <label for="task-due-date">Due date<span class="required">*</span></label>
                     <input class="calendar-icon" type="text" placeholder="dd/mm/yyyy" id="task-due-date"
@@ -56,14 +55,21 @@
                         </button>
                     </div>
                 </div>
-                
-                <div>
-                    <label for="assigned-to">Assigned to</label>
-                    <button type="button" id="assigned-to-dropdown">Select a user</button>
-                    <input type="dropdown" id="assigned-to" name="assigned-to">
 
+                <div>
+                    <label for="assigned-to-dropdown">Assigned to</label>
                     <div class="dropdown">
-                        <button type="button" id="category-selection" onclick="toggleDropdown('category-content')">Select task category</button>
+                        <button type="button" id="assigned-to-dropdown"
+                            onclick="toggleDropdown('assign-to-dropdown')">Select task category</button>
+                        <div class="content d-none" id="assigned-to-dropdown">
+                            <a href="#">Technical Task</a>
+                            <a href="#">User Story</a>
+                        </div>
+                    </div>
+                    <label for="category-selection">Category<span class="required">*</span></label>
+                    <div class="dropdown">
+                        <button type="button" id="category-selection"
+                            onclick="toggleDropdown('category-content')" required>Select task category</button>
                         <div class="content d-none" id="category-content">
                             <a href="#">Technical Task</a>
                             <a href="#">User Story</a>
