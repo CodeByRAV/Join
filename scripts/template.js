@@ -14,3 +14,8 @@ function getContactPreview(initials, contact, color) {
                 </div>
             </button>`
 }
+
+function getCreateBtn() {
+    return `<button class="create-btn" onclick="openDialog()"><img src="../assets/icons/person_add.svg"
+            alt="simplified logo of an person with an plus symbol"></button>`
+}

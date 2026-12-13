@@ -17,7 +17,7 @@ async function init() {
   setActiveNavLink();
   initHeaderEvents();
   sortContacts();
-  loadContactList();
+  renderContactList();
 }
 
 function initHeaderEvents() {
@@ -34,25 +34,31 @@ function toggleUserMenu() {
   }
 }
 
-
 function sortContacts() {
   contacts.sort((a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase()));
 }
 
-function loadContactList() {
-  let addedHeaders = []
-  let htmlText = "";
+function renderContactList() {
   let contactList = document.getElementById("mainContent");
+  let htmlText = "";
+  htmlText += getCreateBtn();
+  htmlText += loadContactList();
+  contactList.innerHTML = htmlText;
+}
+
+function loadContactList() {
+  let addedHeaders = [];
+  let htmlText = "";
   for (let contactIndex = 0; contactIndex < contacts.length; contactIndex++) {
-    const contact = contacts[contactIndex]
-    let firstCharacter = contact.name.toUpperCase().slice(0, 1)
-    if (!addedHeaders.includes(firstCharacter)){
+    const contact = contacts[contactIndex];
+    let firstCharacter = contact.name.toUpperCase().slice(0, 1);
+    if (!addedHeaders.includes(firstCharacter)) {
       htmlText += getContactSeparator(firstCharacter);
       addedHeaders.push(firstCharacter);
     }
     htmlText += getContactPreview(getInitials(contact.name), contact, ".blue");
   }
-  contactList.innerHTML = htmlText;
+  return htmlText;
 }
 
 function getInitials(name) {
@@ -63,4 +69,14 @@ function getInitials(name) {
     initials += splittedName[splittedName.length - 1].toUpperCase().slice(0, 1);
   }
   return initials;
+}
+
+function openDialog() {
+  let dialogRef = document.getElementById("contact-dialog");
+  dialogRef.showModal();
+}
+
+function closeDialog() {
+  let dialogRef = document.getElementById("contact-dialog");
+  dialogRef.close();
 }
