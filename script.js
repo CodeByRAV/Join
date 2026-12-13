@@ -42,23 +42,26 @@ function renderContactList() {
   let contactList = document.getElementById("mainContent");
   let htmlText = "";
   htmlText += getCreateBtn();
-  htmlText += loadContactList();
+  htmlText += getContactList();
   contactList.innerHTML = htmlText;
 }
 
-function loadContactList() {
-  let addedHeaders = [];
+function getContactList() {
   let htmlText = "";
-  for (let contactIndex = 0; contactIndex < contacts.length; contactIndex++) {
-    const contact = contacts[contactIndex];
-    let firstCharacter = contact.name.toUpperCase().slice(0, 1);
-    if (!addedHeaders.includes(firstCharacter)) {
+  let previousFirstCharacter = "";
+  for (const contact of contacts) {
+    let firstCharacter = getFirstCharacter(contact.name);
+    if (firstCharacter !== previousFirstCharacter){
       htmlText += getContactSeparator(firstCharacter);
-      addedHeaders.push(firstCharacter);
     }
     htmlText += getContactPreview(getInitials(contact.name), contact, ".blue");
+    previousFirstCharacter = firstCharacter;
   }
   return htmlText;
+}
+
+function getFirstCharacter(string) {
+  return string.toUpperCase().slice(0, 1);
 }
 
 function getInitials(name) {
