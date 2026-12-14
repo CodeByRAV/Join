@@ -5,33 +5,27 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Join</title>
-    <link rel="shortcut icon" href="../assets/icons/main-logo.svg" type="image/x-icon">
+    <link rel="shortcut icon" href="../assets/icons/main-logo.svg" type="image/x-icon">        
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../styles/standards.css">
+    <link rel="stylesheet" href="../styles/shared-layouts.css">
     <link rel="stylesheet" href="../styles/contacts.css">
     <script src="../scripts/include.js"></script>
     <script src="../scripts/template.js"></script>
     <script src="../script.js"></script>
+    <script src="../scripts/contact.js"></script>
 </head>
 
-<body onload="init()">
-    <div data-include="html/components/sidebar.html"></div>
+<body onload="initContacts()">
+    <div data-include="../html/components/sidebar.html"></div>
 
     <div class="content-wrapper">
-        <div data-include="html/components/header.html"></div>
+        <div data-include="../html/components/header.html"></div>
         <main class="main-content" id="mainContent">
-            <h2 class="contact-seprator">A</h2>
-            <div class="contact-preview">
-                <p class="contact-icon">
-                    MM
-                </p>
-                <div class="contact-information">
-                    <p class="contact-name">Max Mayer</p>
-                    <p class="contact-email">maxmaier@mail.com</p>
-                </div>
-            </div>
         </main>
         <dialog class="contact-dialog" id="contact-dialog">
             <section class="top-design">
-                <button class="close-btn" onclick="closeDialog()"><img src="../assets/icons/close.svg" alt="close symbol"></button>
+                <button class="close-btn" onclick="closeDialog('contact-dialog')"><img src="../assets/icons/close.svg" alt="close symbol"></button>
                 <div class="dialog-description">
                     <h3>Add Contact</h3>
                     <p>Tasks are better with a team!</p>

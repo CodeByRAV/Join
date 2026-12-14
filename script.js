@@ -21,8 +21,6 @@ async function init() {
   setActiveNavLink();
   renderUserInitials();
   initHeaderEvents();
-  sortContacts();
-  renderContactList();
 }
 
 /**
@@ -90,32 +88,6 @@ function handleLogout() {
   window.location.href = "index.html";
 }
 
-function sortContacts() {
-  contacts.sort((a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase()));
-}
-
-function renderContactList() {
-  let contactList = document.getElementById("mainContent");
-  let htmlText = "";
-  htmlText += getCreateBtn();
-  htmlText += getContactList();
-  contactList.innerHTML = htmlText;
-}
-
-function getContactList() {
-  let htmlText = "";
-  let previousFirstCharacter = "";
-  for (const contact of contacts) {
-    let firstCharacter = getFirstCharacter(contact.name);
-    if (firstCharacter !== previousFirstCharacter){
-      htmlText += getContactSeparator(firstCharacter);
-    }
-    htmlText += getContactPreview(getInitials(contact.name), contact, ".blue");
-    previousFirstCharacter = firstCharacter;
-  }
-  return htmlText;
-}
-
 function getFirstCharacter(string) {
   return string.toUpperCase().slice(0, 1);
 }
@@ -130,12 +102,12 @@ function getInitials(name) {
   return initials;
 }
 
-function openDialog() {
-  let dialogRef = document.getElementById("contact-dialog");
+function openDialog(elementId) {
+  let dialogRef = document.getElementById(elementId);
   dialogRef.showModal();
 }
 
-function closeDialog() {
-  let dialogRef = document.getElementById("contact-dialog");
+function closeDialog(elementId) {
+  let dialogRef = document.getElementById(elementId);
   dialogRef.close();
 }
