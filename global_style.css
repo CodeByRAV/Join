@@ -1,43 +1,47 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
 
 :root {
-  --color-primary: #2A3647;           
-  --color-primary-hover: #29ABE2;     
-  --color-primary-active: #091931;    
-  --color-bg-main: #F6F7F8;           
-  --color-bg-white: #FFFFFF;          
+  --color-primary: #2A3647;
+  --color-primary-hover: #29ABE2;
+  --color-primary-active: #091931;
+  --color-bg-main: #F6F7F8;
+  --color-bg-white: #FFFFFF;
 
 
-  --color-text-dark: #000000;         
-  --color-text-muted: #A8A8A8;        
-  --color-text-white: #FFFFFF;        
-  --color-border-default: #D1D1D1;    
-  --color-bg-hover-light: #EEEEEE;    
+  --color-text-dark: #000000;
+  --color-text-muted: #A8A8A8;
+  --color-text-white: #FFFFFF;
+  --color-border-default: #D1D1D1;
+  --color-bg-hover-light: #EEEEEE;
 
 
-  --color-error: #FF8190;             
-  --color-urgent: #FF3D00;            
-  --color-medium: #FFA800;            
-  --color-low: #7AE229;               
+  --color-error: #FF8190;
+  --color-urgent: #FF3D00;
+  --color-medium: #FFA800;
+  --color-low: #7AE229;
 
 
-  --color-cat-user-story: #0038FF;    
-  --color-cat-technical: #1FD7C1;     
-  --color-avatar-orange: #FF7A00;     
-  --color-avatar-purple: #9327FF;     
-  --color-avatar-pink: #FC71FF;       
+  --color-cat-user-story: #0038FF;
+  --color-cat-technical: #1FD7C1;
+  --color-avatar-orange: #FF7A00;
+  --color-avatar-purple: #9327FF;
+  --color-avatar-pink: #FC71FF;
+  --color-avatar-teal: #1FD7C1;
+  --color-avatar-yellow: #FFC701;
+  --color-avatar-coral: #FF5EB3;
 
 
   --font-main: 'Inter', sans-serif;
 
 
-  --fs-h1: 61px;                      
-  --fs-h2: 47px;                     
-  --fs-h3: 27px;                     
-  --fs-xl: 21px;                      
-  --fs-lg: 20px;                      
-  --fs-md: 16px;                      
-  --fs-sm: 14px;                     
-  --fs-xs: 12px;                      
+  --fs-h1: 61px;
+  --fs-h2: 47px;
+  --fs-h3: 27px;
+  --fs-xl: 21px;
+  --fs-lg: 20px;
+  --fs-md: 16px;
+  --fs-sm: 14px;
+  --fs-xs: 12px;
 
 
   --space-4: 4px;
@@ -53,17 +57,19 @@
   --sidebar-width: 232px;
   --header-height: 96px;
   --max-content-width: 1440px;
-  --min-viewport-height: 100vh;
+  --min-viewport-height: 100dvh;
   --border-radius-sm: 8px;
   --border-radius-md: 10px;
   --border-radius-lg: 30px;
   --shadow-card: 0px 0px 4px 0px rgba(0, 0, 0, 0.1);
   --shadow-button-hover: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
-  --transition-fast: 100ms ease-in-out; 
+  --transition-fast: 100ms ease-in-out;
 }
 
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0px;
   padding: 0px;
@@ -84,6 +90,14 @@ body {
   max-width: var(--max-content-width);
   min-height: var(--min-viewport-height);
 }
+
+
+.avatar-bg-orange { background-color: var(--color-avatar-orange); }
+.avatar-bg-purple { background-color: var(--color-avatar-purple); }
+.avatar-bg-pink   { background-color: var(--color-avatar-pink); }
+.avatar-bg-teal   { background-color: var(--color-avatar-teal); }
+.avatar-bg-yellow { background-color: var(--color-avatar-yellow); }
+.avatar-bg-coral  { background-color: var(--color-avatar-coral); }
 
 
 .btn {
@@ -149,7 +163,9 @@ body {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
-  width: 422px;
+  width: 100%;
+  min-width: 320px;
+  max-width: 422px;
 }
 
 
