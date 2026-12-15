@@ -3,7 +3,7 @@
 Alle Daten liegen in der Firebase Realtime Database in drei Bereichen: `users`, `contacts` und `tasks`.
 
 ## Wichtig vorab
-- **Datenbearbeitung:** Um Daten an der Datenbank zu ändern sind zwingend die hier aufgeführten Funktionen und nciht deren Unterfunktionen zu verwenden
+- **Datenbearbeitung:** Um Daten an der Datenbank zu ändern sind zwingend die hier aufgeführten Funktionen und nicht deren Unterfunktionen zu verwenden
 - **Tabellenname:** Alle Funktionen bekommen den Tabellennamen **ohne** Schrägstrich, z. B. `"tasks"`.
 - **Die `id`:** Jeder geladene Eintrag hat ein Feld `id`, das ist die Firebase-ID. Ändern und Löschen brauchen diese `id`, deshalb übergebt ihr immer den ganzen Eintrag.
 - **Immer `await`:** Alle Funktionen sind asynchron. Ruft sie mit `await` auf, sonst sind die Daten noch nicht da bzw. noch nicht gespeichert.
