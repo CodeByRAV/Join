@@ -1,6 +1,7 @@
 
 function getContactSeparator(char) {
-    return `<h2 class="contact-separator">${char}</h2>`
+    return `<h2 class="contact-separator">${char}</h2>
+            <hr class="separator-line">`
 }
 
 function getContactPreview(initials, contact, color) {
@@ -17,5 +18,5 @@ function getContactPreview(initials, contact, color) {
 
 function getCreateBtn() {
     return `<button class="create-btn" onclick="openDialog('contact-dialog')"><img src="../assets/icons/person_add.svg"
-            alt="simplified logo of an person with an plus symbol"></button>`
+            alt="add new contact"></button>`
 }

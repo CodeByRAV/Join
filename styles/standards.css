@@ -2,4 +2,52 @@
     box-sizing: border-box;
     margin: 0;
     scroll-behavior: smooth;
+    font-family: 'Inter', 'sans-serif';
+}
+
+button {
+  border: unset;
+  cursor: pointer;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.main-header{
+    position: relative;
+    z-index: 1;
+}
+
+.main-content {
+  --sb-track-color: #ffffff;
+  --sb-thumb-color: #e7e7e7;
+  --sb-size: 12px;
+}
+
+.main-content::-webkit-scrollbar {
+  width: var(--sb-size);
+}
+
+.main-content::-webkit-scrollbar-track {
+  background: var(--sb-track-color);
+  border-radius: 3px;
+}
+
+.main-content::-webkit-scrollbar-thumb {
+  background: var(--sb-thumb-color);
+  border-radius: 3px;
+  border: 4px solid #ffffff;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  .main-content {
+      scrollbar-color: var(--sb-thumb-color)
+                     var(--sb-track-color);
+  }
 }

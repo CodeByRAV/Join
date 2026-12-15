@@ -11,8 +11,9 @@
   --color-text-dark: #000000;
   --color-text-muted: #A8A8A8;
   --color-text-white: #FFFFFF;
+  --color-text-email: #007CEE;
   --color-border-default: #D1D1D1;
-  --color-bg-hover-light: #EEEEEE;
+  --color-bg-hover-light: #eeeeee;
 
 
   --color-error: #FF8190;
@@ -73,6 +74,7 @@
   box-sizing: border-box;
   margin: 0px;
   padding: 0px;
+  scroll-behavior: smooth;
 }
 
 
@@ -202,4 +204,28 @@ body {
   font-size: var(--fs-xs);
   color: var(--color-error);
   min-height: 16px;
+}
+
+.bg-orange {
+    background-color: var(--color-avatar-orange);
+}
+
+.bg-purple {
+    background-color: var(--color-avatar-purple);
+}
+
+.bg-pink {
+    background-color: var(--color-avatar-pink);
+}
+
+.bg-teal {
+    background-color: var(--color-avatar-teal);
+}
+
+.bg-yellow {
+    background-color: var(--color-avatar-yellow);
+}
+
+.bg-coral {
+    background-color: var(--color-avatar-coral);
 }
