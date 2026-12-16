@@ -5,22 +5,49 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Join</title>
-    <script src="./scripts/db.js"></script>
-    <script src="./scripts/include.js"></script>
 
     <link rel="shortcut icon" href="assets/icons/main-logo.svg" type="image/x-icon">
 
+    <link rel="stylesheet" href="global_style.css">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="styles/standards.css">
     <link rel="stylesheet" href="styles/login-signup.css">
 
     <script src="scripts/login-signup.js"></script>
-    <script src="script.js"></script>
 </head>
 
-<body onload="init()">
+<body onload="initAuthentication()">
+    <main class="login-page">
+        <img class="login-logo" src="assets/icons/main-logo.svg" alt="Join logo">
 
+        <section class="login-card">
+            <h1 class="login-title">Log in</h1>
+            <span class="login-title-underline"></span>
 
+            <form class="login-form" id="login-form">
+                <label class="login-input">
+                    <input type="email" name="email" placeholder="Email" required>
+                </label>
+                <label class="login-input">
+                    <input type="password" name="password" placeholder="Password" required>
+                </label>
+
+                <button type="submit" class="login-button login-button-primary">Log in</button>
+                <button type="button" class="login-button login-button-secondary" id="guest-login-btn">Guest Log
+                    in</button>
+            </form>
+        </section>
+
+        <div class="login-switch">
+            <span>Not a Join user?</span>
+            <a href="sign-up.html" class="login-button login-button-small">Sign up</a>
+        </div>
+
+        <footer class="login-legal">
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="legal-notice.html">Legal notice</a>
+        </footer>
+    </main>
 </body>
 
 </html>

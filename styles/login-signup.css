@@ -1,0 +1,101 @@
+.login-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+
+    min-height: 100dvh;
+    padding: 48px 16px 24px;
+    box-sizing: border-box;
+}
+
+.login-logo {
+    width: 64px;
+    height: auto;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 400px;
+    padding: 32px 24px;
+    box-sizing: border-box;
+
+    background-color: #ffffff;
+    border-radius: 30px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.login-title {
+    margin: 0;
+    text-align: center;
+    font-size: 40px;
+    font-weight: 700;
+}
+
+.login-title-underline {
+    display: block;
+    width: 80px;
+    height: 2px;
+    margin: 8px auto 32px;
+    background-color: #29abe2;
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.login-input input {
+    width: 100%;
+    padding: 12px 16px;
+    box-sizing: border-box;
+
+    border: 1px solid #a8a8a8;
+    border-radius: 10px;
+    font-size: 16px;
+}
+
+.login-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.login-button-primary,
+.login-button-small {
+    background-color: #2a3647;
+    color: #ffffff;
+    border: none;
+}
+
+.login-button-secondary {
+    background-color: #ffffff;
+    color: #2a3647;
+    border: 1px solid #2a3647;
+}
+
+.login-switch {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.login-legal {
+    display: flex;
+    gap: 16px;
+    font-size: 14px;
+}
+
+@media (min-width: 768px) {
+    .login-page {
+        justify-content: center;
+    }
+}
