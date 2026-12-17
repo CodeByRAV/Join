@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Join</title>
     <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../global_style.css">
     <link rel="stylesheet" href="../styles/standards.css">
     <link rel="stylesheet" href="../styles/shared-layouts.css">
     <link rel="stylesheet" href="../styles/font.css">
@@ -86,11 +87,15 @@
                         <label for="task-subtasks">Subtasks</label>
                         <input type="text" id="task-subtasks" placeholder="Add a new subtask" name="task-subtasks">
                     </div>
-                    <input type='reset' value='Clear' name='clear' onclick="return clearForm(this.form);">
-                    <button>Create Task<img src=""></button>
+                    <div>
+                        <input type='reset' value='Clear' name='clear' class="clear-btn"
+                            onclick="return clearForm(this.form);">
+                        <button class="create-task-btn">Create Task<img src=""></button>
+                    </div>
                 </div>
-            </form>
-        </main>
+    </div>
+    </form>
+    </main>
 </body>
 
 </html>

@@ -124,3 +124,31 @@ background-size: 20px;
 .dropdown:hover .button {
   background: #8e3e77;
 }
+
+.clear-btn {
+    padding: 8px 16px;
+    border: 1px solid var(--color-primary);
+    border-radius: 10px;
+    background-color: var( --color-bg-white);
+    color: var(--color-primary);
+    cursor: pointer;
+}
+
+.clear-btn:hover {
+    border-color: var(--color-primary-hover);
+    color: var(--color-primary-hover);
+}
+
+.create-task-btn {
+    padding: 8px 16px;
+    border: 1px solid var(--color-primary);
+    border-radius: 10px;
+    background-color: var(--color-primary);
+    color: var(--color-primary);
+    color: white;
+    cursor: pointer;
+}
+
+.create-task-btn:hover {
+    background-color: #124658;
+}
