@@ -1,5 +1,5 @@
-function initContacts() {
-  init();
+async function initContacts() {
+  await init();
   sortContacts();
   renderContactList();
 }
@@ -24,7 +24,7 @@ function getContactList() {
     if (firstCharacter !== previousFirstCharacter) {
       htmlText += getContactSeparator(firstCharacter);
     }
-    htmlText += getContactPreview(getInitials(contact.name), contact, ".blue");
+    htmlText += getContactPreview(getInitials(contact.name), contact);
     previousFirstCharacter = firstCharacter;
   }
   return htmlText;
