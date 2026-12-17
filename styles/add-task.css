@@ -62,32 +62,24 @@ background-size: 20px;
     height: 20px;
 }
 
-.prio-btn .icon-active {
-    display: none;
-}
-
-.prio-btn.active .icon-normal {
-    display: none;
-}
-
-.prio-btn.active .icon-active {
-    display: block;
-}
-
-.prio-btn.active {
+.prio-btn {
     color: white;
 }
 
-.prio-urgent.active {
-    background-color: #ff3d00;
+.prio-btn .icon-normal {
+    display: none;
 }
 
-.prio-medium.active {
-    background-color: #ffa800;
+.prio-urgent {
+    background-color: var(--color-urgent);
 }
 
-.prio-low.active {
-    background-color: #7ae229;
+.prio-medium {
+    background-color: var(--color-medium);
+}
+
+.prio-low {
+    background-color: var(--color-low);
 }
 
 .button-group {
@@ -151,4 +143,15 @@ background-size: 20px;
 
 .create-task-btn:hover {
     background-color: #124658;
+}
+
+.prio-group {
+    border: none;
+    padding: 0;
+    margin: 0 0 20px 0;
+}
+
+.hide-input {
+    position: absolute;
+    opacity: 0;
 }

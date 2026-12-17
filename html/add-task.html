@@ -47,21 +47,24 @@
                     <div class="button-group" role="group" aria-labelledby="priority-label">
                         <label id="priority-label">Priority</label>
                         <div class="button-row">
-                            <button type="button" class="prio-btn prio-urgent" onclick="selectPriority(this)">
-                                Urgent
-                                <img class="icon-normal" src="../assets/icons/prio-urgent.svg" alt="">
-                                <img class="icon-active" src="../assets/icons/prio-urgent-white.svg" alt="">
-                            </button>
-                            <button type="button" class="prio-btn prio-medium" onclick="selectPriority(this)">
-                                Medium
-                                <img class="icon-normal" src="../assets/icons/prio-medium.svg" alt="">
-                                <img class="icon-active" src="../assets/icons/prio-medium-white.svg" alt="">
-                            </button>
-                            <button type="button" class="prio-btn prio-low" onclick="selectPriority(this)">
-                                Low
-                                <img class="icon-normal" src="../assets/icons/prio-low.svg" alt="">
-                                <img class="icon-active" src="../assets/icons/prio-low-white.svg" alt="">
-                            </button>
+                            <input type="radio" id="prio-urgent" value="urgent" class="hide-input">
+                            <label for="prio-urgent" class="prio-btn prio-urgent">
+                            Urgent
+                                <img class="icon-normal" src="../assets/icons/add-task/prio-urgent.svg" alt="">
+                                <img class="icon-active" src="../assets/icons/add-task/prio-urgent-white.svg" alt="">
+                            </label>
+                            <input type="radio" class="hide-input" value="medium" id="prio-medium">
+                            <label for="prio-medium" class="prio-btn prio-medium">
+                            Medium
+                            <img class="icon-normal" src="../assets/icons/add-task/prio-medium.svg" alt="">
+                            <img class="icon-active" src="../assets/icons/add-task/prio-medium-white.svg" alt="">
+                            </label>
+                            <input type="radio" id="prio-low" value="low" class="hide-input">
+                            <label for="prio-urgent" class="prio-btn prio-low">
+                            Low
+                                <img class="icon-normal" src="../assets/icons/add-task/prio-low.svg" alt="">
+                                <img class="icon-active" src="../assets/icons/add-task/prio-low-white.svg" alt="">
+                            </label>
                         </div>
                     </div>
 
