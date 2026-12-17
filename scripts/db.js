@@ -1,7 +1,18 @@
-const BASE_URL = "https://join3333-development-database-default-rtdb.europe-west1.firebasedatabase.app/";
+const BASE_URL =
+  "https://join3333-development-database-default-rtdb.europe-west1.firebasedatabase.app/";
 let currentUser = undefined;
 let contacts = [];
 let tasks = [];
+
+/**
+ * A registered user as stored in the database.
+ * @typedef {Object} User
+ * @property {string} id - Firebase ID of the entry.
+ * @property {string} name - Full name of the user.
+ * @property {string} email - Lowercased email address.
+ * @property {string} password - Password as stored.
+ */
+/** @type {User[]} */
 let users = [];
 
 /**
@@ -75,13 +86,17 @@ async function deleteDataFromDatabase(path = "") {
  * Loads all entries of the given table and returns them as an array.
  * The Firebase ID of each entry is added to it as `id`.
  *
+ * @template T
  * @async
  * @param {string} tablename - Name of the table in the database to read from, e.g. "contacts".
- * @returns {Promise<Object[]>} All entries with their Firebase `id`, or an empty array if there is no data.
+ * @returns {Promise<(T & {id: string})[]>} All entries with their Firebase `id`, or an empty array if there is no data.
  */
 async function getDatabaseElementsWithFirebaseIdsAsArray(tablename) {
   let data = await getDataFromDatabase(tablename);
-  let array = Object.entries(data || {}).map(([id, entry]) => ({ id, ...entry }));
+  let array = Object.entries(data || {}).map(([id, entry]) => ({
+    id,
+    ...entry,
+  }));
   return array;
 }
 
@@ -96,10 +111,22 @@ async function getDatabaseElementsWithFirebaseIdsAsArray(tablename) {
 async function getTasksFromDatabaseAsArray(tablename) {
   let array = await getDatabaseElementsWithFirebaseIdsAsArray(tablename);
   for (let taskindex = 0; taskindex < array.length; taskindex++) {
-    array[taskindex].description = array[taskindex].description === undefined ? null : array[taskindex].description;
-    array[taskindex].subtasks = array[taskindex].subtasks === undefined ? [] : JSON.parse(array[taskindex].subtasks);
-    array[taskindex].assignedTo = array[taskindex].assignedTo === undefined ? [] : JSON.parse(array[taskindex].assignedTo);
-    array[taskindex].priority = array[taskindex].priority === undefined ? null : array[taskindex].priority;
+    array[taskindex].description =
+      array[taskindex].description === undefined
+        ? null
+        : array[taskindex].description;
+    array[taskindex].subtasks =
+      array[taskindex].subtasks === undefined
+        ? []
+        : JSON.parse(array[taskindex].subtasks);
+    array[taskindex].assignedTo =
+      array[taskindex].assignedTo === undefined
+        ? []
+        : JSON.parse(array[taskindex].assignedTo);
+    array[taskindex].priority =
+      array[taskindex].priority === undefined
+        ? null
+        : array[taskindex].priority;
   }
   return array;
 }
@@ -139,7 +166,9 @@ async function deleteEntryFromDatabase(tablename, arrayname, entry) {
  * @returns {void}
  */
 function deleteEntryFromArray(arrayname, entryId) {
-  let indexOfElementWithEntryId = arrayname.findIndex((element) => element.id === entryId);
+  let indexOfElementWithEntryId = arrayname.findIndex(
+    (element) => element.id === entryId,
+  );
   if (indexOfElementWithEntryId !== -1) {
     arrayname.splice(indexOfElementWithEntryId, 1);
   }
@@ -159,7 +188,8 @@ async function updateTaskInDatabase(tablename, array, task) {
     ...task,
     description: task.description !== "" ? task.description : null,
     subtasks: task.subtasks.length !== 0 ? JSON.stringify(task.subtasks) : null,
-    assignedTo: task.assignedTo.length !== 0 ? JSON.stringify(task.assignedTo) : null,
+    assignedTo:
+      task.assignedTo.length !== 0 ? JSON.stringify(task.assignedTo) : null,
   };
   await putEntryInDatabase(tablename, databaseEntry);
   updateEntryInArray(array, task);
@@ -202,7 +232,9 @@ async function putEntryInDatabase(tablename, entry) {
  * @returns {void}
  */
 function updateEntryInArray(array, entry) {
-  let indexOfElementWithEntryId = array.findIndex((element) => element.id === entry.id);
+  let indexOfElementWithEntryId = array.findIndex(
+    (element) => element.id === entry.id,
+  );
   if (indexOfElementWithEntryId !== -1) {
     array[indexOfElementWithEntryId] = entry;
   }
@@ -222,7 +254,8 @@ async function addTaskToDatabase(tablename, array, task) {
     ...task,
     description: task.description !== "" ? task.description : null,
     subtasks: task.subtasks.length !== 0 ? JSON.stringify(task.subtasks) : null,
-    assignedTo: task.assignedTo.length !== 0 ? JSON.stringify(task.assignedTo) : null,
+    assignedTo:
+      task.assignedTo.length !== 0 ? JSON.stringify(task.assignedTo) : null,
   };
   let entryId = await postDataToDatabase(tablename, databaseEntry);
   task.id = entryId.name;
