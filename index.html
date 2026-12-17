@@ -16,7 +16,7 @@
     <script src="scripts/login-signup.js"></script>
 </head>
 
-<body onload="initAuthentication()">
+<body onload="initLoginSignupPages()">
     <main class="login-page">
         <img class="login-logo" src="assets/icons/main-logo.svg" alt="Join logo">
 
@@ -24,12 +24,14 @@
             <h1 class="login-title">Log in</h1>
             <span class="login-title-underline"></span>
 
-            <form class="login-form" id="login-form">
+            <form class="login-form" id="login-form" novalidate>
                 <label class="login-input">
                     <input type="email" name="email" placeholder="Email" required>
                 </label>
+                <p class="login-error" id="email-error"></p>
+
                 <label class="login-input">
-                    <input type="password" name="password" placeholder="Password" required>
+                    <input type="password" name="password" placeholder="Password">
                 </label>
 
                 <button type="submit" class="login-button login-button-primary">Log in</button>
@@ -40,7 +42,7 @@
 
         <div class="login-switch">
             <span>Not a Join user?</span>
-            <a href="sign-up.html" class="login-button login-button-small">Sign up</a>
+            <a href="html/sign-up.html" class="login-button login-button-small">Sign up</a>
         </div>
 
         <footer class="login-legal">

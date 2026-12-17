@@ -1,3 +1,4 @@
+/* Page layout */
 .login-page {
     display: flex;
     flex-direction: column;
@@ -14,6 +15,7 @@
     height: auto;
 }
 
+/* Card */
 .login-card {
     width: 100%;
     max-width: 400px;
@@ -40,6 +42,24 @@
     background-color: #29abe2;
 }
 
+/* Sign-up heading: back arrow left, title centered */
+.signup-heading {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.signup-back-link {
+    position: absolute;
+    left: 0;
+
+    color: #2a3647;
+    font-size: 28px;
+    text-decoration: none;
+}
+
+/* Form */
 .login-form {
     display: flex;
     flex-direction: column;
@@ -54,19 +74,47 @@
     border: 1px solid #a8a8a8;
     border-radius: 10px;
     font-size: 16px;
+    color: #2a3647;
 }
 
+.login-input input::placeholder {
+    color: #686868;
+}
+
+.login-input input:focus {
+    border-color: #2a3647;
+    outline: none;
+}
+
+/* Error text below each field; the negative margin keeps the form gap from separating it from its field */
+.login-error {
+    min-height: 16px;
+    margin: -8px 0 0;
+
+    color: #ff3b3b;
+    font-size: 12px;
+}
+
+/* Buttons */
 .login-button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
 
+    min-width: 140px;
     padding: 12px 24px;
+    box-sizing: border-box;
+
     border-radius: 8px;
+    font-family: inherit;
     font-size: 16px;
     font-weight: 600;
     text-decoration: none;
     cursor: pointer;
+}
+
+.login-form .login-button {
+    align-self: center;
 }
 
 .login-button-primary,
@@ -76,26 +124,118 @@
     border: none;
 }
 
+.login-button-primary:hover,
+.login-button-small:hover {
+    background-color: #091931;
+}
+
 .login-button-secondary {
     background-color: #ffffff;
     color: #2a3647;
     border: 1px solid #2a3647;
 }
 
+.login-button-secondary:hover {
+    background-color: #f0f2f5;
+}
+
+.login-button-small {
+    min-width: 0;
+    padding: 8px 16px;
+}
+
+/* Sign-up checkbox row */
+.signup-privacy {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    font-size: 14px;
+    color: #2a3647;
+}
+
+.signup-privacy input {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: #2a3647;
+}
+
+.signup-privacy a {
+    color: #2a3647;
+    text-decoration: underline;
+}
+
+/* Bottom links */
 .login-switch {
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 12px;
+
+    color: #000000;
+    font-size: 16px;
 }
 
 .login-legal {
     display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
     gap: 16px;
+
     font-size: 14px;
 }
 
+.login-legal a {
+    color: #2a3647;
+    text-decoration: none;
+}
+
+/* Success message, shown instead of alert() */
+.signup-success {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%);
+
+    min-width: 280px;
+    padding: 16px 24px;
+    box-sizing: border-box;
+
+    background-color: #2a3647;
+    color: #ffffff;
+    border-radius: 16px;
+    font-size: 16px;
+    text-align: center;
+
+    z-index: 10;
+}
+
+/* Keeps the hidden attribute effective despite the display rule above */
+.signup-success[hidden] {
+    display: none;
+}
+
+/* Desktop */
 @media (min-width: 768px) {
     .login-page {
         justify-content: center;
+    }
+
+    .login-card {
+        padding: 48px 40px;
+    }
+
+    .signup-success {
+        top: 24px;
+        bottom: auto;
+        left: auto;
+        right: 24px;
+        transform: none;
     }
 }

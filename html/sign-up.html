@@ -16,8 +16,55 @@
     <script src="/scripts/login-signup.js"></script>
 </head>
 
-<body onload="initLogin()">
+<body onload="initLoginSignupPages()">
+    <main class="login-page">
+        <img class="login-logo" src="/assets/icons/main-logo.svg" alt="Join logo">
 
+        <section class="login-card">
+            <div class="signup-heading">
+                <a href="/index.html" class="signup-back-link" aria-label="Back to log in">&larr;</a>
+                <h1 class="login-title">Sign up</h1>
+            </div>
+            <span class="login-title-underline"></span>
+
+            <form class="login-form" id="signup-form" novalidate>
+                <label class="login-input">
+                    <input type="text" name="name" placeholder="Name">
+                </label>
+                <p class="login-error" id="name-error"></p>
+
+                <label class="login-input">
+                    <input type="email" name="email" placeholder="Email">
+                </label>
+                <p class="login-error" id="email-error"></p>
+
+                <label class="login-input">
+                    <input type="password" name="password" placeholder="Password">
+                </label>
+                <p class="login-error" id="password-error"></p>
+
+                <label class="login-input">
+                    <input type="password" name="confirmPassword" placeholder="Confirm Password">
+                </label>
+                <p class="login-error" id="confirm-password-error"></p>
+
+                <label class="signup-privacy">
+                    <input type="checkbox" name="privacyAccepted">
+                    <span>I accept the <a href="/html/privacy.html">Privacy policy</a></span>
+                </label>
+                <p class="login-error" id="privacy-error"></p>
+
+                <button type="submit" class="login-button login-button-primary">Sign up</button>
+            </form>
+        </section>
+
+        <footer class="login-legal">
+            <a href="/html/privacy.html">Privacy Policy</a>
+            <a href="/html/legal-notice.html">Legal notice</a>
+        </footer>
+
+        <div class="signup-success" id="signup-success" hidden>You Signed Up successfully</div>
+    </main>
 </body>
 
 </html>
