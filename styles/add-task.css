@@ -63,23 +63,12 @@ background-size: 20px;
 }
 
 .prio-btn {
-    color: white;
+    background-color: white;
+    color: black;
 }
 
 .prio-btn .icon-normal {
-    display: none;
-}
-
-.prio-urgent {
-    background-color: var(--color-urgent);
-}
-
-.prio-medium {
-    background-color: var(--color-medium);
-}
-
-.prio-low {
-    background-color: var(--color-low);
+    display: block;
 }
 
 .button-group {
@@ -154,4 +143,29 @@ background-size: 20px;
 .hide-input {
     position: absolute;
     opacity: 0;
+}
+
+.prio-btn .icon-active {
+    display: none;
+}
+
+.prio-btn:has(:checked) .icon-normal {
+    display: none;
+}
+
+.prio-btn:has(:checked) .icon-active {
+    display: block;
+    font-weight: bold;
+}
+
+.prio-urgent:has(:checked) {
+    background-color: var(--color-urgent);
+}
+
+.prio-medium:has(:checked) {
+    background-color: var(--color-medium);
+}
+
+.prio-low:has(:checked) {
+    background-color: var(--color-low);
 }
