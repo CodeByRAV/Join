@@ -6,6 +6,7 @@
   --color-primary-active: #091931;
   --color-bg-main: #F6F7F8;
   --color-bg-white: #FFFFFF;
+  --color-active-mobile-btn: #124658;
 
 
   --color-text-dark: #000000;
@@ -204,28 +205,4 @@ body {
   font-size: var(--fs-xs);
   color: var(--color-error);
   min-height: 16px;
-}
-
-.bg-orange {
-    background-color: var(--color-avatar-orange);
-}
-
-.bg-purple {
-    background-color: var(--color-avatar-purple);
-}
-
-.bg-pink {
-    background-color: var(--color-avatar-pink);
-}
-
-.bg-teal {
-    background-color: var(--color-avatar-teal);
-}
-
-.bg-yellow {
-    background-color: var(--color-avatar-yellow);
-}
-
-.bg-coral {
-    background-color: var(--color-avatar-coral);
 }
