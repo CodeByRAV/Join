@@ -180,3 +180,9 @@ form {
 .prio-btn:has(:checked) {
     color: white;
 }
+
+.error-message {
+    color: #ff8190;
+    font-size: 12px;
+    margin-top: 4px;
+}
