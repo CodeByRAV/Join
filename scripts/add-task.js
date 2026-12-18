@@ -1,3 +1,5 @@
+const taskForm = document.querySelector('form');
+
 /**
  * When an onclick has this function, it opens or closes a dropwdown list.
  * It adds the "d-none" class if the dropdown list is visible and removes it if it is hidden.
@@ -16,7 +18,7 @@ function toggleDropdown(id) {
 
 function clearForm(form) {
     var inputs = form.getElementsByTagName('input');
-    for (var i = 0; i<inputs.length; i++) {
+    for (var i = 0; i < inputs.length; i++) {
         switch (inputs[i].type) {
             // case 'hidden':
             case 'text':
@@ -24,8 +26,60 @@ function clearForm(form) {
                 break;
             case 'radio':
             case 'checkbox':
-                inputs[i].checked = false;   
+                inputs[i].checked = false;
         }
     }
     return false
 }
+
+function validateTaskFormTitle() {
+    const title = document.getElementById('task-name');
+    const titleError = document.getElementById('task-name-error');
+    let isValid = true
+    if (title.value === "") {
+        titleError.classList.remove('d-none');
+        isValid = false;
+    }   else {
+        titleError.classList.add('d-none');
+    }
+    return isValid
+}
+
+function validateTaskFormDate() {
+    const title = document.getElementById('task-due-date');
+    const titleError = document.getElementById('task-due-date-error');
+    let isValid = true
+    if (title.value === "") {
+        titleError.classList.remove('d-none');
+        isValid = false;
+    }   else {
+        titleError.classList.add('d-none');
+    }
+    return isValid
+}
+
+function validateTaskFormCategory() {
+    const title = document.getElementById('category-selection');
+    const titleError = document.getElementById('category-selection-error');
+    let isValid = true
+    if (title.value === "") {
+        titleError.classList.remove('d-none');
+        isValid = false;
+    }   else {
+        titleError.classList.add('d-none');
+    }
+    return isValid
+}
+
+
+taskForm.addEventListener('submit', function (event) {
+    let validTitle = validateTaskFormTitle();
+    let validDate = validateTaskFormDate();
+    let validCategory = validateTaskFormCategory();
+    event.preventDefault();
+        if (!validTitle || !validDate || !validCategory) {
+        return   
+    } else {
+        createTask();   
+    }
+})
