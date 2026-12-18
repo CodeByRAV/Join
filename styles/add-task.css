@@ -5,7 +5,7 @@ input[type="text"] {
     width: 250px;
 }
 
-label[type="text"] {
+label {
     margin-bottom: 5px;
 }
 
@@ -130,7 +130,6 @@ form {
     border: 1px solid var(--color-primary);
     border-radius: 10px;
     background-color: var(--color-primary);
-    color: var(--color-primary);
     color: white;
     cursor: pointer;
 }
