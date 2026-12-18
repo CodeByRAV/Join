@@ -55,20 +55,12 @@ background-size: 20px;
     background-color: white;
     box-shadow: 0 0 4px rgba(0, 0, 0, 0.2);
     cursor: pointer;
+    color: black;
 }
 
 .prio-btn img {
     width: 20px;
     height: 20px;
-}
-
-.prio-btn {
-    background-color: white;
-    color: black;
-}
-
-.prio-btn .icon-normal {
-    display: block;
 }
 
 .button-group {
@@ -155,7 +147,6 @@ background-size: 20px;
 
 .prio-btn:has(:checked) .icon-active {
     display: block;
-    font-weight: bold;
 }
 
 .prio-urgent:has(:checked) {
@@ -168,4 +159,8 @@ background-size: 20px;
 
 .prio-low:has(:checked) {
     background-color: var(--color-low);
+}
+
+.prio-btn:has(:checked) {
+    color: white;
 }
