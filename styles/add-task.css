@@ -135,6 +135,10 @@ form {
     cursor: pointer;
 }
 
+.create-task-btn img {
+    padding-left: 8px;
+}
+
 .create-task-btn:hover {
     background-color: #124658;
 }
