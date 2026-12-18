@@ -5,6 +5,11 @@
     font-family: 'Inter', 'sans-serif';
 }
 
+ul {
+  padding: 0;
+  list-style: none;
+}
+
 button {
   border: unset;
   cursor: pointer;
@@ -24,29 +29,29 @@ button {
     z-index: 1;
 }
 
-.main-content {
+.contact-list {
   --sb-track-color: #ffffff;
   --sb-thumb-color: #e7e7e7;
   --sb-size: 12px;
 }
 
-.main-content::-webkit-scrollbar {
+.contact-list::-webkit-scrollbar {
   width: var(--sb-size);
 }
 
-.main-content::-webkit-scrollbar-track {
+.contact-list::-webkit-scrollbar-track {
   background: var(--sb-track-color);
   border-radius: 3px;
 }
 
-.main-content::-webkit-scrollbar-thumb {
+.contact-list::-webkit-scrollbar-thumb {
   background: var(--sb-thumb-color);
   border-radius: 3px;
   border: 4px solid #ffffff;
 }
 
 @supports not selector(::-webkit-scrollbar) {
-  .main-content {
+  .contact-list {
       scrollbar-color: var(--sb-thumb-color)
                      var(--sb-track-color);
   }

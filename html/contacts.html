@@ -7,6 +7,7 @@
     <title>Join</title>
     <link rel="shortcut icon" href="../assets/icons/main-logo.svg" type="image/x-icon">
     <link rel="stylesheet" href="../style.css">
+    <!-- <link rel="stylesheet" href="../styles/fonts.css"> -->
     <link rel="stylesheet" href="../styles/global_style.css">
     <link rel="stylesheet" href="../styles/standards.css">
     <link rel="stylesheet" href="../styles/shared-layouts.css">
@@ -25,16 +26,43 @@
         <div data-include="../html/components/header.html"></div>
         <h1 class="visually-hidden">Contacts</h1>
         <main class="main-content" id="mainContent">
-            <!-- <section class="site-information">
-                <h2>Contacts</h2>
-                <p>Better with a team</p>
-                <hr class="decorative-line">
+            <section class="contact-list" id="contactList"></section>
+            <section class="contact-detail-view" id="contactDetailView">
+                <button class="close-details" onclick="closeContactDetailView()"><img src="../assets/icons/arrow-left-line.svg"
+                        alt="close contact details"></button>
+                <button class="btn contacts-mobile-btn" onclick="toggleContactOptions(event)"><img
+                        src="../assets/icons/contact-options.svg" alt="open contact options"></button>
+                <ul class="contact-options" id="contactOptions">
+                    <li>
+                        <button class="contact-dropdown-item"><img src="../assets/icons/edit.svg" alt="">Edit</button>
+                    </li>
+                    <li>
+                        <button class="contact-dropdown-item"><img src="../assets/icons/delete.svg"
+                                alt="">Delete</button>
+                    </li>
+                </ul>
+                <section class="page-intro">
+                    <h2>Contacts</h2>
+                    <p>Better with a team</p>
+                    <hr class="decorative-line">
+                </section>
+                <section class="contact-detail">
+                    <div class="contact-detail-header">
+                        <p class="initials-icon initials-medium-icon avatar-bg-teal">AA
+                        </p>
+                        <p class="contact-detail-name">Emmanuel Mayer</p>
+                    </div>
+                    <p class="contact-detail-title">Contact Information</p>
+                    <div class="contact-detail-item">
+                        <p class="contact-detail-label">Email</p>
+                        <p class="contact-detail-email">test@test.de</p>
+                    </div>
+                    <div class="contact-detail-item">
+                        <p class="contact-detail-label">Phone</p>
+                        <p class="contact-detail-number">+59 1111 1113252</p>
+                    </div>
+                </section>
             </section>
-            <section>
-                <div>
-                    <img src="" alt="">
-                </div>
-            </section> -->
         </main>
         <dialog class="contact-dialog" id="contact-dialog">
             <section class="top-design">
@@ -53,13 +81,13 @@
                     </svg>
                 </div>
             </section>
-            <form class="contact-details">
+            <form class="dialog-contact-details">
                 <div class="input-wrapper">
-                    <input type="text" name="contact-name" id="contactName" required placeholder="Name">
+                    <input type="text" name="dialog-contact-name" id="contactName" required placeholder="Name">
                     <img src="../assets/icons/person.svg" alt="">
                 </div>
                 <div class="input-wrapper">
-                    <input type="email" name="contact-email" id="contactEmail" required placeholder="Email">
+                    <input type="email" name="dialog-contact-email" id="contactEmail" required placeholder="Email">
                     <img src="../assets/icons/mail.svg" alt="">
                 </div>
                 <div class="input-wrapper">
