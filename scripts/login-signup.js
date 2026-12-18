@@ -69,7 +69,7 @@ function readCheckboxState(form, fieldName) {
  * @param {string} rawValue - Value as typed by the user.
  * @returns {string}
  */
-function normalizeEmailInput(rawValue) {
+function trimInputValue(rawValue) {
   return rawValue.trim();
 }
 
@@ -188,7 +188,7 @@ async function loadUsers() {
 /**
  * Finds the registered user with the given email address.
  * @param {string} emailAddress - Lowercased email address.
- * @returns {Object|undefined}
+ * @returns {User|undefined}
  */
 function findUserByEmail(emailAddress) {
   return users.find((user) => user.email === emailAddress);
@@ -245,7 +245,7 @@ function getSubmittedForm(event) {
 function collectLoginValues(form) {
   return {
     emailAddress: toStorableEmail(
-      normalizeEmailInput(readInputValue(form, "email")),
+      trimInputValue(readInputValue(form, "email")),
     ),
     password: readInputValue(form, "password"),
   };
@@ -291,7 +291,7 @@ function collectSignUpValues(form) {
   return {
     name: readInputValue(form, "name").trim(),
     emailAddress: toStorableEmail(
-      normalizeEmailInput(readInputValue(form, "email")),
+      trimInputValue(readInputValue(form, "email")),
     ),
     password: readInputValue(form, "password"),
     confirmPassword: readInputValue(form, "confirmPassword"),
