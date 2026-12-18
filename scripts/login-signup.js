@@ -83,6 +83,15 @@ function toStorableEmail(emailAddress) {
 }
 
 /**
+ * Reads the email field and returns it trimmed and lowercased.
+ * @param {HTMLFormElement} form - The form that contains the email field.
+ * @returns {string}
+ */
+function readEmailValue(form) {
+  return toStorableEmail(trimInputValue(readInputValue(form, "email")));
+}
+
+/**
  * Checks whether the given email address matches the allowed format.
  * @param {string} emailAddress - Trimmed, lowercased email address.
  * @returns {boolean}
@@ -244,9 +253,7 @@ function getSubmittedForm(event) {
  */
 function collectLoginValues(form) {
   return {
-    emailAddress: toStorableEmail(
-      trimInputValue(readInputValue(form, "email")),
-    ),
+    emailAddress: readEmailValue(form),
     password: readInputValue(form, "password"),
   };
 }
@@ -290,9 +297,7 @@ async function handleLoginSubmit(event) {
 function collectSignUpValues(form) {
   return {
     name: readInputValue(form, "name").trim(),
-    emailAddress: toStorableEmail(
-      trimInputValue(readInputValue(form, "email")),
-    ),
+    emailAddress: readEmailValue(form),
     password: readInputValue(form, "password"),
     confirmPassword: readInputValue(form, "confirmPassword"),
     privacyAccepted: readCheckboxState(form, "privacyAccepted"),
