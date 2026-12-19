@@ -2,6 +2,7 @@ async function initContacts() {
   await init();
   sortContacts();
   renderContactList();
+  document.addEventListener("click", closeMenuOnOutsideClick);
 }
 
 function sortContacts() {
@@ -9,7 +10,7 @@ function sortContacts() {
 }
 
 function renderContactList() {
-  let contactList = document.getElementById("mainContent");
+  let contactList = document.getElementById("contactList");
   let htmlText = "";
   htmlText += getCreateBtn();
   htmlText += getContactList();
@@ -28,4 +29,41 @@ function getContactList() {
     previousFirstCharacter = firstCharacter;
   }
   return htmlText;
+}
+
+function openContactDetailView(contactId) {
+  let sectionRef = document.getElementById("contactDetailView");
+  let contactDetailRef = document.getElementById("contactDetail");
+  let contact = getElementWithId(contacts, contactId);
+  let initials = getInitials(contact.name);
+  console.log(contact.phonenumber);
+  let phonenumberDetails = contact.phonenumber !== undefined ? getPhonenumberDetails(contact): "";
+  contactDetailRef.innerHTML = getDetailedContactView(contact, initials, phonenumberDetails);
+  sectionRef.classList.add("open");
+}
+
+function closeContactDetailView() {
+  let sectionRef = document.getElementById("contactDetailView");
+  let contactDetailRef = document.getElementById("contactDetail");
+  contactDetailRef.innerHTML = "";
+  sectionRef.classList.remove("open");
+}
+
+function toggleContactOptions(event) {
+  let menuRef = document.getElementById("contactOptions");
+  menuRef.classList.toggle("open");
+  event.stopPropagation();
+}
+
+function closeMenuOnOutsideClick(event) {
+  const menuRef = document.getElementById("contactOptions");
+  const wrapperRef = document.querySelector(".contact-dropdown-item");
+  if (
+    menuRef &&
+    wrapperRef &&
+    event.target instanceof Node &&
+    !wrapperRef.contains(event.target)
+  ) {
+    menuRef.classList.remove("open");
+  }
 }

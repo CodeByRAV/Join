@@ -28,39 +28,30 @@
         <main class="main-content" id="mainContent">
             <section class="contact-list" id="contactList"></section>
             <section class="contact-detail-view" id="contactDetailView">
-                <button class="close-details" onclick="closeContactDetailView()"><img src="../assets/icons/arrow-left-line.svg"
-                        alt="close contact details"></button>
-                <button class="btn contacts-mobile-btn" onclick="toggleContactOptions(event)"><img
-                        src="../assets/icons/contact-options.svg" alt="open contact options"></button>
-                <ul class="contact-options" id="contactOptions">
-                    <li>
-                        <button class="contact-dropdown-item"><img src="../assets/icons/edit.svg" alt="">Edit</button>
-                    </li>
-                    <li>
-                        <button class="contact-dropdown-item"><img src="../assets/icons/delete.svg"
-                                alt="">Delete</button>
-                    </li>
-                </ul>
+                <section class="mobile-controls">
+                    <button class="close-details" onclick="closeContactDetailView()"><img
+                            src="../assets/icons/arrow-left-line.svg" alt="close contact details"></button>
+                    <button class="btn contacts-mobile-btn" onclick="toggleContactOptions(event)"><img
+                            src="../assets/icons/contact-options.svg" alt="open contact options"></button>
+                    <ul class="contact-options" id="contactOptions">
+                        <li>
+                            <button class="contact-dropdown-item"><img src="../assets/icons/edit.svg"
+                                    alt="">Edit</button>
+                        </li>
+                        <li>
+                            <button class="contact-dropdown-item"><img src="../assets/icons/delete.svg"
+                                    alt="">Delete</button>
+                        </li>
+                    </ul>
+                </section>
                 <section class="page-intro">
                     <h2>Contacts</h2>
-                    <p>Better with a team</p>
-                    <hr class="decorative-line">
+                    <div class="page-intro-styling">
+                        <p>Better with a team</p>
+                        <hr class="decorative-line">
+                    </div>
                 </section>
-                <section class="contact-detail">
-                    <div class="contact-detail-header">
-                        <p class="initials-icon initials-medium-icon avatar-bg-teal">AA
-                        </p>
-                        <p class="contact-detail-name">Emmanuel Mayer</p>
-                    </div>
-                    <p class="contact-detail-title">Contact Information</p>
-                    <div class="contact-detail-item">
-                        <p class="contact-detail-label">Email</p>
-                        <p class="contact-detail-email">test@test.de</p>
-                    </div>
-                    <div class="contact-detail-item">
-                        <p class="contact-detail-label">Phone</p>
-                        <p class="contact-detail-number">+59 1111 1113252</p>
-                    </div>
+                <section class="contact-detail" id="contactDetail">
                 </section>
             </section>
         </main>
