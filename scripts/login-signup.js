@@ -42,6 +42,13 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[a-zA-Z]{2,}$/;
 const SIGN_UP_REDIRECT_DELAY_MS = 2000;
 
 /**
+ * Message shown when the database cannot be reached.
+ * @type {string}
+ */
+const NETWORK_ERROR_MESSAGE =
+  "The server could not be reached. Please try again.";
+
+/**
  * Reads the raw value of a named form control.
  * @param {HTMLFormElement} form - The form that contains the control.
  * @param {string} fieldName - The name attribute of the control.
@@ -62,6 +69,19 @@ function readInputValue(form, fieldName) {
 function readCheckboxState(form, fieldName) {
   const control = form.elements.namedItem(fieldName);
   return control instanceof HTMLInputElement && control.checked;
+}
+
+/**
+ * Enables or disables the submit button of a form.
+ * @param {HTMLFormElement} form - The form that contains the submit button.
+ * @param {boolean} isDisabled - True while a request is running.
+ * @returns {void}
+ */
+function setSubmitButtonDisabled(form, isDisabled) {
+  const submitButton = form.querySelector('button[type="submit"]');
+  if (submitButton instanceof HTMLButtonElement) {
+    submitButton.disabled = isDisabled;
+  }
 }
 
 /**
@@ -270,7 +290,23 @@ async function findUserForLogin(values) {
 }
 
 /**
- * Validates the login form, checks the credentials and starts a session on success.
+ * Checks the credentials against the database and starts a session on success.
+ * @async
+ * @param {{emailAddress: string, password: string}} values - Collected login values.
+ * @returns {Promise<void>}
+ */
+async function checkLoginAttempt(values) {
+  renderFieldError("login-error", "");
+  const matchingUser = await findUserForLogin(values);
+  if (matchingUser) {
+    startUserSession(matchingUser);
+    return;
+  }
+  renderFieldError("login-error", "Email or password is incorrect.");
+}
+
+/**
+ * Validates the login form, locks the submit button while the request runs and reports network errors.
  * @async
  * @param {SubmitEvent} event - Submit event of the login form.
  * @returns {Promise<void>}
@@ -281,11 +317,13 @@ async function handleLoginSubmit(event) {
   if (!form) return;
   const values = collectLoginValues(form);
   if (!validateEmailField(values.emailAddress)) return;
-  const matchingUser = await findUserForLogin(values);
-  if (matchingUser) {
-    startUserSession(matchingUser);
-  } else {
-    renderFieldError("login-error", "Email or password is incorrect.");
+  setSubmitButtonDisabled(form, true);
+  try {
+    await checkLoginAttempt(values);
+  } catch {
+    renderFieldError("login-error", NETWORK_ERROR_MESSAGE);
+  } finally {
+    setSubmitButtonDisabled(form, false);
   }
 }
 
@@ -333,7 +371,20 @@ function showSignUpSuccess() {
 }
 
 /**
- * Validates the sign-up form and, when valid, registers the user and shows the success message.
+ * Registers the user and shows the success message when the email is free.
+ * @async
+ * @param {{name: string, emailAddress: string, password: string}} values - Validated sign-up values.
+ * @returns {Promise<boolean>} True when the user was registered.
+ */
+async function attemptSignUp(values) {
+  renderFieldError("signup-error", "");
+  const isRegistered = await registerNewUser(values);
+  if (isRegistered) showSignUpSuccess();
+  return isRegistered;
+}
+
+/**
+ * Validates the sign-up form, locks the submit button while the request runs and reports network errors.
  * @async
  * @param {SubmitEvent} event - Submit event of the sign-up form.
  * @returns {Promise<void>}
@@ -344,8 +395,14 @@ async function handleSignUpSubmit(event) {
   if (!form) return;
   const values = collectSignUpValues(form);
   if (!validateSignUpValues(values)) return;
-  const isRegistered = await registerNewUser(values);
-  if (isRegistered) showSignUpSuccess();
+  setSubmitButtonDisabled(form, true);
+  try {
+    const isRegistered = await attemptSignUp(values);
+    if (!isRegistered) setSubmitButtonDisabled(form, false);
+  } catch {
+    renderFieldError("signup-error", NETWORK_ERROR_MESSAGE);
+    setSubmitButtonDisabled(form, false);
+  }
 }
 
 /**
