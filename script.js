@@ -16,7 +16,7 @@ async function init() {
  */
 function renderUserInitials() {
   const userBtn = document.getElementById("user-btn");
-  const initials = localStorage.getItem("userInitials");
+  const initials = localStorage.getItem("userName");
   if (userBtn && initials) {
     userBtn.textContent = initials;
   }
@@ -70,7 +70,7 @@ function closeMenuOnOutsideClick(event) {
  * @returns {void}
  */
 function handleLogout() {
-  localStorage.removeItem("userInitials");
+  localStorage.removeItem("userName");
   localStorage.removeItem("isGuest");
   window.location.href = "index.html";
 }
