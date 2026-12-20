@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="../styles/standards.css">
     <link rel="stylesheet" href="../styles/shared-layouts.css">
     <link rel="stylesheet" href="../styles/contacts.css">
+    <link rel="stylesheet" href="../styles/contacts-dialog.css">
     <script src="../scripts/include.js"></script>
     <script src="../scripts/template.js"></script>
     <script src="../scripts/db.js"></script>
@@ -54,15 +55,24 @@
                 <section class="contact-detail" id="contactDetail">
                 </section>
             </section>
-            <dialog class="contact-dialog" id="contact-dialog">
-            <section class="top-design">
-                <button class="close-btn" onclick="closeDialog('contact-dialog')"><img src="../assets/icons/close.svg"
-                        alt="close symbol"></button>
-                <div class="dialog-description">
-                    <h2>Add Contact</h2>
-                    <p>Tasks are better with a team!</p>
-                    <hr class="decorative-line">
-                </div>
+            <dialog class="contact-dialog" id="contactDialog">
+                <button class="close-btn" onclick="closeDialog('contactDialog')">
+                    <!-- <img src="../assets/icons/close.svg" alt="close symbol"> -->
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M6.575 7.975L1.675 12.875C1.49167 13.0583 1.25833 13.15 0.975 13.15C0.691667 13.15 0.458333 13.0583 0.275 12.875C0.0916667 12.6917 0 12.4583 0 12.175C0 11.8917 0.0916667 11.6583 0.275 11.475L5.175 6.575L0.275 1.675C0.0916667 1.49167 0 1.25833 0 0.975C0 0.691667 0.0916667 0.458333 0.275 0.275C0.458333 0.0916667 0.691667 0 0.975 0C1.25833 0 1.49167 0.0916667 1.675 0.275L6.575 5.175L11.475 0.275C11.6583 0.0916667 11.8917 0 12.175 0C12.4583 0 12.6917 0.0916667 12.875 0.275C13.0583 0.458333 13.15 0.691667 13.15 0.975C13.15 1.25833 13.0583 1.49167 12.875 1.675L7.975 6.575L12.875 11.475C13.0583 11.6583 13.15 11.8917 13.15 12.175C13.15 12.4583 13.0583 12.6917 12.875 12.875C12.6917 13.0583 12.4583 13.15 12.175 13.15C11.8917 13.15 11.6583 13.0583 11.475 12.875L6.575 7.975Z"
+                            fill="currentColor" />
+                    </svg>
+
+                </button>
+                <section class="dialog-header">
+                    <div class="dialog-description">
+                        <img src="../assets/icons/main-logo-inverted.svg" alt="">
+                        <h2>Add contact</h2>
+                        <p>Tasks are better with a team!</p>
+                        <hr class="dialog-decorative-line">
+                    </div>
+                </section>
                 <div class="contact-logo">
                     <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path
@@ -70,27 +80,34 @@
                             fill="currentColor" />
                     </svg>
                 </div>
-            </section>
-            <form class="dialog-contact-details">
-                <div class="input-wrapper">
-                    <input type="text" name="dialog-contact-name" id="contactName" required placeholder="Name">
-                    <img src="../assets/icons/person.svg" alt="">
-                </div>
-                <div class="input-wrapper">
-                    <input type="email" name="dialog-contact-email" id="contactEmail" required placeholder="Email">
-                    <img src="../assets/icons/mail.svg" alt="">
-                </div>
-                <div class="input-wrapper">
-                    <input type="tel" name="contact-tel" id="contactTel" required placeholder="Phone">
-                    <img src="../assets/icons/call.svg" alt="">
-                </div>
-                <p>Some inputs are missing or invalid</p>
-                <button class="create-contact-btn">
-                    <span>Create Contact</span>
-                    <img src="../assets/icons/check.svg" alt="check icon">
-                </button>
-            </form>
-        </dialog>
+                <form class="dialog-contact-details">
+                    <div class="input-wrapper invalid-input">
+                        <input class="input-field" type="text" name="dialog-contact-name" id="contactName" required
+                            placeholder="Name">
+                        <img src="../assets/icons/person.svg" alt="">
+                    </div>
+                    <div class="input-wrapper">
+                        <input class="input-field" type="email" name="dialog-contact-email" id="contactEmail" required
+                            placeholder="Email">
+                        <img src="../assets/icons/mail.svg" alt="">
+                    </div>
+                    <div class="input-wrapper">
+                        <input class="input-field" type="tel" name="contact-tel" id="contactTel" required
+                            placeholder="Phone">
+                        <img src="../assets/icons/call.svg" alt="">
+                    </div>
+                    <div class="form-buttons" id="formButtons">
+                        <button class="form-button form-secondary-button cancel-btn">
+                            <span>Cancel</span>
+                            <img src="../assets/icons/close-dark.svg" alt="close dialog">
+                        </button>
+                        <button class="form-button form-primary-button">
+                            <span>Create Contact</span>
+                            <img src="../assets/icons/check.svg" alt="create new contact">
+                        </button>
+                    </div>
+                </form>
+            </dialog>
         </main>
     </div>
 
