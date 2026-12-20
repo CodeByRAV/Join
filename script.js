@@ -8,6 +8,7 @@ async function init() {
   renderUserInitials();
   initHeaderEvents();
   await loadBoardDataFromDatabase();
+  addLoggedInUserToContacts();
 }
 
 /**
@@ -55,12 +56,7 @@ function toggleUserMenu(event) {
 function closeMenuOnOutsideClick(event) {
   const menu = document.getElementById("user-dropdown");
   const wrapper = document.querySelector(".user-menu-wrapper");
-  if (
-    menu &&
-    wrapper &&
-    event.target instanceof Node &&
-    !wrapper.contains(event.target)
-  ) {
+  if (menu && wrapper && event.target instanceof Node && !wrapper.contains(event.target)) {
     menu.classList.add("display-none");
   }
 }
@@ -75,10 +71,23 @@ function handleLogout() {
   window.location.href = "index.html";
 }
 
-function getFirstCharacter(string) {
-  return string.toUpperCase().slice(0, 1);
+/**
+ * Returns the first character of a text in uppercase.
+ *
+ * @param {string} text
+ * @returns {string}
+ */
+function getFirstCharacterAsUpperCase(text) {
+  return text.toUpperCase().slice(0, 1);
 }
 
+/**
+ * Returns initials of a full name. Use first letter of first name and last name.
+ * Single names return one letter.
+ * 
+ * @param {string} name
+ * @returns {string}
+ */
 function getInitials(name) {
   let splittedName = name.split(" ");
   let initials = "";
@@ -89,19 +98,59 @@ function getInitials(name) {
   return initials;
 }
 
-function getElementWithId(array, Id) {
-  for(const element of array) {
-    if (element.id === Id) {
+/**
+ * Finds an element by its id in an array. Returns the element or undefined if nothing is found.
+ * 
+ * @param {Object[]} array - array to search through.
+ * @param {string} id - Id of element to find.
+ * @returns {Object|undefined} Found element or undefined.
+ */
+function getElementWithId(array, id) {
+  for (const element of array) {
+    if (element.id === id) {
       return element;
     }
   }
 }
 
+/**
+ * Adds logged in user to contacts, if someone is logged in.
+ * 
+ * @returns {void}
+ */
+function addLoggedInUserToContacts() {
+  if (currentUser) {
+    contacts.push(currentUser);
+    addAvatarColorToCurrentUser();
+  }
+}
+
+/**
+ * Adds a static avatarColor to currently logged in user.
+ * 
+ * @returns {void}
+ */
+function addAvatarColorToCurrentUser() {
+  currentUser.avatarColor = "teal";
+}
+
+/**
+ * Opens HTML dialog with given id.
+ * 
+ * @param {string} elementId - Id of HTML element.
+ * @returns {void}
+ */
 function openDialog(elementId) {
   let dialogRef = document.getElementById(elementId);
   dialogRef.showModal();
 }
 
+/**
+ * Closes HTML dialog with given id.
+ * 
+ * @param {string} elementId - Id of HTML element
+ * @returns {void}
+ */
 function closeDialog(elementId) {
   let dialogRef = document.getElementById(elementId);
   dialogRef.close();

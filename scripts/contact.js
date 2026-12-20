@@ -1,3 +1,8 @@
+/**
+ * Initializes the contact page.
+ * 
+ * @returns {Promise<void>}
+ */
 async function initContacts() {
   await init();
   sortContacts();
@@ -6,10 +11,20 @@ async function initContacts() {
   document.addEventListener("click", closeContactDetailsOnOutsideClick);
 }
 
+/**
+ * Sorts the contacts array by name.
+ * 
+ * @returns {void}
+ */
 function sortContacts() {
   contacts.sort((a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase()));
 }
 
+/**
+ * Renders the contact list into the html element.
+ * 
+ * @returns {void}
+ */
 function renderContactList() {
   let contactList = document.getElementById("contactList");
   let htmlText = "";
@@ -18,11 +33,16 @@ function renderContactList() {
   contactList.innerHTML = htmlText;
 }
 
+/**
+ * Returns the HTML of the whole contact list.
+ * 
+ * @returns {string}
+ */
 function getContactList() {
   let htmlText = "";
   let previousFirstCharacter = "";
   for (const contact of contacts) {
-    let firstCharacter = getFirstCharacter(contact.name);
+    let firstCharacter = getFirstCharacterAsUpperCase(contact.name);
     if (firstCharacter !== previousFirstCharacter) {
       htmlText += getContactSeparator(firstCharacter);
     }
@@ -32,18 +52,29 @@ function getContactList() {
   return htmlText;
 }
 
+/**
+ * Opens the contact details. Prevents event bubbling.
+ * 
+ * @param {MouseEvent} event 
+ * @param {string} contactId - Id of the contact to show.
+ * @returns {void}
+ */
 function openContactDetailView(event, contactId) {
   let sectionRef = document.getElementById("contactDetailView");
   let contactDetailRef = document.getElementById("contactDetail");
   let contact = getElementWithId(contacts, contactId);
   let initials = getInitials(contact.name);
-  console.log(contact.phonenumber);
   let phonenumberDetails = contact.phonenumber !== undefined ? getPhonenumberDetails(contact): "";
   contactDetailRef.innerHTML = getDetailedContactView(contact, initials, phonenumberDetails);
   sectionRef.classList.add("open");
   event.stopPropagation();
 }
 
+/**
+ * Closes the contact details.
+ * 
+ * @returns {void}
+ */
 function closeContactDetailView() {
   let sectionRef = document.getElementById("contactDetailView");
   let contactDetailRef = document.getElementById("contactDetail");
@@ -51,12 +82,24 @@ function closeContactDetailView() {
   sectionRef.classList.remove("open");
 }
 
+/**
+ * Toggles the dropdown menu for the contact. Prevents event bubbling.
+ * 
+ * @param {MouseEvent} event
+ * @returns {void}
+ */
 function toggleContactOptions(event) {
   let menuRef = document.getElementById("contactOptions");
   menuRef.classList.toggle("open");
   event.stopPropagation();
 }
 
+/**
+ * Closes the dropdown menu for the contact.
+ * 
+ * @param {MouseEvent} event
+ * @returns {void}
+ */
 function closeMenuOnOutsideClick(event) {
   const menuRef = document.getElementById("contactOptions");
   const wrapperRef = document.querySelector(".contact-dropdown-item");
@@ -70,6 +113,12 @@ function closeMenuOnOutsideClick(event) {
   }
 }
 
+/**
+ * Closes the contact details when clicking outside of them.
+ * 
+ * @param {MouseEvent} event
+ * @returns {void}
+ */
 function closeContactDetailsOnOutsideClick(event) {
   const menuRef = document.getElementById("contactDetailView");
   if (
