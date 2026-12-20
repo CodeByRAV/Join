@@ -5,7 +5,7 @@ function getContactSeparator(char) {
 }
 
 function getContactPreview(initials, contact) {
-    return `<button class="contact-preview" onclick="openContactDetailView('${contact.id}')">
+    return `<button class="contact-preview" onclick="openContactDetailView(event, '${contact.id}')">
                 <p class="initials-small-icon initials-icon avatar-bg-${contact.avatarColor}">
                     ${initials}
                 </p>

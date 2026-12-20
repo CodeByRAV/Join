@@ -3,6 +3,7 @@ async function initContacts() {
   sortContacts();
   renderContactList();
   document.addEventListener("click", closeMenuOnOutsideClick);
+  document.addEventListener("click", closeContactDetailsOnOutsideClick);
 }
 
 function sortContacts() {
@@ -31,7 +32,7 @@ function getContactList() {
   return htmlText;
 }
 
-function openContactDetailView(contactId) {
+function openContactDetailView(event, contactId) {
   let sectionRef = document.getElementById("contactDetailView");
   let contactDetailRef = document.getElementById("contactDetail");
   let contact = getElementWithId(contacts, contactId);
@@ -40,6 +41,7 @@ function openContactDetailView(contactId) {
   let phonenumberDetails = contact.phonenumber !== undefined ? getPhonenumberDetails(contact): "";
   contactDetailRef.innerHTML = getDetailedContactView(contact, initials, phonenumberDetails);
   sectionRef.classList.add("open");
+  event.stopPropagation();
 }
 
 function closeContactDetailView() {
@@ -65,5 +67,16 @@ function closeMenuOnOutsideClick(event) {
     !wrapperRef.contains(event.target)
   ) {
     menuRef.classList.remove("open");
+  }
+}
+
+function closeContactDetailsOnOutsideClick(event) {
+  const menuRef = document.getElementById("contactDetailView");
+  if (
+    menuRef &&
+    event.target instanceof Node &&
+    !menuRef.contains(event.target)
+  ) {
+    closeContactDetailView();
   }
 }
