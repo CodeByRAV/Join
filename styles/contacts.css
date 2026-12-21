@@ -265,6 +265,7 @@ h2 {
     display: flex;
     align-items: center;
     gap: 20px;
+    flex-wrap: wrap;
 }
 
 .name-styling-wrapper {
@@ -272,7 +273,7 @@ h2 {
 }
 
 .contact-detail-name {
-    white-space: nowrap;
+    white-space: wrap;
     overflow: hidden;
     text-overflow: ellipsis;
     font-size: 2.25rem;
