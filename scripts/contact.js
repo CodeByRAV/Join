@@ -8,6 +8,8 @@ async function initContacts() {
   sortContacts();
   renderContactList();
   //openDialog("contactDialog");
+  let dialogRef = document.getElementById('contactDialog');
+  dialogRef.addEventListener("cancel", (event) => closeDialogAnimatedOnCancel(event));
   document.addEventListener("click", closeMenuOnOutsideClick);
   document.addEventListener("click", closeContactDetailsOnOutsideClick);
   document.addEventListener("click", (event) => closeDialogOnOutsideClick(event, 'contactDialog'));
@@ -64,10 +66,12 @@ function getContactList() {
 function openContactDetailView(event, contactId) {
   let sectionRef = document.getElementById("contactDetailView");
   let contactDetailRef = document.getElementById("contactDetail");
+  let contactOptionsRef = document.getElementById("contactOptions");
   let contact = getElementWithId(contacts, contactId);
   let initials = getInitials(contact.name);
   let phonenumberDetails = contact.phonenumber !== undefined ? getPhonenumberDetails(contact): "";
   contactDetailRef.innerHTML = getDetailedContactView(contact, initials, phonenumberDetails);
+  contactOptionsRef.innerHTML = getContactMobileDropdownControls(contact);
   sectionRef.classList.add("open");
   event.stopPropagation();
 }
@@ -123,10 +127,12 @@ function closeMenuOnOutsideClick(event) {
  */
 function closeContactDetailsOnOutsideClick(event) {
   const menuRef = document.getElementById("contactDetailView");
+  const dialogRef = document.getElementById("contactDialog");
   if (
     menuRef &&
     event.target instanceof Node &&
-    !menuRef.contains(event.target)
+    !menuRef.contains(event.target) &&
+    !event.target.closest('#contactDialog')
   ) {
     closeContactDetailView();
   }
@@ -155,4 +161,48 @@ function closeAnimatedDialog(dialogId) {
   let dialogRef = document.getElementById(dialogId);
   dialogRef.classList.add("close");  
   dialogRef.addEventListener("animationend", () => closeDialog(dialogId), {once: true});
+}
+
+/**
+ * Closes the contact dialog animated on cancel event.
+ * 
+ * @param {Event} event 
+ */
+function closeDialogAnimatedOnCancel(event) {
+  event.preventDefault();
+  closeAnimatedDialog('contactDialog');
+}
+
+/**
+ * Renders the content for add contact dialog and opens the dialog for it.
+ */
+function openAddContactDialog() {
+  let dialogDescriptionRef = document.getElementById('dialogDescription');
+  let contactLogoRef = document.getElementById('contactLogo');
+  let formButtonsRef = document.getElementById('formButtons');
+  dialogDescriptionRef.innerHTML = getAddNewContactDescription();
+  contactLogoRef.innerHTML = getAddNewContactLogo();
+  formButtonsRef.innerHTML = getAddNewContactFormButtons();
+  openDialog('contactDialog');
+}
+/**
+ * Renders the content for edit contact dialog and opens the dialog for it.
+ * @param {string} contactId 
+ */
+function openEditContactDialog(contactId) {
+  let contact = getElementWithId(contacts, contactId)
+  let initials = getInitials(contact.name);
+  let dialogDescriptionRef = document.getElementById('dialogDescription');
+  let contactLogoRef = document.getElementById('contactLogo');
+  let formButtonsRef = document.getElementById('formButtons');
+  let inputNameRef = document.getElementById('contactName');
+  let inputEmailRef = document.getElementById('contactEmail');
+  let inputPhonenumberRef = document.getElementById('contactPhonenumber');
+  inputNameRef.value = contact.name;
+  inputEmailRef.value = contact.email;
+  if (contact.phonenumber !== undefined) inputPhonenumberRef.value = contact.phonenumber;
+  dialogDescriptionRef.innerHTML = getEditContactDescription();
+  contactLogoRef.innerHTML = getExistingContactInitialsLogo(contact, initials);
+  formButtonsRef.innerHTML = getEditContactFormButtons();
+  openDialog('contactDialog');
 }
