@@ -15,6 +15,7 @@
     height: calc(var(--min-viewport-height) - 156px);
     overflow-y: auto;
     background-color: var(--color-bg-white);
+    scrollbar-gutter: stable;
 }
 
 .contact-detail-view {
@@ -375,7 +376,7 @@ h2 {
 
     .contact-detail-view {
         display: block;
-        padding: 64px 0px 32px 32px;
+        padding: 64px 48px 32px 32px;
     }
 
     .contact-detail-view.open {
@@ -421,7 +422,7 @@ h2 {
 
 }
 
-@media screen and (min-width: 1200px) {
+@media screen and (min-width: 1250px) {
     .page-intro p {
         font-size: var(--fs-h3);
     }
@@ -438,5 +439,11 @@ h2 {
 
     .contact-detail-name {
         font-size: var(--fs-h2);
+    }
+}
+
+@media screen and (min-width: 1440px) {
+    .contact-detail-view {
+        padding-right: calc(48px + calc(100vw - 1440px));
     }
 }
