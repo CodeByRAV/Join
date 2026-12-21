@@ -50,7 +50,7 @@ function getDetailedContactView(contact, initials, phonenumberdetails) {
                                         alt="">Edit</button>
                             </li>
                             <li>
-                                <button class="desktop-options-btn"><img src="../assets/icons/delete.svg"
+                                <button onclick="deleteContact('${contact.id}')" class="desktop-options-btn"><img src="../assets/icons/delete.svg"
                                         alt="">Delete</button>
                             </li>
                         </ul>
@@ -101,7 +101,7 @@ function getContactMobileDropdownControls(contact) {
                         alt="">Edit</button>
             </li>
             <li>
-                <button class="contact-dropdown-item"><img src="../assets/icons/delete.svg"
+                <button class="contact-dropdown-item" onclick="deleteContact('${contact.id}')"><img src="../assets/icons/delete.svg"
                         alt="">Delete</button>
             </li>`
 }
@@ -176,10 +176,11 @@ function getAddNewContactFormButtons() {
 /**
  * Returns the HTML of the form buttons (delete and save) in the edit contact dialog.
  *
+ * @param {Object} contact - Object with all contact information.
  * @returns {string}
  */
-function getEditContactFormButtons() {
-    return `<button class="form-button form-secondary-button">
+function getEditContactFormButtons(contact) {
+    return `<button onclick="deleteContact('${contact.id}')" class="form-button form-secondary-button" type="button">
                 <span>Delete</span>
             </button>
             <button class="form-button form-primary-button">

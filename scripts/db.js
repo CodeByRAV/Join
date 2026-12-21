@@ -250,8 +250,8 @@ async function addDataToDatabase(tablename, array, entry) {
 }
 
 /**
- * Loads all contacts and tasks from the database
- * and stores them in the global `contacts` and `tasks` arrays.
+ * Loads all contacts, users and tasks from the database
+ * and stores them in the global `contacts`, `users` and `tasks` arrays.
  *
  * @async
  * @returns {Promise<void>} Resolves when both arrays have been filled.
@@ -259,4 +259,5 @@ async function addDataToDatabase(tablename, array, entry) {
 async function loadBoardDataFromDatabase() {
   contacts = await getDatabaseElementsWithFirebaseIdsAsArray("contacts");
   tasks = await getTasksFromDatabaseAsArray("tasks");
+  users = await getDatabaseElementsWithFirebaseIdsAsArray("users");
 }
