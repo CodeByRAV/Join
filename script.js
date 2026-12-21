@@ -146,7 +146,7 @@ function openDialog(elementId) {
 }
 
 /**
- * Closes HTML dialog with given id.
+ * Closes HTML dialog with given id. Remove class for clsoing animation.
  * 
  * @param {string} elementId - Id of HTML element
  * @returns {void}
@@ -154,4 +154,5 @@ function openDialog(elementId) {
 function closeDialog(elementId) {
   let dialogRef = document.getElementById(elementId);
   dialogRef.close();
+  dialogRef.classList.remove("close");
 }

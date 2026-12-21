@@ -13,6 +13,11 @@
 .contact-dialog:open {
     display: flex;
     flex-direction: column;
+    animation: slide-in 250ms ease-in-out 1;
+}
+
+.contact-dialog.close {
+    animation: slide-out 250ms ease-in-out 1 backwards;
 }
 
 .dialog-header {
@@ -270,3 +275,9 @@
     }
 }
 
+@media screen and (min-width: 1440px) {
+    .contact-dialog {
+        margin-left: 128px;
+        margin-right: auto;
+    }
+}

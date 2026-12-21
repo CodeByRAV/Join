@@ -7,8 +7,10 @@ async function initContacts() {
   await init();
   sortContacts();
   renderContactList();
+  //openDialog("contactDialog");
   document.addEventListener("click", closeMenuOnOutsideClick);
   document.addEventListener("click", closeContactDetailsOnOutsideClick);
+  document.addEventListener("click", (event) => closeDialogOnOutsideClick(event, 'contactDialog'));
 }
 
 /**
@@ -128,4 +130,29 @@ function closeContactDetailsOnOutsideClick(event) {
   ) {
     closeContactDetailView();
   }
+}
+
+/**
+ * Closes the dialog, when clicking on the backdrop.
+ * 
+ * @param {MouseEvent} event 
+ * @param {string} dialogId 
+ */
+function closeDialogOnOutsideClick(event, dialogId) {
+  const dialogRef = document.getElementById(dialogId);
+  if (event.target === dialogRef)
+  {
+    closeAnimatedDialog(dialogId);
+  }
+}
+
+/**
+ * Animates the closingprogress of an HTML dialog.
+ * 
+ * @param {string} dialogId 
+ */
+function closeAnimatedDialog(dialogId) {
+  let dialogRef = document.getElementById(dialogId);
+  dialogRef.classList.add("close");  
+  dialogRef.addEventListener("animationend", () => closeDialog(dialogId), {once: true});
 }
