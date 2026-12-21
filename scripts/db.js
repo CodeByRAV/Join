@@ -37,7 +37,7 @@ async function getDataFromDatabase(path = "") {
  * @param {Object} data - The data of the new entry.
  * @returns {Promise<{name: string}>} The Firebase response; `name` contains the generated ID.
  */
-async function postDataToDatabase(path = "", data) {
+async function postDataToDatabase(data, path = "") {
   let response = await fetch(BASE_URL + path + ".json", {
     headers: {
       "Content-Type": "application/json",

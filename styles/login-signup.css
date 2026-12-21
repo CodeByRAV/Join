@@ -7,7 +7,6 @@
 
     min-height: 100dvh;
     padding: 48px 16px 24px;
-    box-sizing: border-box;
 }
 
 .login-logo {
@@ -19,8 +18,8 @@
 .login-card {
     width: 100%;
     max-width: 400px;
+
     padding: 32px 24px;
-    box-sizing: border-box;
 
     background-color: #ffffff;
     border-radius: 30px;
@@ -28,7 +27,6 @@
 }
 
 .login-title {
-    margin: 0;
     text-align: center;
     font-size: 40px;
     font-weight: 700;
@@ -36,18 +34,22 @@
 
 .login-title-underline {
     display: block;
+
     width: 80px;
     height: 2px;
+
     margin: 8px auto 32px;
+
     background-color: #29abe2;
 }
 
 /* Sign-up heading: back arrow left, title centered */
 .signup-heading {
-    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
+
+    position: relative;
 }
 
 .signup-back-link {
@@ -69,10 +71,10 @@
 .login-input input {
     width: 100%;
     padding: 12px 16px;
-    box-sizing: border-box;
 
     border: 1px solid #a8a8a8;
     border-radius: 10px;
+
     font-size: 16px;
     color: #2a3647;
 }
@@ -103,13 +105,13 @@
 
     min-width: 140px;
     padding: 12px 24px;
-    box-sizing: border-box;
-
     border-radius: 8px;
+
     font-family: inherit;
     font-size: 16px;
     font-weight: 600;
     text-decoration: none;
+
     cursor: pointer;
 }
 
@@ -131,7 +133,9 @@
 
 .login-button-secondary {
     background-color: #ffffff;
+
     color: #2a3647;
+
     border: 1px solid #2a3647;
 }
 
@@ -141,6 +145,7 @@
 
 .login-button-small {
     min-width: 0;
+
     padding: 8px 16px;
 }
 
@@ -158,7 +163,9 @@
 .signup-privacy input {
     width: 16px;
     height: 16px;
+
     margin: 0;
+
     accent-color: #2a3647;
 }
 
@@ -204,12 +211,13 @@
     transform: translateX(-50%);
 
     min-width: 280px;
+
     padding: 16px 24px;
-    box-sizing: border-box;
+    border-radius: 16px;
 
     background-color: #2a3647;
+
     color: #ffffff;
-    border-radius: 16px;
     font-size: 16px;
     text-align: center;
 
@@ -236,6 +244,7 @@
         bottom: auto;
         left: auto;
         right: 24px;
+
         transform: none;
     }
 }
