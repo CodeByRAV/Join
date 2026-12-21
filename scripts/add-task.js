@@ -32,6 +32,7 @@ function clearForm(form) {
     }
     selectedCategory = '';
     document.getElementById('category-selection').innerText = 'Select task category';
+    document.getElementById('prio-medium').checked = true;
     return false
 }
 
