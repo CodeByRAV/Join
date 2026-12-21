@@ -1,4 +1,5 @@
 const taskForm = document.querySelector('form');
+let selectedCategory = '';
 
 /**
  * When an onclick has this function, it opens or closes a dropwdown list.
@@ -29,6 +30,8 @@ function clearForm(form) {
                 inputs[i].checked = false;
         }
     }
+    selectedCategory = '';
+    document.getElementById('category-selection').innerText = 'Select task category';
     return false
 }
 
@@ -39,7 +42,7 @@ function validateTaskFormTitle() {
     if (title.value === "") {
         titleError.classList.remove('d-none');
         isValid = false;
-    }   else {
+    } else {
         titleError.classList.add('d-none');
     }
     return isValid
@@ -52,21 +55,20 @@ function validateTaskFormDate() {
     if (title.value === "") {
         titleError.classList.remove('d-none');
         isValid = false;
-    }   else {
+    } else {
         titleError.classList.add('d-none');
     }
     return isValid
 }
 
 function validateTaskFormCategory() {
-    const title = document.getElementById('category-selection');
-    const titleError = document.getElementById('category-selection-error');
+    const categoryError = document.getElementById('category-selection-error');
     let isValid = true
-    if (title.value === "") {
-        titleError.classList.remove('d-none');
+    if (selectedCategory === "") {
+        categoryError.classList.remove('d-none');
         isValid = false;
-    }   else {
-        titleError.classList.add('d-none');
+    } else {
+        categoryError.classList.add('d-none');
     }
     return isValid
 }
@@ -77,9 +79,16 @@ taskForm.addEventListener('submit', function (event) {
     let validDate = validateTaskFormDate();
     let validCategory = validateTaskFormCategory();
     event.preventDefault();
-        if (!validTitle || !validDate || !validCategory) {
-        return   
+    if (!validTitle || !validDate || !validCategory) {
+        return
     } else {
-        createTask();   
+        createTask();
     }
 })
+
+function selectCategory(value, label) {
+    selectedCategory = value;
+    document.getElementById('category-selection').innerText = label;
+    toggleDropdown('category-content');
+}
+
