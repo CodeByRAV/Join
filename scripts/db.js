@@ -1,7 +1,9 @@
 const BASE_URL =
   "https://join3333-development-database-default-rtdb.europe-west1.firebasedatabase.app/";
-let currentUser = undefined;
 let contacts = [];
+
+/** @type {User|undefined} */
+let currentUser = undefined;
 
 /**
  * A task as stored in the local array.
@@ -296,4 +298,26 @@ async function addDataToDatabase(tablename, array, entry) {
 async function loadBoardDataFromDatabase() {
   contacts = await getDatabaseElementsWithFirebaseIdsAsArray("contacts");
   tasks = await getTasksFromDatabaseAsArray("tasks");
+}
+
+/**
+ * Loads all registered users from the database into the global `users` array.
+ * @async
+ * @returns {Promise<void>}
+ */
+async function loadUsers() {
+  users = await getDatabaseElementsWithFirebaseIdsAsArray("users");
+}
+
+/**
+ * Restores the logged-in user from the stored id and sets the global `currentUser`.
+ * @async
+ * @returns {Promise<void>}
+ */
+async function loadCurrentUser() {
+  const storedUserId = localStorage.getItem("userId");
+  currentUser = undefined;
+  if (!storedUserId) return;
+  await loadUsers();
+  currentUser = users.find((user) => user.id === storedUserId);
 }

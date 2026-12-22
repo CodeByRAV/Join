@@ -206,15 +206,6 @@ function validatePrivacyField(privacyAccepted) {
 }
 
 /**
- * Loads all registered users from the database into the global `users` array.
- * @async
- * @returns {Promise<void>}
- */
-async function loadUsers() {
-  users = await getDatabaseElementsWithFirebaseIdsAsArray("users");
-}
-
-/**
  * Finds the registered user with the given email address.
  * @param {string} emailAddress - Lowercased email address.
  * @returns {User|undefined}
@@ -236,22 +227,22 @@ function findUserByCredentials(emailAddress, password) {
 }
 
 /**
- * Stores the name of the logged-in user and opens the summary page.
+ * Stores the id of the logged-in user and opens the summary page.
  * @param {User} user - The matching user from the database.
  * @returns {void}
  */
 function startUserSession(user) {
   localStorage.removeItem("isGuest");
-  localStorage.setItem("userName", user.name);
+  localStorage.setItem("userId", user.id);
   window.location.href = "html/summary.html";
 }
 
 /**
- * Starts a guest session without a user name and opens the summary page.
+ * Starts a guest session without a user and opens the summary page.
  * @returns {void}
  */
 function startGuestSession() {
-  localStorage.removeItem("userName");
+  localStorage.removeItem("userId");
   localStorage.setItem("isGuest", "true");
   window.location.href = "html/summary.html";
 }

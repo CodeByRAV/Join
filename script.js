@@ -4,6 +4,7 @@
  */
 async function init() {
   await includeHTML();
+  await loadCurrentUser();
   setActiveNavLink();
   renderUserInitials();
   initHeaderEvents();
@@ -11,15 +12,29 @@ async function init() {
 }
 
 /**
- * Renders stored user initials inside the header user button.
+ * Renders the initials of the logged-in user inside the header user button.
  * @returns {void}
  */
 function renderUserInitials() {
-  const userBtn = document.getElementById("user-btn");
-  const initials = localStorage.getItem("userName");
-  if (userBtn && initials) {
-    userBtn.textContent = initials;
+  const userButton = document.getElementById("user-btn");
+  if (!userButton || !currentUser) return;
+  userButton.textContent = getInitials(currentUser.name);
+}
+
+/**
+ *
+ *Returns initials of a full name. Use first letter of first name and last name.
+ *Single names return one letter.
+ *@param {string} name
+ *@returns {string}*/
+function getInitials(name) {
+  let splittedName = name.split(" ");
+  let initials = "";
+  initials += splittedName[0].toUpperCase().slice(0, 1);
+  if (splittedName.length > 1) {
+    initials += splittedName[splittedName.length - 1].toUpperCase().slice(0, 1);
   }
+  return initials;
 }
 
 /**
@@ -72,5 +87,5 @@ function closeMenuOnOutsideClick(event) {
 function handleLogout() {
   localStorage.removeItem("userName");
   localStorage.removeItem("isGuest");
-  window.location.href = "index.html";
+  window.location.href = "/index.html";
 }
