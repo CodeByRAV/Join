@@ -115,5 +115,18 @@ async function createTask() {
         console.error('Error creating task:', error);
     } finally {
         clearForm(taskForm);
+    showToast('Task created successfully!');
     }
+}
+
+function showToast(message) {
+    const toast = document.getElementById('toast');
+    toast.innerHTML = message;
+    toast.classList.add('show');
+    setTimeout(stopToast, 3000);
+}
+
+function stopToast() {
+    const toast = document.getElementById('toast');
+    toast.classList.remove('show');
 }
