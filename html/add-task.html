@@ -40,8 +40,8 @@
                             name="task-description">
 
                         <label for="task-due-date">Due date<span class="required">*</span></label>
-                        <input class="calendar-icon" type="text" placeholder="dd/mm/yyyy" id="task-due-date"
-                            name="task-due-date" required>
+                        <input class="calendar-icon" type="date" placeholder="dd/mm/yyyy" id="task-due-date"
+                            name="task-due-date" onclick="this.showPicker()" required>
                         <span class="error-message d-none" id="task-due-date-error">This field is required*</span>
                     </div>
                     <div class="separator">
