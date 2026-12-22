@@ -87,9 +87,33 @@ taskForm.addEventListener('submit', function (event) {
     }
 })
 
+function getTaskFromForm() {
+    const checkedPriority = document.querySelector('input[name="priority"]:checked');
+    return {
+        title: document.getElementById('task-name').value.trim(),
+        description: document.getElementById('task-description').value.trim(),
+        dueDate: document.getElementById('task-due-date').value.trim(),
+        priority: checkedPriority ? checkedPriority.value : null,
+        assignedTo: [],
+        category: selectedCategory,
+        subtasks: [],
+        status: 'toDo'
+    };
+}
+
 function selectCategory(value, label) {
     selectedCategory = value;
     document.getElementById('category-selection').innerText = label;
     toggleDropdown('category-content');
 }
 
+async function createTask() {
+    try {
+        const task = getTaskFromForm();
+        await addTaskToDatabase('tasks', tasks, task);
+    } catch (error) {
+        console.error('Error creating task:', error);
+    } finally {
+        clearForm(taskForm);
+    }
+}
