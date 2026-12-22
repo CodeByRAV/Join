@@ -5,6 +5,9 @@ let currentUser = {
   name: "Klaus Hubert",
   password: "Klaus#2024",
 };
+let currentUserId = "-P8MRhAxVIopi-glh_T3";
+// Für Praxis
+// let currentUserId = localStorage.getItem("currentUserId");
 let contacts = [];
 let tasks = [];
 let users = [];

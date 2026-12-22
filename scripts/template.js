@@ -162,11 +162,11 @@ function getEditContactDescription() {
  * @returns {string}
  */
 function getAddNewContactFormButtons() {
-    return `<button class="form-button form-secondary-button cancel-btn">
+    return `<button class="form-button form-secondary-button cancel-btn" type="button" onclick="closeAnimatedDialog('contactDialog');">
                 <span>Cancel</span>
                 <img src="../assets/icons/close-dark.svg" alt="close dialog">
             </button>
-            <button class="form-button form-primary-button">
+            <button class="form-button form-primary-button" onclick="addNewContact()" type="button">
                 <span>Create Contact</span>
                 <img src="../assets/icons/check.svg" alt="create new contact">
             </button>
@@ -183,7 +183,7 @@ function getEditContactFormButtons(contact) {
     return `<button onclick="deleteContact('${contact.id}')" class="form-button form-secondary-button" type="button">
                 <span>Delete</span>
             </button>
-            <button class="form-button form-primary-button">
+            <button onclick="editExistingContactListEntry('${contact.id}')" class="form-button form-primary-button" type="button">
                 <span>Save</span>
                 <img src="../assets/icons/check.svg" alt="Save changes">
             </button>

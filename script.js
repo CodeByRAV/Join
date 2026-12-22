@@ -68,7 +68,8 @@ function closeMenuOnOutsideClick(event) {
 function handleLogout() {
   localStorage.removeItem("userInitials");
   localStorage.removeItem("isGuest");
-  window.location.href = "index.html";
+  localStorage.removeItem("currentUserId");
+  window.location.href = "/index.html";
 }
 
 /**
@@ -84,7 +85,7 @@ function getFirstCharacterAsUpperCase(text) {
 /**
  * Returns initials of a full name. Use first letter of first name and last name.
  * Single names return one letter.
- * 
+ *
  * @param {string} name
  * @returns {string}
  */
@@ -100,7 +101,7 @@ function getInitials(name) {
 
 /**
  * Finds an element by its id in an array. Returns the element or undefined if nothing is found.
- * 
+ *
  * @param {Object[]} array - array to search through.
  * @param {string} id - Id of element to find.
  * @returns {Object|undefined} Found element or undefined.
@@ -115,28 +116,24 @@ function getElementWithId(array, id) {
 
 /**
  * Adds logged in user to contacts, if someone is logged in.
- * 
+ *
  * @returns {void}
  */
 function addLoggedInUserToContacts() {
-  if (currentUser) {
-    contacts.push(currentUser);
-    addAvatarColorToCurrentUser();
+  if (currentUserId) {
+    // contacts.push(currentUser);
+    // addAvatarColorToCurrentUser();
+    let currentUser = getElementWithId(users, currentUserId);
+    if (currentUser) {
+      currentUser.avatarColor = "teal";
+      contacts.push(currentUser);
+    }
   }
 }
 
 /**
- * Adds a static avatarColor to currently logged in user.
- * 
- * @returns {void}
- */
-function addAvatarColorToCurrentUser() {
-  currentUser.avatarColor = "teal";
-}
-
-/**
  * Opens HTML dialog with given id.
- * 
+ *
  * @param {string} elementId - Id of HTML element.
  * @returns {void}
  */
@@ -147,7 +144,7 @@ function openDialog(elementId) {
 
 /**
  * Closes HTML dialog with given id. Remove class for clsoing animation.
- * 
+ *
  * @param {string} elementId - Id of HTML element
  * @returns {void}
  */
@@ -155,4 +152,27 @@ function closeDialog(elementId) {
   let dialogRef = document.getElementById(elementId);
   dialogRef.close();
   dialogRef.classList.remove("close");
+}
+
+/**
+ * Sets an error message below an invalid input.
+ *
+ * @param {string} wrapperId
+ * @param {string} errormessage
+ */
+function setErrorMessage(wrapperId, errormessage) {
+  let wrapperRef = document.getElementById(wrapperId);
+  wrapperRef.classList.add("invalid-input");
+  wrapperRef.setAttribute("data-error", errormessage);
+}
+
+/**
+ * Removes an error message below an valid input.
+ *
+ * @param {string} wrapperId
+ */
+function removeErrorMessage(wrapperId) {
+  let wrapperRef = document.getElementById(wrapperId);
+  wrapperRef.classList.remove("invalid-input");
+  wrapperRef.removeAttribute("data-error");
 }

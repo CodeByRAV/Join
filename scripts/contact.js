@@ -7,7 +7,6 @@ async function initContacts() {
   await init();
   sortContacts();
   renderContactList();
-  //openDialog("contactDialog");
   let dialogRef = document.getElementById("contactDialog");
   dialogRef.addEventListener("cancel", (event) => closeDialogAnimatedOnCancel(event));
   document.addEventListener("click", closeMenuOnOutsideClick);
@@ -148,6 +147,7 @@ function closeDialogOnOutsideClick(event, dialogId) {
  */
 function closeAnimatedDialog(dialogId) {
   let dialogRef = document.getElementById(dialogId);
+  resetInputFormErrorMessages();
   if (dialogRef.open) {
     dialogRef.classList.add("close");
     dialogRef.addEventListener("animationend", () => closeDialog(dialogId), { once: true });
@@ -171,9 +171,15 @@ function openAddContactDialog() {
   let dialogDescriptionRef = document.getElementById("dialogDescription");
   let contactLogoRef = document.getElementById("contactLogo");
   let formButtonsRef = document.getElementById("formButtons");
+  let inputNameRef = document.getElementById("contactName");
+  let inputEmailRef = document.getElementById("contactEmail");
+  let inputPhonenumberRef = document.getElementById("contactPhonenumber");
   dialogDescriptionRef.innerHTML = getAddNewContactDescription();
   contactLogoRef.innerHTML = getAddNewContactLogo();
   formButtonsRef.innerHTML = getAddNewContactFormButtons();
+  inputNameRef.value = "";
+  inputEmailRef.value = "";
+  inputPhonenumberRef.value = "";
   openDialog("contactDialog");
 }
 
@@ -192,7 +198,7 @@ function openEditContactDialog(contactId) {
   let inputPhonenumberRef = document.getElementById("contactPhonenumber");
   inputNameRef.value = contact.name;
   inputEmailRef.value = contact.email;
-  if (contact.phonenumber !== undefined) inputPhonenumberRef.value = contact.phonenumber;
+  contact.phonenumber !== undefined ? (inputPhonenumberRef.value = contact.phonenumber) : (inputPhonenumberRef.value = "");
   dialogDescriptionRef.innerHTML = getEditContactDescription();
   contactLogoRef.innerHTML = getExistingContactInitialsLogo(contact, initials);
   formButtonsRef.innerHTML = getEditContactFormButtons(contact);
@@ -208,7 +214,7 @@ function openEditContactDialog(contactId) {
 function getDeleteContactInformation(entryId) {
   let targettable = "contacts";
   let targetarray = contacts;
-  if (entryId === currentUser.id) {
+  if (entryId === currentUserId) {
     targettable = "users";
     targetarray = users;
   }
@@ -229,11 +235,11 @@ async function deleteContact(entryId) {
   try {
     await deleteContactFromTasks(entryId);
     await deleteEntryFromDatabase(targettable, targetarray, contact);
-    if (entryId === currentUser.id) deleteEntryFromArray(contacts, entryId);
+    if (entryId === currentUserId) deleteEntryFromArray(contacts, entryId);
     renderContactList();
     closeContactDetailView();
     closeAnimatedDialog("contactDialog");
-    if (entryId === currentUser.id) handleLogout();
+    if (entryId === currentUserId) handleLogout();
   } catch (error) {
     console.log(`Something went wrong ${error}`);
   }
@@ -255,4 +261,106 @@ async function deleteContactFromTasks(entryId) {
       await updateTaskInDatabase("tasks", tasks, entry);
     }
   }
+}
+
+async function addNewContact() {
+  if (isContactDataValid()) {
+    try {
+      let newContact = getContactInformation();
+      await addDataToDatabase("contacts", contacts, newContact);
+      closeAnimatedDialog("contactDialog");
+    } catch (error) {
+      console.log(`Something went wrong ${error}`);
+    }
+  }
+  //Toastmessage fehlt noch
+}
+
+async function editExistingContactListEntry(entryId) {
+  if (isContactDataValid()) {
+    let entry = structuredClone(getElementWithId(contacts, entryId));
+    let editedEntry = getContactInformation(entry);
+    try {
+      if (entryId !== currentUserId) {
+        await updateEntryInDatabase("contacts", contacts, editedEntry);
+      } else {
+        await updateEntryInDatabase("users", users, editedEntry);
+      }
+      sortContacts();
+      renderContactList();
+      closeContactDetailView();
+      closeAnimatedDialog("contactDialog");
+    } catch (error) {
+      console.log(`Something went wrong ${error}`);
+    }
+  }
+}
+
+function getContactInformation(entry={}) {
+  let contactObject = entry;
+  let inputNameRef = document.getElementById("contactName");
+  let inputEmailRef = document.getElementById("contactEmail");
+  let inputPhonenumberRef = document.getElementById("contactPhonenumber");
+  contactObject.name = inputNameRef.value;
+  contactObject.email = inputEmailRef.value;
+  if (inputPhonenumberRef.value !== "") contactObject.phonenumber = inputPhonenumberRef.value;
+  if (contactObject.avatarColor === undefined) contactObject.avatarColor = getRandomAvatarColor();
+  return contactObject;
+}
+
+function getRandomAvatarColor() {
+  let colors = ["orange", "purple", "pink", "teal", "yellow", "coral"];
+  randomIndex = Math.floor(Math.random() * colors.length);
+  return colors[randomIndex];
+}
+
+function resetInputFormErrorMessages() {
+  let inputFieldsWrapper = document.querySelectorAll(".input-wrapper");
+  for (let inputFieldIndex = 0; inputFieldIndex < inputFieldsWrapper.length; inputFieldIndex++) {
+    removeErrorMessage(inputFieldsWrapper[inputFieldIndex].id);
+  }
+}
+
+function isContactDataValid() {
+  return isPhonenumberValid() && isNameValid() && isEmailValid();
+}
+
+function isNameValid() {
+  let inputNameRef = document.getElementById("contactName");
+  if (isInputFilledOut(inputNameRef.value)) {
+    removeErrorMessage("contactNameWrapper");
+    return true;
+  } else {
+    setErrorMessage("contactNameWrapper", "A contact name is required.");
+    return false;
+  }
+}
+
+function isEmailValid() {
+  let inputEmailRef = document.getElementById("contactEmail");
+  if (isInputFilledOut(inputEmailRef.value)) {
+    //Abfrage hier später noch von Regex
+    removeErrorMessage("contactEmailWrapper");
+    return true;
+  }
+  setErrorMessage("contactEmailWrapper", "A valid email address is required.");
+  return false;
+}
+
+function isPhonenumberValid() {
+  let inputPhonenumberRef = document.getElementById("contactPhonenumber");
+  const phoneRegex = /^(\+[1-9]|0)\d{1,14}$/;
+  removeErrorMessage("contactPhonenumberWrapper");
+  if (inputPhonenumberRef.value === "") {
+    return true;
+  } else if (phoneRegex.test(inputPhonenumberRef.value)) {
+    return true;
+  } else {
+    setErrorMessage("contactPhonenumberWrapper", "A number must be valid or empty.");
+    return false;
+  }
+}
+
+function isInputFilledOut(inputValue) {
+  return inputValue !== "";
 }
