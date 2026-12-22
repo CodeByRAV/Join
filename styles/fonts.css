@@ -34,5 +34,154 @@
 * {
     font-family: "Inter", sans-serif;
     font-weight: 400;
-    color: var(--color-text-dark);
+    /* color: var(--color-text-dark); */
+}
+
+.create-btn-text {
+    font-size: var(--fs-md);
+    font-weight: 700;
+    color: var(--color-text-white);
+}
+
+.contact-dropdown-item {
+    font-size: var(--fs-sm);
+    color: var(--color-primary);
+}
+
+.contact-dropdown-item:active,
+.contact-dropdown-item:hover {
+    color: var(--color-tertiary);
+    font-weight: 700;
+    transition: all var(--transition-fast);
+}
+
+.contact-separator,
+.contact-name {
+    font-size: var(--fs-md);
+}
+
+.contact-preview:active .contact-name {
+    color: var(--color-text-white);
+}
+
+.initials-icon, .dialog-header {
+    color: var(--color-text-white);
+}
+
+.initials-small-icon {
+    font-size: var(--fs-sm);
+}
+
+.initials-medium-icon {
+    font-size: var(--fs-lg);
+}
+
+.contact-email {
+    font-size: var(--fs-sm);
+    color: var(--color-text-email);
+}
+
+.page-intro h2 {
+    font-size: var(--fs-2xl);
+    font-weight: 700;
+}
+
+.page-intro p {
+    font-size: var(--fs-md);
+}
+
+.contact-detail-name {
+    font-size: var(--fs-xl);
+    font-weight: 700;
+}
+
+.contact-detail-title {
+    font-size: var(--fs-md);
+}
+
+.desktop-options-btn {
+    font-size: var(--fs-sm);
+    color: var(--color-primary);
+}
+
+.desktop-options-btn:hover {
+    color: var(--color-tertiary);
+    font-weight: 700;
+    transition: all var(--transition-fast);
+}
+
+.contact-detail-label {
+    font-weight: 700;
+}
+
+.contact-detail-item {
+    font-size: var(--fs-sm);
+}
+
+.contact-detail-email {
+    color: var(--color-text-email);
+}
+
+.dialog-description h2 {
+    font-size: var(--fs-2xl);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--color-text-white);
+}
+
+.dialog-description p {
+    font-size: var(--fs-md);
+    color: var(--color-text-white);
+}
+
+.contact-logo span {
+    color: var(--color-text-white);
+    font-size: var(--fs-2xl);
+}
+
+.invalid-input::after {
+    font-size: var(--fs-xs);
+    color: var(--color-error);
+}
+
+.input-wrapper input {
+    font-size: var(--fs-md);
+}
+
+.form-secondary-button {
+        color: var(--color-primary);
+    font-size: var(--fs-xl);
+    font-weight: 400;
+}
+
+.form-button {
+    font-size: var(--fs-md);
+    font-weight: 700;
+}
+
+@media screen and (min-width: 1250px) {
+    .page-intro h2 {
+        font-size: var(--fs-3xl);
+    }
+
+    .page-intro p {
+        font-size: var(--fs-lg);
+    }
+
+    .initials-medium-icon {
+        font-size: var(--fs-2xl);
+    }
+
+    .contact-detail-name {
+        font-size: var(--fs-2xl);
+    }
+    
+    .dialog-description h2 {
+        font-size: var(--fs-3xl);
+    }
+
+    .dialog-description p {
+        font-size: var(--fs-lg);
+    }
+
 }
