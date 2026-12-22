@@ -1,58 +1,31 @@
-* {
+*,
+*::before,
+*::after {
     box-sizing: border-box;
-    margin: 0;
+    margin: 0px;
+    padding: 0px;
     scroll-behavior: smooth;
-    font-family: 'Inter', 'sans-serif';
-}
-
-ul {
-  padding: 0;
-  list-style: none;
 }
 
 button {
-  border: unset;
-  cursor: pointer;
+    cursor: pointer;
+    border: unset;
 }
 
-.visually-hidden {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
+button:disabled {
+    cursor: not-allowed;
+}
+
+ul {
+    padding: 0px;
+    list-style: none;
+}
+
+:html {
+    font-size: 16px;
 }
 
 .main-header{
     position: relative;
     z-index: 1;
-}
-
-.contact-list {
-  --sb-track-color: #ffffff;
-  --sb-thumb-color: #e7e7e7;
-  --sb-size: 12px;
-}
-
-.contact-list::-webkit-scrollbar {
-  width: var(--sb-size);
-}
-
-.contact-list::-webkit-scrollbar-track {
-  background: var(--sb-track-color);
-  border-radius: 3px;
-}
-
-.contact-list::-webkit-scrollbar-thumb {
-  background: var(--sb-thumb-color);
-  border-radius: 3px;
-  border: 4px solid #ffffff;
-}
-
-@supports not selector(::-webkit-scrollbar) {
-  .contact-list {
-      scrollbar-color: var(--sb-thumb-color)
-                     var(--sb-track-color);
-  }
 }
