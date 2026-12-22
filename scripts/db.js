@@ -2,6 +2,17 @@ const BASE_URL =
   "https://join3333-development-database-default-rtdb.europe-west1.firebasedatabase.app/";
 let currentUser = undefined;
 let contacts = [];
+
+/**
+ * A task as stored in the local array.
+ * @typedef {Object} Task
+ * @property {string} id - Firebase ID of the entry.
+ * @property {string} title - Title of the task.
+ * @property {string|null} description - Description, null when unset.
+ * @property {Object[]} subtasks - Subtasks, empty array when unset.
+ * @property {string[]} assignedTo - Assigned contact IDs, empty array when unset.
+ * @property {string|null} priority - Priority, null when unset.
+ */
 let tasks = [];
 
 /**
@@ -33,11 +44,11 @@ async function getDataFromDatabase(path = "") {
  * Adds a new entry under the given path in the Database.
  *
  * @async
- * @param {string} [path=""] - The database path to add the entry to, e.g. "tasks".
+ * @param {string} path - The database path to add the entry to, e.g. "tasks".
  * @param {Object} data - The data of the new entry.
  * @returns {Promise<{name: string}>} The Firebase response; `name` contains the generated ID.
  */
-async function postDataToDatabase(data, path = "") {
+async function postDataToDatabase(path, data) {
   let response = await fetch(BASE_URL + path + ".json", {
     headers: {
       "Content-Type": "application/json",
@@ -53,11 +64,11 @@ async function postDataToDatabase(data, path = "") {
  * Updates an existing entry at the given path in the Database.
  *
  * @async
- * @param {string} [path=""] - The path of the existing entry, e.g. "tasks/-P8Bv2SKnK5w4bKT4unx".
+ * @param {string} path - The path of the existing entry, e.g. "tasks/-P8Bv2SKnK5w4bKT4unx".
  * @param {Object} data - The complete new data of the entry.
  * @returns {Promise<void>} Resolves when the request has finished.
  */
-async function putDataToDatabase(path = "", data) {
+async function putDataToDatabase(path, data) {
   let response = await fetch(BASE_URL + path + ".json", {
     headers: {
       "Content-Type": "application/json",
@@ -147,8 +158,8 @@ function createPathForDataManipulation(tablename, id) {
  *
  * @async
  * @param {string} tablename - name of the targettable in the database.
- * @param {Object[]} arrayname - The local array to remove the entry from, e.g. `contacts`.
- * @param {Object} entry - The entry to delete, including its Firebase `id`.
+ * @param {{id: string}[]} arrayname - The local array to remove the entry from, e.g. `contacts`.
+ * @param {{id: string}} entry - The entry to delete, including its Firebase `id`.
  * @returns {Promise<void>} Resolves when the entry has been deleted.
  */
 async function deleteEntryFromDatabase(tablename, arrayname, entry) {
@@ -161,7 +172,7 @@ async function deleteEntryFromDatabase(tablename, arrayname, entry) {
 /**
  * Delete entry from local array.
  *
- * @param {Object[]} arrayname - The local array to remove the entry from, e.g. `contacts`.
+ * @param {{id: string}[]} arrayname - The local array to remove the entry from, e.g. `contacts`.
  * @param {string} entryId - The Firebase `id` of the entry to remove.
  * @returns {void}
  */
@@ -179,8 +190,8 @@ function deleteEntryFromArray(arrayname, entryId) {
  *
  * @async
  * @param {string} tablename - name of the targettable in the database.
- * @param {Object[]} array - The local array the entry is replaced in.
- * @param {Object} task - The local task including its Firebase `id`.
+ * @param {{id: string}[]} array - The local array the entry is replaced in.
+ * @param {{id: string, description: string|null, subtasks: Object[], assignedTo: string[]}} task - The local task including its Firebase `id`.
  * @returns {Promise<void>} Resolves when the task has been updated.
  */
 async function updateTaskInDatabase(tablename, array, task) {
@@ -201,8 +212,8 @@ async function updateTaskInDatabase(tablename, array, task) {
  *
  * @async
  * @param {string} tablename - name of the targettable in the database.
- * @param {Object[]} array - The local array the entry is replaced in.
- * @param {Object} entry - The local entry including its Firebase `id`.
+ * @param {{id: string}[]} array - The local array the entry is replaced in.
+ * @param {{id: string}} entry - The local entry including its Firebase `id`.
  * @returns {Promise<void>} Resolves when the entry has been written.
  */
 async function updateEntryInDatabase(tablename, array, entry) {
@@ -215,7 +226,7 @@ async function updateEntryInDatabase(tablename, array, entry) {
  *
  * @async
  * @param {string} tablename - name of the targettable in the database.
- * @param {Object} entry - The local entry including its Firebase `id`.
+ * @param {{id: string}} entry - The local entry including its Firebase `id`.
  * @returns {Promise<void>} Resolves when the entry has been written.
  */
 async function putEntryInDatabase(tablename, entry) {
@@ -227,8 +238,8 @@ async function putEntryInDatabase(tablename, entry) {
 /**
  * Updates the value in the array
  *
- * @param {Object[]} array - The local array the entry is replaced in
- * @param {Object} entry - The local entry including its Firebase `id`.
+ * @param {{id: string}[]} array - The local array the entry is replaced in.
+ * @param {{id: string}} entry - The local entry including its Firebase `id`.
  * @returns {void}
  */
 function updateEntryInArray(array, entry) {
@@ -245,21 +256,20 @@ function updateEntryInArray(array, entry) {
  *
  * @async
  * @param {string} tablename - The name of the target collection in the database, e.g. "tasks".
- * @param {Object[]} array - The local array the new task is added to, e.g. `tasks`.
- * @param {Object} task - The new task without `id`.
+ * @param {Task[]} array - The local array the new task is added to.
+ * @param {Omit<Task, "id">} task - The new task without `id`.
  * @returns {Promise<void>} Resolves when the task has been stored and added to the array.
  */
 async function addTaskToDatabase(tablename, array, task) {
-  let databaseEntry = {
+  const databaseEntry = {
     ...task,
     description: task.description !== "" ? task.description : null,
     subtasks: task.subtasks.length !== 0 ? JSON.stringify(task.subtasks) : null,
     assignedTo:
       task.assignedTo.length !== 0 ? JSON.stringify(task.assignedTo) : null,
   };
-  let entryId = await postDataToDatabase(tablename, databaseEntry);
-  task.id = entryId.name;
-  array.push(task);
+  const entryId = await postDataToDatabase(tablename, databaseEntry);
+  array.push({ ...task, id: entryId.name });
 }
 
 /**
@@ -272,9 +282,8 @@ async function addTaskToDatabase(tablename, array, task) {
  * @returns {Promise<void>} Resolves when the entry has been stored and added to the array.
  */
 async function addDataToDatabase(tablename, array, entry) {
-  let entryId = await postDataToDatabase(tablename, entry);
-  entry.id = entryId.name;
-  array.push(entry);
+  const entryId = await postDataToDatabase(tablename, entry);
+  array.push({ ...entry, id: entryId.name });
 }
 
 /**
