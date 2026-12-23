@@ -233,6 +233,7 @@ function getDeleteContactInformation(entryId) {
 async function deleteContact(entryId) {
   let { targettable, targetarray, contact } = getDeleteContactInformation(entryId);
   try {
+    setButtonsDisabledStatus(true, ".delete-button");
     await deleteContactFromTasks(entryId);
     await deleteEntryFromDatabase(targettable, targetarray, contact);
     if (entryId === currentUserId) deleteEntryFromArray(contacts, entryId);
@@ -241,7 +242,8 @@ async function deleteContact(entryId) {
     closeAnimatedDialog("contactDialog");
     if (entryId === currentUserId) handleLogout();
   } catch (error) {
-    console.log(`Something went wrong ${error}`);
+    console.log(`Something went wrong ${error}`); //Placeholder für Toastmessage
+    setButtonsDisabledStatus(false, ".delete-button");
   }
 }
 
@@ -265,6 +267,7 @@ async function deleteContactFromTasks(entryId) {
 
 async function addNewContact(event) {
   if (isContactDataValid()) {
+    setButtonsDisabledStatus(true, ".form-button");
     try {
       let newContact = getContactInformation();
       await addDataToDatabase("contacts", contacts, newContact);
@@ -273,7 +276,8 @@ async function addNewContact(event) {
       openContactDetailView(event, newContact.id);
       closeAnimatedDialog("contactDialog");
     } catch (error) {
-      console.log(`Something went wrong ${error}`);
+      console.log(`Something went wrong ${error}`); //Placeholder für Toastmessage
+      setButtonsDisabledStatus(false, ".form-button");
     }
   }
   //Toastmessage fehlt noch
@@ -281,6 +285,7 @@ async function addNewContact(event) {
 
 async function editExistingContactListEntry(entryId) {
   if (isContactDataValid()) {
+    setButtonsDisabledStatus(true, ".form-button");
     let entry = structuredClone(getElementWithId(contacts, entryId));
     let editedEntry = getContactInformation(entry);
     try {
@@ -288,13 +293,15 @@ async function editExistingContactListEntry(entryId) {
         await updateEntryInDatabase("contacts", contacts, editedEntry);
       } else {
         await updateEntryInDatabase("users", users, editedEntry);
+        updateEntryInArray(contacts, editedEntry)
       }
       sortContacts();
       renderContactList();
       closeContactDetailView();
       closeAnimatedDialog("contactDialog");
     } catch (error) {
-      console.log(`Something went wrong ${error}`);
+      console.log(`Something went wrong ${error}`); //Placeholder für Toastmessage
+      setButtonsDisabledStatus(false, ".form-button");
     }
   }
 }
@@ -325,7 +332,10 @@ function resetInputFormErrorMessages() {
 }
 
 function isContactDataValid() {
-  return isPhonenumberValid() && isNameValid() && isEmailValid();
+  let numberIsValid = isPhonenumberValid();
+  let nameIsValid = isNameValid();
+  let emailIsValid = isEmailValid();
+  return numberIsValid && nameIsValid && emailIsValid;
 }
 
 function isNameValid() {
@@ -341,7 +351,7 @@ function isNameValid() {
 
 function isEmailValid() {
   let inputEmailRef = document.getElementById("contactEmail");
-  if (isInputFilledOut(inputEmailRef.value)) {
+  if (isInputFilledOut(inputEmailRef.value.trim())) {
     //Abfrage hier später noch von Regex
     removeErrorMessage("contactEmailWrapper");
     return true;
@@ -366,4 +376,11 @@ function isPhonenumberValid() {
 
 function isInputFilledOut(inputValue) {
   return inputValue !== "";
+}
+
+function setButtonsDisabledStatus(disabledStatus, querySelector) {
+  let buttons = document.querySelectorAll(querySelector);
+  for (btn of buttons) {
+    btn.disabled = disabledStatus;
+  }
 }

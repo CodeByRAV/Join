@@ -50,7 +50,7 @@ function getDetailedContactView(contact, initials, phonenumberdetails) {
                                         alt="">Edit</button>
                             </li>
                             <li>
-                                <button onclick="deleteContact('${contact.id}')" class="desktop-options-btn"><img src="../assets/icons/delete.svg"
+                                <button onclick="deleteContact('${contact.id}')" class="desktop-options-btn delete-button"><img src="../assets/icons/delete.svg"
                                         alt="">Delete</button>
                             </li>
                         </ul>
@@ -101,7 +101,7 @@ function getContactMobileDropdownControls(contact) {
                         alt="">Edit</button>
             </li>
             <li>
-                <button class="contact-dropdown-item" onclick="deleteContact('${contact.id}')"><img src="../assets/icons/delete.svg"
+                <button class="contact-dropdown-item delete-button" onclick="deleteContact('${contact.id}')"><img src="../assets/icons/delete.svg"
                         alt="">Delete</button>
             </li>`
 }
