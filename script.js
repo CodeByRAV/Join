@@ -4,11 +4,24 @@
  */
 async function init() {
   await includeHTML();
-  await loadCurrentUser();
   setActiveNavLink();
   renderUserInitials();
   initHeaderEvents();
+  await loadCurrentUser();
   await loadBoardDataFromDatabase();
+}
+
+/**
+ * Restores the logged-in user from the stored id and sets the global `currentUser`.
+ * @async
+ * @returns {Promise<void>}
+ */
+async function loadCurrentUser() {
+  currentUser = undefined;
+  const storedUserId = localStorage.getItem("userId");
+  if (!storedUserId) return;
+  await loadUsers();
+  currentUser = users.find((user) => user.id === storedUserId);
 }
 
 /**
@@ -26,7 +39,8 @@ function renderUserInitials() {
  *Returns initials of a full name. Use first letter of first name and last name.
  *Single names return one letter.
  *@param {string} name
- *@returns {string}*/
+ *@returns {string}
+ */
 function getInitials(name) {
   let splittedName = name.split(" ");
   let initials = "";
@@ -85,7 +99,8 @@ function closeMenuOnOutsideClick(event) {
  * @returns {void}
  */
 function handleLogout() {
-  localStorage.removeItem("userName");
+  localStorage.removeItem("userID");
   localStorage.removeItem("isGuest");
+  currentUser = undefined;
   window.location.href = "/index.html";
 }

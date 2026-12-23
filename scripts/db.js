@@ -308,16 +308,3 @@ async function loadBoardDataFromDatabase() {
 async function loadUsers() {
   users = await getDatabaseElementsWithFirebaseIdsAsArray("users");
 }
-
-/**
- * Restores the logged-in user from the stored id and sets the global `currentUser`.
- * @async
- * @returns {Promise<void>}
- */
-async function loadCurrentUser() {
-  const storedUserId = localStorage.getItem("userId");
-  currentUser = undefined;
-  if (!storedUserId) return;
-  await loadUsers();
-  currentUser = users.find((user) => user.id === storedUserId);
-}
