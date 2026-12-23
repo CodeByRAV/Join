@@ -8,7 +8,7 @@ async function initContacts() {
   sortContacts();
   renderContactList();
   let dialogRef = document.getElementById("contactDialog");
-  dialogRef.addEventListener("cancel", (event) => closeDialogAnimatedOnCancel(event));
+  dialogRef.addEventListener("cancel", (event) => closeDialogAnimatedOnCancel(event, "contactDialog"));
   document.addEventListener("click", closeMenuOnOutsideClick);
   document.addEventListener("click", closeContactDetailsOnOutsideClick);
   document.addEventListener("click", (event) => closeDialogOnOutsideClick(event, "contactDialog"));
@@ -159,9 +159,9 @@ function closeAnimatedDialog(dialogId) {
  *
  * @param {Event} event
  */
-function closeDialogAnimatedOnCancel(event) {
+function closeDialogAnimatedOnCancel(event, dialogId) {
   event.preventDefault();
-  closeAnimatedDialog("contactDialog");
+  closeAnimatedDialog(dialogId);
 }
 
 /**
@@ -263,11 +263,14 @@ async function deleteContactFromTasks(entryId) {
   }
 }
 
-async function addNewContact() {
+async function addNewContact(event) {
   if (isContactDataValid()) {
     try {
       let newContact = getContactInformation();
       await addDataToDatabase("contacts", contacts, newContact);
+      sortContacts();
+      renderContactList();
+      openContactDetailView(event, newContact.id);
       closeAnimatedDialog("contactDialog");
     } catch (error) {
       console.log(`Something went wrong ${error}`);
@@ -296,7 +299,7 @@ async function editExistingContactListEntry(entryId) {
   }
 }
 
-function getContactInformation(entry={}) {
+function getContactInformation(entry = {}) {
   let contactObject = entry;
   let inputNameRef = document.getElementById("contactName");
   let inputEmailRef = document.getElementById("contactEmail");

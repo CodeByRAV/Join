@@ -166,7 +166,7 @@ function getAddNewContactFormButtons() {
                 <span>Cancel</span>
                 <img src="../assets/icons/close-dark.svg" alt="close dialog">
             </button>
-            <button class="form-button form-primary-button" onclick="addNewContact()" type="button">
+            <button class="form-button form-primary-button" onclick="addNewContact(event)" type="button">
                 <span>Create Contact</span>
                 <img src="../assets/icons/check.svg" alt="create new contact">
             </button>
