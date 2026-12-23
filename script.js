@@ -120,10 +120,8 @@ function getElementWithId(array, id) {
  * @returns {void}
  */
 function addLoggedInUserToContacts() {
-  if (currentUserId) {
-    // contacts.push(currentUser);
-    // addAvatarColorToCurrentUser();
-    let currentUser = getElementWithId(users, currentUserId);
+  if (userId) {
+    let currentUser = getElementWithId(users, userId);
     if (currentUser) {
       currentUser.avatarColor = "teal";
       contacts.push(currentUser);
@@ -176,3 +174,27 @@ function removeErrorMessage(wrapperId) {
   wrapperRef.classList.remove("invalid-input");
   wrapperRef.removeAttribute("data-error");
 }
+
+/**
+* Pattern for an email with allowed characters before the single @ and a
+* domain ending of at least two letters.
+* @type {RegExp}
+* */
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@.]+(.[^\s@.]+)*.[a-zA-Z]{2,}$/;
+
+/**
+ * Pattern for a phonenumber. Allowed startcharater is + with follwing 1-9 or 0. length.
+ * @type {RegExp}  
+ */
+const PHONENUMBER_PATERN = /^(\+[1-9]|0)\d{1,18}$/;
+
+/**
+* 
+* Checks whether the given email address matches the allowed format.
+* @param {string} emailAddress - Trimmed, lowercased email address.
+* @returns {boolean}
+* */
+function isValidEmailAddress(emailAddress) {
+  return EMAIL_PATTERN.test(emailAddress);
+}
+

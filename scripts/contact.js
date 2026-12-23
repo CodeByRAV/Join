@@ -214,7 +214,7 @@ function openEditContactDialog(contactId) {
 function getDeleteContactInformation(entryId) {
   let targettable = "contacts";
   let targetarray = contacts;
-  if (entryId === currentUserId) {
+  if (entryId === userId) {
     targettable = "users";
     targetarray = users;
   }
@@ -236,11 +236,11 @@ async function deleteContact(entryId) {
     setButtonsDisabledStatus(true, ".delete-button");
     await deleteContactFromTasks(entryId);
     await deleteEntryFromDatabase(targettable, targetarray, contact);
-    if (entryId === currentUserId) deleteEntryFromArray(contacts, entryId);
+    if (entryId === userId) deleteEntryFromArray(contacts, entryId);
     renderContactList();
     closeContactDetailView();
     closeAnimatedDialog("contactDialog");
-    if (entryId === currentUserId) handleLogout();
+    if (entryId === userId) handleLogout();
   } catch (error) {
     console.log(`Something went wrong ${error}`); //Placeholder für Toastmessage
     setButtonsDisabledStatus(false, ".delete-button");
@@ -289,7 +289,7 @@ async function editExistingContactListEntry(entryId) {
     let entry = structuredClone(getElementWithId(contacts, entryId));
     let editedEntry = getContactInformation(entry);
     try {
-      if (entryId !== currentUserId) {
+      if (entryId !== userId) {
         await updateEntryInDatabase("contacts", contacts, editedEntry);
       } else {
         await updateEntryInDatabase("users", users, editedEntry);
@@ -351,7 +351,7 @@ function isNameValid() {
 
 function isEmailValid() {
   let inputEmailRef = document.getElementById("contactEmail");
-  if (isInputFilledOut(inputEmailRef.value.trim())) {
+  if (isInputFilledOut(inputEmailRef.value.trim()) && isValidEmailAddress(inputEmailRef.value)) {
     //Abfrage hier später noch von Regex
     removeErrorMessage("contactEmailWrapper");
     return true;
@@ -362,11 +362,10 @@ function isEmailValid() {
 
 function isPhonenumberValid() {
   let inputPhonenumberRef = document.getElementById("contactPhonenumber");
-  const phoneRegex = /^(\+[1-9]|0)\d{1,14}$/;
   removeErrorMessage("contactPhonenumberWrapper");
   if (inputPhonenumberRef.value === "") {
     return true;
-  } else if (phoneRegex.test(inputPhonenumberRef.value)) {
+  } else if (PHONENUMBER_PATERN.test(inputPhonenumberRef.value)) {
     return true;
   } else {
     setErrorMessage("contactPhonenumberWrapper", "A number must be valid or empty.");
