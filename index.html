@@ -8,12 +8,14 @@
 
     <link rel="shortcut icon" href="assets/icons/main-logo.svg" type="image/x-icon">
 
-    <link rel="stylesheet" href="global_style.css">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="styles/variables.css">
+    <link rel="stylesheet" href="styles/fonts.css">
     <link rel="stylesheet" href="styles/standards.css">
+    <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="styles/login-signup.css">
 
     <script src="scripts/db.js"></script>
+    <script src="script.js"></script>
     <script src="scripts/login-signup.js"></script>
 </head>
 
@@ -27,13 +29,19 @@
 
             <form class="login-form" id="login-form" novalidate>
                 <label class="login-input">
-                    <input type="email" name="email" placeholder="Email" required>
+                    <span class="input-wrapper" id="email-wrapper">
+                        <input type="email" name="email" class="input-field" placeholder="Email">
+                        <img src="assets/icons/mail.svg" alt="">
+                    </span>
                 </label>
-                <p class="login-error" id="email-error"></p>
 
                 <label class="login-input">
-                    <input type="password" name="password" placeholder="Password">
+                    <span class="input-wrapper" id="password-wrapper">
+                        <input type="password" name="password" class="input-field" placeholder="Password">
+                        <img src="assets/icons/lock.svg" alt="">
+                    </span>
                 </label>
+
                 <p class="login-error" id="login-error"></p>
 
                 <button type="submit" class="login-button login-button-primary">Log in</button>

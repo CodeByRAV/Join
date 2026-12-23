@@ -1,13 +1,20 @@
 /**
+ * Pattern for an email with allowed characters before the single @ and a
+ * domain ending of at least two letters.
+ * @type {RegExp}
+ */
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[a-zA-Z]{2,}$/;
+
+/**
  * Initializes shared layout components, user initials, and header events.
  * @returns {Promise<void>}
  */
 async function init() {
   await includeHTML();
   setActiveNavLink();
-  renderUserInitials();
   initHeaderEvents();
   await loadCurrentUser();
+  renderUserInitials();
   await loadBoardDataFromDatabase();
 }
 
@@ -20,7 +27,11 @@ async function loadCurrentUser() {
   currentUser = undefined;
   const storedUserId = localStorage.getItem("userId");
   if (!storedUserId) return;
-  await loadUsers();
+  try {
+    await loadUsers();
+  } catch {
+    return;
+  }
   currentUser = users.find((user) => user.id === storedUserId);
 }
 
@@ -99,8 +110,121 @@ function closeMenuOnOutsideClick(event) {
  * @returns {void}
  */
 function handleLogout() {
-  localStorage.removeItem("userID");
+  localStorage.removeItem("userId");
   localStorage.removeItem("isGuest");
   currentUser = undefined;
   window.location.href = "/index.html";
+}
+
+/**
+ * Reads the raw value of a named form control.
+ * @param {HTMLFormElement} form - The form that contains the control.
+ * @param {string} fieldName - The name attribute of the control.
+ * @returns {string} The value, or an empty string when the control does not exist.
+ */
+function readInputValue(form, fieldName) {
+  const control = form.elements.namedItem(fieldName);
+  if (!(control instanceof HTMLInputElement)) return "";
+  return control.value;
+}
+
+/**
+ * Removes whitespace at the start and end of a raw input value.
+ * @param {string} rawValue - Value as typed by the user.
+ * @returns {string}
+ */
+function trimInputValue(rawValue) {
+  return rawValue.trim();
+}
+
+/**
+ * Converts an email address to lowercase before it is compared or stored.
+ * @param {string} emailAddress - Trimmed email address.
+ * @returns {string}
+ */
+function toStorableEmail(emailAddress) {
+  return emailAddress.toLowerCase();
+}
+
+/**
+ * Reads the email field and returns it trimmed and lowercased.
+ * @param {HTMLFormElement} form - The form that contains the email field.
+ * @returns {string}
+ */
+function readEmailValue(form) {
+  return toStorableEmail(trimInputValue(readInputValue(form, "email")));
+}
+
+/**
+ * Checks whether the given email address matches the allowed format.
+ * @param {string} emailAddress - Trimmed, lowercased email address.
+ * @returns {boolean}
+ */
+function isValidEmailAddress(emailAddress) {
+  return EMAIL_PATTERN.test(emailAddress);
+}
+
+/**
+ * Validates the email field.
+ * @param {string} emailAddress - Trimmed, lowercased email address.
+ * @returns {boolean}
+ */
+function validateEmailField(emailAddress) {
+  return applyFieldResult(
+    "email-wrapper",
+    isValidEmailAddress(emailAddress),
+    "Please enter a valid email address.",
+  );
+}
+
+/**
+ * Writes an error message into the element with the given ID, an empty string clears it.
+ * @param {string} fieldId - ID of the error element below the field.
+ * @param {string} errorMessage - Message to display.
+ * @returns {void}
+ */
+function renderFieldError(fieldId, errorMessage) {
+  const errorElement = document.getElementById(fieldId);
+  if (errorElement) errorElement.textContent = errorMessage;
+}
+
+/**
+ * Marks an input wrapper as invalid and shows the error message below it.
+ * @param {string} wrapperId - ID of the input wrapper.
+ * @param {string} errorMessage - Message shown below the input.
+ * @returns {void}
+ */
+function setErrorMessage(wrapperId, errorMessage) {
+  const wrapperElement = document.getElementById(wrapperId);
+  if (!wrapperElement) return;
+  wrapperElement.classList.add("invalid-input");
+  wrapperElement.setAttribute("data-error", errorMessage);
+}
+
+/**
+ * Removes the invalid state and the error message of an input wrapper.
+ * @param {string} wrapperId - ID of the input wrapper.
+ * @returns {void}
+ */
+function removeErrorMessage(wrapperId) {
+  const wrapperElement = document.getElementById(wrapperId);
+  if (!wrapperElement) return;
+  wrapperElement.classList.remove("invalid-input");
+  wrapperElement.removeAttribute("data-error");
+}
+
+/**
+ * Shows or clears the error of an input wrapper and returns the validation result.
+ * @param {string} wrapperId - ID of the input wrapper.
+ * @param {boolean} isValid - Result of the check for this field.
+ * @param {string} errorMessage - Message shown when the check fails.
+ * @returns {boolean}
+ */
+function applyFieldResult(wrapperId, isValid, errorMessage) {
+  if (isValid) {
+    removeErrorMessage(wrapperId);
+  } else {
+    setErrorMessage(wrapperId, errorMessage);
+  }
+  return isValid;
 }
