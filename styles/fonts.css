@@ -34,5 +34,21 @@
 * {
     font-family: "Inter", sans-serif;
     font-weight: 400;
-    color: var(--color-text-dark);
+    /* color: var(--color-text-dark); */
+}
+
+.task-category {
+    font-size: var(--fs-sm);
+    font-weight: 400;
+    color: var(--color-text-white);
+}
+
+.task-title {
+    font-size: var(--fs-sm);
+    font-weight: 700;   
+    color: var(--color-primary)
+}
+
+.task-description {
+    color: var(--color-text-task);
 }
