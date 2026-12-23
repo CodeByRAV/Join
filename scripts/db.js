@@ -24,6 +24,7 @@ let tasks = [];
  * @property {string} name - Full name of the user.
  * @property {string} email - Lowercased email address.
  * @property {string} password - Password as stored.
+ * @property {string} [phonenumber] - Optional phone number, absent when not set.
  */
 /** @type {User[]} */
 let users = [];
