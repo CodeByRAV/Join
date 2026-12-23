@@ -134,6 +134,11 @@
     padding: 8px 40px 8px 20px;
 }
 
+.invalid-input .input-field {
+    outline: 1px solid var(--color-error);
+    transition: outline-color var(--transition-fast);
+}
+
 .form-buttons {
     display: flex;
     flex-direction: row;
