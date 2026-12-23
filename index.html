@@ -21,7 +21,14 @@
 
 <body onload="initLoginSignupPages()">
     <main class="login-page">
-        <img class="login-logo" src="assets/icons/main-logo.svg" alt="Join logo">
+        <header class="login-header">
+            <img class="login-logo" src="assets/icons/main-logo.svg" alt="Join logo">
+
+            <div class="login-switch">
+                <span>Not a Join user?</span>
+                <a href="html/sign-up.html" class="login-button login-button-small">Sign up</a>
+            </div>
+        </header>
 
         <section class="login-card">
             <h1 class="login-title">Log in</h1>
@@ -49,11 +56,6 @@
                     in</button>
             </form>
         </section>
-
-        <div class="login-switch">
-            <span>Not a Join user?</span>
-            <a href="html/sign-up.html" class="login-button login-button-small">Sign up</a>
-        </div>
 
         <footer class="login-legal">
             <a href="privacy.html">Privacy Policy</a>
