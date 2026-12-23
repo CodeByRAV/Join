@@ -37,7 +37,7 @@ body {
     align-items: center;
     gap: 40px;
 
-    min-height: var(--min-viewport-height);
+    height: var(--min-viewport-height);
 
     padding: 48px 16px 24px;
 }
