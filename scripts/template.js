@@ -34,10 +34,10 @@ function getContactPreview(initials, contact) {
  * 
  * @param {Object} contact - Object with all contact information.
  * @param {string} initials - Initials of the contact.
- * @param {string} phonenumberdetails - HTML of the phonenumber or an empty string.
+ * @param {string} phonenumberDetails - HTML of the phonenumber or an empty string.
  * @returns {string}
  */
-function getDetailedContactView(contact, initials, phonenumberdetails) {
+function getDetailedContactView(contact, initials, phonenumberDetails) {
     return `<section class="contact-detail">
                 <div class="contact-detail-header">
                     <p class="initials-icon initials-medium-icon avatar-bg-${contact.avatarColor}">${initials}
@@ -61,13 +61,13 @@ function getDetailedContactView(contact, initials, phonenumberdetails) {
                     <p class="contact-detail-label">Email</p>
                     <p class="contact-detail-email">${contact.email}</p>
                 </div>
-                ${phonenumberdetails}
+                ${phonenumberDetails}
             </section>
             `
 }
 
 /**
- * Returns the HTML of the phonenumberdetails.
+ * Returns the HTML of the phone number details.
  * 
  * @param {Object} contact - Object with all contact information.
  * @returns {string}

@@ -68,7 +68,7 @@ function closeMenuOnOutsideClick(event) {
 function handleLogout() {
   localStorage.removeItem("userInitials");
   localStorage.removeItem("isGuest");
-  localStorage.removeItem("currentUserId");
+  localStorage.removeItem("userId");
   window.location.href = "/index.html";
 }
 

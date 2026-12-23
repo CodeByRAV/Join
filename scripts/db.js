@@ -1,13 +1,5 @@
 const BASE_URL = "https://join3333-development-database-default-rtdb.europe-west1.firebasedatabase.app/";
-let currentUser = {
-  id: "-P8BvT-mkRELxSuV3ote",
-  email: "klaus.hubert@example.com",
-  name: "Klaus Hubert",
-  password: "Klaus#2024",
-};
-let currentUserId = "-P8MRhAxVIopi-glh_T3";
-// Für Praxis
-// let currentUserId = localStorage.getItem("currentUserId");
+let userId = localStorage.getItem("userId");
 let contacts = [];
 let tasks = [];
 let users = [];
