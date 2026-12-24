@@ -10,6 +10,9 @@ body {
 
 .login-logo {
     order: 0;
+
+    width: 64px;
+    height: auto;
 }
 
 /* Mobile order */
@@ -30,6 +33,15 @@ body {
 }
 
 /* Page layout */
+.login-main {
+    order: 1;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+}
 
 .login-page {
     display: flex;
@@ -37,7 +49,7 @@ body {
     align-items: center;
     gap: 40px;
 
-    height: var(--min-viewport-height);
+    min-height: var(--min-viewport-height);
 
     padding: 48px 16px 24px;
 }
@@ -49,8 +61,9 @@ body {
 
 /* Card */
 .login-card {
-    width: 100%;
-    max-width: 400px;
+    flex: 0 0 auto;
+
+    width: min(400px, calc(100vw - 32px));
 
     padding: 32px 24px;
     border-radius: var(--border-radius-lg);
@@ -78,6 +91,13 @@ body {
     background-color: var(--color-accent);
 }
 
+.login-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
 /* Sign-up heading: back arrow left, title centered */
 .signup-heading {
     display: flex;
@@ -99,7 +119,7 @@ body {
 .login-form {
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: 28px;
 }
 
 .input-wrapper {
@@ -201,6 +221,7 @@ body {
 /* Sign-up checkbox row */
 .signup-privacy {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: center;
     gap: 8px;
@@ -225,13 +246,11 @@ body {
 
 /* Bottom links */
 .login-switch {
+    order: 2;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 12px;
-
-    font-size: var(--fs-sm);
-    color: var(--color-text-dark);
+    gap: 24px;
 }
 
 .login-legal {
@@ -274,7 +293,6 @@ body {
     z-index: 10;
 }
 
-/* Keeps the hidden attribute effective despite the display rule above */
 .signup-success[hidden] {
     display: none;
 }
@@ -292,21 +310,39 @@ body {
         margin: 0 auto;
     }
 
+    .login-main {
+        flex: 1;
+    }
+
     .login-switch {
-        order: 0;
+        display: flex;
+        gap: 26px;
 
         margin-left: auto;
+
+        order: 0;
     }
 
     .login-page {
-        justify-content: flex-start;
+        gap: 24px;
 
         padding: 32px 48px;
     }
 
     .login-card {
-        margin: auto 0;
+        width: min(650px, calc(100vw - 96px));
+
         padding: 48px 40px;
+    }
+
+    .login-form {
+        max-width: 420px;
+        margin: 0 auto;
+    }
+
+    .login-actions {
+        flex-direction: row;
+        justify-content: center;
     }
 
     .login-legal {

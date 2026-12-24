@@ -199,6 +199,8 @@ function setErrorMessage(wrapperId, errorMessage) {
   if (!wrapperElement) return;
   wrapperElement.classList.add("invalid-input");
   wrapperElement.setAttribute("data-error", errorMessage);
+  const inputElement = wrapperElement.querySelector("input");
+  if (inputElement) inputElement.setAttribute("aria-invalid", "true");
 }
 
 /**
@@ -211,6 +213,8 @@ function removeErrorMessage(wrapperId) {
   if (!wrapperElement) return;
   wrapperElement.classList.remove("invalid-input");
   wrapperElement.removeAttribute("data-error");
+  const inputElement = wrapperElement.querySelector("input");
+  if (inputElement) inputElement.removeAttribute("aria-invalid");
 }
 
 /**

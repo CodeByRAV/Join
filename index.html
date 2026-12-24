@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Join</title>
+    <title>Join - Log in</title>
 
     <link rel="shortcut icon" href="assets/icons/main-logo.svg" type="image/x-icon">
 
@@ -20,7 +20,7 @@
 </head>
 
 <body onload="initLoginSignupPages()">
-    <main class="login-page">
+    <div class="login-page">
         <header class="login-header">
             <img class="login-logo" src="assets/icons/main-logo.svg" alt="Join logo">
 
@@ -30,38 +30,44 @@
             </div>
         </header>
 
-        <section class="login-card">
-            <h1 class="login-title">Log in</h1>
-            <span class="login-title-underline"></span>
+        <main class="login-main">
+            <section class="login-card">
+                <h1 class="login-title">Log in</h1>
+                <span class="login-title-underline" aria-hidden="true"></span>
 
-            <form class="login-form" id="login-form" novalidate>
-                <label class="login-input">
-                    <span class="input-wrapper" id="email-wrapper">
-                        <input type="email" name="email" class="input-field" placeholder="Email">
-                        <img src="assets/icons/mail.svg" alt="">
-                    </span>
-                </label>
+                <form class="login-form" id="login-form" novalidate aria-labelledby="login-title">
+                    <label class="login-input">
+                        <span class="input-wrapper" id="email-wrapper">
+                            <input type="email" name="email" class="input-field" placeholder="Email"
+                                autocomplete="email">
+                            <img src="assets/icons/mail.svg" alt="mail-icon">
+                        </span>
+                    </label>
 
-                <label class="login-input">
-                    <span class="input-wrapper" id="password-wrapper">
-                        <input type="password" name="password" class="input-field" placeholder="Password">
-                        <img src="assets/icons/lock.svg" alt="">
-                    </span>
-                </label>
+                    <label class="login-input">
+                        <span class="input-wrapper" id="password-wrapper">
+                            <input type="password" name="password" class="input-field" placeholder="Password"
+                                autocomplete="current-password">
+                            <img src="assets/icons/lock.svg" alt="lock-icon">
+                        </span>
+                    </label>
 
-                <p class="login-error" id="login-error"></p>
+                    <p class="login-error" id="login-error" role="alert"></p>
 
-                <button type="submit" class="login-button login-button-primary">Log in</button>
-                <button type="button" class="login-button login-button-secondary" id="guest-login-btn">Guest Log
-                    in</button>
-            </form>
-        </section>
+                    <div class="login-actions">
+                        <button type="submit" class="login-button login-button-primary">Log in</button>
+                        <button type="button" class="login-button login-button-secondary" id="guest-login-btn">Guest Log
+                            in</button>
+                    </div>
+                </form>
+            </section>
+        </main>
 
         <footer class="login-legal">
-            <a href="privacy.html">Privacy Policy</a>
-            <a href="legal-notice.html">Legal notice</a>
+            <a href="html/privacy.html">Privacy Policy</a>
+            <a href="html/legal-notice.html">Legal notice</a>
         </footer>
-    </main>
+    </div>
 </body>
 
 </html>

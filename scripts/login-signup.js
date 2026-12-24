@@ -53,13 +53,13 @@ async function handleLoginSubmit(event) {
   if (!form) return;
   const values = collectLoginValues(form);
   if (!validateEmailField(values.emailAddress)) return;
-  setSubmitButtonDisabled(form, true);
+  setFormBusy(form, true);
   try {
     await checkLoginAttempt(values);
   } catch {
     renderFieldError("login-error", NETWORK_ERROR_MESSAGE);
   } finally {
-    setSubmitButtonDisabled(form, false);
+    setFormBusy(form, false);
   }
 }
 
@@ -157,13 +157,13 @@ async function handleSignUpSubmit(event) {
   if (!form) return;
   const values = collectSignUpValues(form);
   if (!validateSignUpValues(values)) return;
-  setSubmitButtonDisabled(form, true);
+  setFormBusy(form, true);
   try {
     const isRegistered = await attemptSignUp(values);
-    if (!isRegistered) setSubmitButtonDisabled(form, false);
+    if (!isRegistered) setFormBusy(form, false);
   } catch {
     renderFieldError("signup-error", NETWORK_ERROR_MESSAGE);
-    setSubmitButtonDisabled(form, false);
+    setFormBusy(form, false);
   }
 }
 
@@ -338,5 +338,20 @@ function setSubmitButtonDisabled(form, isDisabled) {
   const submitButton = form.querySelector('button[type="submit"]');
   if (submitButton instanceof HTMLButtonElement) {
     submitButton.disabled = isDisabled;
+  }
+}
+
+/**
+ * Puts a form into or out of the busy state: disables its submit button and sets aria-busy.
+ * @param {HTMLFormElement} form - The form that is sent.
+ * @param {boolean} isBusy - True while a request is running.
+ * @returns {void}
+ */
+function setFormBusy(form, isBusy) {
+  setSubmitButtonDisabled(form, isBusy);
+  if (isBusy) {
+    form.setAttribute("aria-busy", "true");
+  } else {
+    form.removeAttribute("aria-busy");
   }
 }
