@@ -1,37 +1,45 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="shortcut icon" href="../assets/icons/main-logo.svg" type="image/x-icon" />
 
-    <link rel="shortcut icon" href="../assets/icons/main-logo.svg" type="image/x-icon">
+        <link rel="stylesheet" href="../styles/variables.css" />
+        <link rel="stylesheet" href="../styles/fonts.css" />
+        <link rel="stylesheet" href="../styles/standards.css" />
+        <link rel="stylesheet" href="../styles/shared-layouts.css" />
+        <link rel="stylesheet" href="../styles/tasks.css" />
+        <link rel="stylesheet" href="../style.css" />
+        <title>Board</title>
+    </head>
 
-    <link rel="stylesheet" href="../styles/variables.css">
-    <link rel="stylesheet" href="../styles/fonts.css">
-    <link rel="stylesheet" href="../styles/standards.css">
-    <link rel="stylesheet" href="../styles/shared-layouts.css">
-    <link rel="stylesheet" href="../styles/tasks.css">
-    <link rel="stylesheet" href="../style.css">
-    <title>Board</title>
-</head>
-
-<body style="background-color: var(--color-bg-main);">
-    <button class="task">
-        <span class="task-category taskcategory-bg-blue">User Story</span>
-        <div class="task-text">
-            <h3 class="task-title">Kochwelt Page & Recipe Recommender</h3>
-            <p class="task-description">Create reusable HTML base templates...</p>
-        </div>
-        <label class="subtask-progress">
-            <progress value="50" max="100"></progress>
-            <span>1 / 2 Subtasks</span>
-        </label>
-        <div>
-            <ul class="assignedIcons"></ul>
-            <img class="priority" src="" alt="">
-        </div>
-    </button>
-</body>
-
+    <body style="background-color: var(--color-bg-main)">
+        <button class="task">
+            <span class="task-category taskcategory-bg-blue">User Story</span>
+            <div class="task-text">
+                <h3 class="task-title">Kochwelt Page & Recipe Recommender</h3>
+                <p class="task-description">Create reusable HTML base templates for every developer to have the same function for general purposes</p>
+            </div>
+            <label class="subtask-progress">
+                <progress value="80" max="100"></progress>
+                <span>1 / 2 Subtasks</span>
+            </label>
+            <div class="task-additional-information">
+                <ul class="assignedIcons">
+                    <li class="small-initials-icon">
+                        <p>QW</p>
+                    </li>
+                    <li class="small-initials-icon">
+                        <p>QW</p>
+                    </li>
+                    <li class="small-initials-icon">
+                        <p>QW</p>
+                    </li>
+                </ul>
+                <img class="priority-icon" src="../assets/icons/prio_high.svg" alt="" />
+            </div>
+        </button>
+    </body>
 </html>

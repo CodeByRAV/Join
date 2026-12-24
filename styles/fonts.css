@@ -37,18 +37,25 @@
     /* color: var(--color-text-dark); */
 }
 
-.task-category {
+.task {
     font-size: var(--fs-sm);
+}
+
+.task-category {
     font-weight: 400;
     color: var(--color-text-white);
 }
 
 .task-title {
     font-size: var(--fs-sm);
-    font-weight: 700;   
+    font-weight: 700;
     color: var(--color-primary)
 }
 
 .task-description {
     color: var(--color-text-task);
+}
+
+.small-initials-icon {
+    color: var(--color-text-white);
 }
