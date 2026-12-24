@@ -160,8 +160,11 @@ function closeDialog(elementId) {
  */
 function setErrorMessage(wrapperId, errormessage) {
   let wrapperRef = document.getElementById(wrapperId);
+  const input = wrapperRef.querySelector("input");
   wrapperRef.classList.add("invalid-input");
   wrapperRef.setAttribute("data-error", errormessage);
+  input.setAttribute("aria-invalid", true);
+  input.setAttribute("aria-description", errormessage);
 }
 
 /**
@@ -171,8 +174,11 @@ function setErrorMessage(wrapperId, errormessage) {
  */
 function removeErrorMessage(wrapperId) {
   let wrapperRef = document.getElementById(wrapperId);
+  const input = wrapperRef.querySelector("input");
   wrapperRef.classList.remove("invalid-input");
   wrapperRef.removeAttribute("data-error");
+  input.removeAttribute("aria-invalid");
+  input.removeAttribute("aria-description");
 }
 
 /**
@@ -180,16 +186,16 @@ function removeErrorMessage(wrapperId) {
 * domain ending of at least two letters.
 * @type {RegExp}
 * */
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@.]+(.[^\s@.]+)*.[a-zA-Z]{2,}$/;
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[a-zA-Z]{2,}$/;
 
 /**
  * Pattern for a phonenumber. Allowed startcharater is + with follwing 1-9 or 0. length.
- * @type {RegExp}  
+ * @type {RegExp}
  */
 const PHONENUMBER_PATERN = /^(\+[1-9]|0)\d{1,18}$/;
 
 /**
-* 
+*
 * Checks whether the given email address matches the allowed format.
 * @param {string} emailAddress - Trimmed, lowercased email address.
 * @returns {boolean}

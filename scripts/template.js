@@ -1,7 +1,7 @@
 
 /**
  * Returns the HTML for the contact list separator.
- * 
+ *
  * @param {string} char - First letter of the contacts in this section.
  * @returns {string}
  */
@@ -12,7 +12,7 @@ function getContactSeparator(char) {
 
 /**
  * Returns the HTML of a contact preview in the contact list.
- * 
+ *
  * @param {string} initials - Initials of the contact.
  * @param {Object} contact - Object with all contact information.
  * @returns {string}
@@ -31,7 +31,7 @@ function getContactPreview(initials, contact) {
 
 /**
  * Returns the HTML of the detailed contact view.
- * 
+ *
  * @param {Object} contact - Object with all contact information.
  * @param {string} initials - Initials of the contact.
  * @param {string} phonenumberDetails - HTML of the phonenumber or an empty string.
@@ -68,7 +68,7 @@ function getDetailedContactView(contact, initials, phonenumberDetails) {
 
 /**
  * Returns the HTML of the phone number details.
- * 
+ *
  * @param {Object} contact - Object with all contact information.
  * @returns {string}
  */
@@ -81,12 +81,12 @@ function getPhonenumberDetails(contact) {
 
 /**
  * Returns the HTML of the button for creating new contacts.
- * 
+ *
  * @returns {string}
  */
 function getCreateBtn() {
-    return `<button class="contacts-mobile-btn" onclick="openAddContactDialog()"><span class="create-btn-text">Add new contact</span><img src="../assets/icons/person_add.svg"
-            alt="add new contact"></button>`
+    return `<button class="contacts-mobile-btn" onclick="openAddContactDialog()" aria-label="Add new contact"><span class="create-btn-text">Add new contact</span><img src="../assets/icons/person_add.svg"
+            alt=""></button>`
 }
 
 /**
@@ -139,7 +139,7 @@ function getExistingContactInitialsLogo(contact, initials) {
  */
 function getAddNewContactDescription() {
     return `<img src="../assets/icons/main-logo-inverted.svg" alt="">
-            <h2>Add contact</h2>
+            <h2 id="dialogTitle">Add contact</h2>
             <p>Tasks are better with a team!</p>
             <hr class="dialog-decorative-line">`
 }
@@ -151,7 +151,7 @@ function getAddNewContactDescription() {
  */
 function getEditContactDescription() {
     return `<img src="../assets/icons/main-logo-inverted.svg" alt="">
-            <h2>Edit Contact</h2>
+            <h2 id="dialogTitle">Edit Contact</h2>
             <hr class="dialog-decorative-line">
     `
 }
@@ -164,11 +164,11 @@ function getEditContactDescription() {
 function getAddNewContactFormButtons() {
     return `<button class="form-button form-secondary-button cancel-btn" type="button" onclick="closeAnimatedDialog('contactDialog');">
                 <span>Cancel</span>
-                <img src="../assets/icons/close-dark.svg" alt="close dialog">
+                <img src="../assets/icons/close-dark.svg" alt="">
             </button>
             <button class="form-button form-primary-button" onclick="addNewContact(event)" type="button">
                 <span>Create Contact</span>
-                <img src="../assets/icons/check.svg" alt="create new contact">
+                <img src="../assets/icons/check.svg" alt="">
             </button>
     `
 }
@@ -185,7 +185,7 @@ function getEditContactFormButtons(contact) {
             </button>
             <button onclick="editExistingContactListEntry('${contact.id}')" class="form-button form-primary-button" type="button">
                 <span>Save</span>
-                <img src="../assets/icons/check.svg" alt="Save changes">
+                <img src="../assets/icons/check.svg" alt="">
             </button>
     `
 }

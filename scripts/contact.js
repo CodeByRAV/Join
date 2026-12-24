@@ -92,7 +92,8 @@ function closeContactDetailView() {
  * @returns {void}
  */
 function toggleContactOptions(event) {
-  document.getElementById("contactOptions").classList.toggle("open");
+  const isMenuVisible = document.getElementById("contactOptions").classList.toggle("open");
+  document.getElementById("mobileOptionsBtn").setAttribute("aria-expanded", isMenuVisible);
   event.stopPropagation();
 }
 
@@ -107,6 +108,7 @@ function closeMenuOnOutsideClick(event) {
   const wrapperRef = document.querySelector(".contact-dropdown-item");
   if (menuRef && wrapperRef && event.target instanceof Node && !wrapperRef.contains(event.target)) {
     menuRef.classList.remove("open");
+    document.getElementById("mobileOptionsBtn").setAttribute("aria-expanded", false);
   }
 }
 
@@ -181,7 +183,7 @@ function openAddContactDialog() {
 
 /**
  * Renders the content for edit contact dialog and opens the dialog for it.
- * 
+ *
  * @param {string} contactId
  * @returns {void}
  */
@@ -304,7 +306,7 @@ async function addNewContact(event) {
 
 /**
  * Edits a contact in the database and local arrays, when the inputs are valid.
- * Closes the dialog and updates the contact list after successful edit. 
+ * Closes the dialog and updates the contact list after successful edit.
  *
  * @async
  * @param {string} entryId
@@ -395,7 +397,7 @@ function isContactDataValid() {
 /**
  * Checks if the contact name is not empty.
  * Shows an error if the field is empty.
- * 
+ *
  * @returns {boolean}
  */
 function isNameValid() {
@@ -453,7 +455,7 @@ function isInputFilledOut(inputValue) {
 /**
  * Sets disabled status of buttons.
  *
- * @param {boolean} disabledStatus 
+ * @param {boolean} disabledStatus
  * @param {string} querySelector
  * @returns {void}
  */
