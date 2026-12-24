@@ -6,6 +6,12 @@
 
         <link rel="shortcut icon" href="../assets/icons/main-logo.svg" type="image/x-icon" />
 
+        <script src="../scripts/template.js"></script>
+        <script src="../scripts/board.js"></script>
+        <script src="../scripts/include.js"></script>
+        <script src="../scripts/db.js"></script>
+        <script src="../script.js"></script>
+
         <link rel="stylesheet" href="../styles/variables.css" />
         <link rel="stylesheet" href="../styles/fonts.css" />
         <link rel="stylesheet" href="../styles/standards.css" />
@@ -15,31 +21,42 @@
         <title>Board</title>
     </head>
 
-    <body style="background-color: var(--color-bg-main)">
-        <button class="task">
-            <span class="task-category taskcategory-bg-blue">User Story</span>
-            <div class="task-text">
-                <h3 class="task-title">Kochwelt Page & Recipe Recommender</h3>
-                <p class="task-description">Create reusable HTML base templates for every developer to have the same function for general purposes</p>
-            </div>
-            <label class="subtask-progress">
-                <progress value="80" max="100"></progress>
-                <span>1 / 2 Subtasks</span>
-            </label>
-            <div class="task-additional-information">
-                <ul class="assignedIcons">
-                    <li class="small-initials-icon">
-                        <p>QW</p>
-                    </li>
-                    <li class="small-initials-icon">
-                        <p>QW</p>
-                    </li>
-                    <li class="small-initials-icon">
-                        <p>QW</p>
-                    </li>
-                </ul>
-                <img class="priority-icon" src="../assets/icons/prio_high.svg" alt="" />
-            </div>
-        </button>
+    <body style="background-color: var(--color-bg-main)" onload="initBoard()">
+        <div data-include="../html/components/sidebar.html"></div>
+
+        <div class="content-wrapper">
+            <div data-include="../html/components/header.html"></div>
+
+            <main class="main-content">
+                <button class="task">
+                    <span class="task-category taskcategory-bg-blue">User Story</span>
+                    <div class="task-text">
+                        <h3 class="task-title">Kochwelt Page & Recipe Recommender</h3>
+                        <p class="task-description">
+                            Create reusable HTML base templates for every developer to have the same function for general purposes
+                        </p>
+                    </div>
+                    <label class="subtask-progress">
+                        <progress value="80" max="100"></progress>
+                        <span>1 / 2 Subtasks</span>
+                    </label>
+                    <section class="task-additional-information">
+                        <ul id="assignedIcons" class="assigned-icons">
+                            <li class="small-initials-icon">
+                                <p>QW</p>
+                            </li>
+                            <li class="small-initials-icon">
+                                <p>QW</p>
+                            </li>
+                            <li class="small-initials-icon">
+                                <p>QW</p>
+                            </li>
+                        </ul>
+                        <img class="priority-icon" src="../assets/icons/prio_urgent.svg" alt="" />
+                    </section>
+                </button>
+                <div class="task" id="taskList"></div>
+            </main>
+        </div>
     </body>
 </html>

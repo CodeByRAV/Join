@@ -1,34 +1,29 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Join</title>
+        <script src="./scripts/db.js"></script>
+        <script src="./scripts/include.js"></script>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Join</title>
-    <script src="./scripts/db.js"></script>
-    <script src="./scripts/include.js"></script>
+        <link rel="shortcut icon" href="assets/icons/main-logo.svg" type="image/x-icon" />
 
-    <link rel="shortcut icon" href="assets/icons/main-logo.svg" type="image/x-icon">
+        <link rel="stylesheet" href="style.css" />
+        <link rel="stylesheet" href="styles/standards.css" />
+        <link rel="stylesheet" href="styles/shared-layouts.css" />
 
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="styles/standards.css">
-    <link rel="stylesheet" href="styles/shared-layouts.css">
+        <script src="scripts/include.js"></script>
+        <script src="script.js"></script>
+    </head>
 
-    <script src="scripts/include.js"></script>
-    <script src="script.js"></script>
-</head>
+    <body onload="init()">
+        <div data-include="html/components/sidebar.html"></div>
 
-<body onload="init()">
-    <div data-include="html/components/sidebar.html"></div>
+        <div class="content-wrapper">
+            <div data-include="html/components/header.html"></div>
 
-    <div class="content-wrapper">
-        <div data-include="html/components/header.html"></div>
-
-        <main class="main-content">
-
-        </main>
-    </div>
-
-</body>
-
+            <main class="main-content"></main>
+        </div>
+    </body>
 </html>

@@ -55,12 +55,7 @@ function toggleUserMenu(event) {
 function closeMenuOnOutsideClick(event) {
   const menu = document.getElementById("user-dropdown");
   const wrapper = document.querySelector(".user-menu-wrapper");
-  if (
-    menu &&
-    wrapper &&
-    event.target instanceof Node &&
-    !wrapper.contains(event.target)
-  ) {
+  if (menu && wrapper && event.target instanceof Node && !wrapper.contains(event.target)) {
     menu.classList.add("display-none");
   }
 }
@@ -73,4 +68,37 @@ function handleLogout() {
   localStorage.removeItem("userInitials");
   localStorage.removeItem("isGuest");
   window.location.href = "index.html";
+}
+
+/**
+*
+* Returns initials of a full name. Use first letter of first name and last name.
+* Single names return one letter.
+* @param {string} name
+* @returns {string}
+* */
+function getInitials(name) {
+  let splittedName = name.split(" ");
+  let initials = "";
+  initials += splittedName[0].toUpperCase().slice(0, 1);
+  if (splittedName.length > 1) {
+    initials += splittedName[splittedName.length - 1].toUpperCase().slice(0, 1);
+  }
+  return initials;
+}
+
+/**
+ * Finds an element by its id in an array. Returns the element or undefined if nothing is found.
+ *
+ * @template {{id: string}} T
+ * @param {T[]} array - array to search through.
+ * @param {string} id - Id of element to find.
+ * @returns {T|undefined} Found element or undefined.
+ */
+function getElementWithId(array, id) {
+  for (const element of array) {
+    if (element.id === id) {
+      return element;
+    }
+  }
 }
