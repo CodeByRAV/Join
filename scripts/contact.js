@@ -172,6 +172,7 @@ function closeDialogAnimatedOnCancel(event, dialogId) {
  * @returns {void}
  */
 function openAddContactDialog() {
+  document.getElementById("dialogContactDetails").onsubmit = addNewContact;
   document.getElementById("dialogDescription").innerHTML = getAddNewContactDescription();
   document.getElementById("contactLogo").innerHTML = getAddNewContactLogo();
   document.getElementById("formButtons").innerHTML = getAddNewContactFormButtons();
@@ -196,6 +197,7 @@ function openEditContactDialog(contactId) {
   document.getElementById("contactName").value = contact.name;
   document.getElementById("contactEmail").value = contact.email;
   document.getElementById("contactPhonenumber").value = contact.phonenumber ?? "";
+  document.getElementById("dialogContactDetails").onsubmit = (event) => editExistingContactListEntry(event, contactId);
   openDialog("contactDialog");
 }
 
@@ -286,10 +288,11 @@ function updateContactListAfterChange() {
  * Closes the dialog and shows the new contact after successful add.
  *
  * @async
- * @param {MouseEvent} event
+ * @param {SubmitEvent} event
  * @returns {Promise<void>}
  */
 async function addNewContact(event) {
+  event.preventDefault();
   if (!isContactDataValid()) return;
   setButtonsDisabledStatus(true, ".form-button");
   try {
@@ -309,10 +312,12 @@ async function addNewContact(event) {
  * Closes the dialog and updates the contact list after successful edit.
  *
  * @async
+ * @param {SubmitEvent} event
  * @param {string} entryId
  * @returns {Promise<void>}
  */
-async function editExistingContactListEntry(entryId) {
+async function editExistingContactListEntry(event, entryId) {
+  event.preventDefault();
   if (!isContactDataValid()) return;
   setButtonsDisabledStatus(true, ".form-button");
   try {

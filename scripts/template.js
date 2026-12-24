@@ -166,7 +166,7 @@ function getAddNewContactFormButtons() {
                 <span>Cancel</span>
                 <img src="../assets/icons/close-dark.svg" alt="">
             </button>
-            <button class="form-button form-primary-button" onclick="addNewContact(event)" type="button">
+            <button class="form-button form-primary-button" type="submit">
                 <span>Create Contact</span>
                 <img src="../assets/icons/check.svg" alt="">
             </button>
@@ -183,7 +183,7 @@ function getEditContactFormButtons(contact) {
     return `<button onclick="deleteContact('${contact.id}')" class="form-button form-secondary-button" type="button">
                 <span>Delete</span>
             </button>
-            <button onclick="editExistingContactListEntry('${contact.id}')" class="form-button form-primary-button" type="button">
+            <button class="form-button form-primary-button" type="submit">
                 <span>Save</span>
                 <img src="../assets/icons/check.svg" alt="">
             </button>
