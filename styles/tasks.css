@@ -16,6 +16,13 @@
     text-align: left;
 }
 
+.task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 32px 24px;
+}
+
 .task-category {
     align-self: flex-start;
     width: auto;

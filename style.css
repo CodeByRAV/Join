@@ -17,6 +17,10 @@
     background-color: var(--color-avatar-coral);
 }
 
+.avatar-bg-grey {
+    background-color: var(--color-text-muted);
+}
+
 .taskcategory-bg-blue {
     background-color: var(--color-cat-user-story);
 }
