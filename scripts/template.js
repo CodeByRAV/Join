@@ -14,7 +14,7 @@ function getContactSeparator(char) {
  * Returns the HTML of a contact preview in the contact list.
  *
  * @param {string} initials - Initials of the contact.
- * @param {Object} contact - Object with all contact information.
+ * @param {Contact} contact - Object with all contact information.
  * @returns {string}
  */
 function getContactPreview(initials, contact) {
@@ -32,7 +32,7 @@ function getContactPreview(initials, contact) {
 /**
  * Returns the HTML of the detailed contact view.
  *
- * @param {Object} contact - Object with all contact information.
+ * @param {Contact} contact - Object with all contact information.
  * @param {string} initials - Initials of the contact.
  * @param {string} phonenumberDetails - HTML of the phonenumber or an empty string.
  * @returns {string}
@@ -69,7 +69,7 @@ function getDetailedContactView(contact, initials, phonenumberDetails) {
 /**
  * Returns the HTML of the phone number details.
  *
- * @param {Object} contact - Object with all contact information.
+ * @param {Contact} contact - Object with all contact information.
  * @returns {string}
  */
 function getPhonenumberDetails(contact) {
@@ -92,7 +92,7 @@ function getCreateBtn() {
 /**
  * Returns the HTML of the mobile dropdown controls (edit and delete) for a contact.
  *
- * @param {Object} contact - Object with all contact information.
+ * @param {Contact} contact - Object with all contact information.
  * @returns {string}
  */
 function getContactMobileDropdownControls(contact) {
@@ -122,7 +122,7 @@ function getAddNewContactLogo() {
 /**
  * Returns the HTML of the initials logo for an existing contact in the edit dialog.
  *
- * @param {Object} contact - Object with all contact information.
+ * @param {Contact} contact - Object with all contact information.
  * @param {string} initials - Initials of the contact.
  * @returns {string}
  */
@@ -176,7 +176,7 @@ function getAddNewContactFormButtons() {
 /**
  * Returns the HTML of the form buttons (delete and save) in the edit contact dialog.
  *
- * @param {Object} contact - Object with all contact information.
+ * @param {Contact} contact - Object with all contact information.
  * @returns {string}
  */
 function getEditContactFormButtons(contact) {
