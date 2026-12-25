@@ -1,7 +1,7 @@
 const BASE_URL = "https://join3333-development-database-default-rtdb.europe-west1.firebasedatabase.app/";
 
 /** @type {User|undefined} */
-let userId = localStorage.getItem("userId");
+let currentUser = undefined;
 
 /**
  * A contact as stored in the local array.
@@ -62,7 +62,7 @@ async function getDataFromDatabase(path = "") {
  * @param {Object} data - The data of the new entry.
  * @returns {Promise<{name: string}>} The Firebase response; `name` contains the generated ID.
  */
-async function postDataToDatabase(path , data) {
+async function postDataToDatabase(path, data) {
   let response = await fetch(BASE_URL + path + ".json", {
     headers: {
       "Content-Type": "application/json",
