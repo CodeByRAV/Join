@@ -111,10 +111,10 @@ async function createTask() {
     try {
         const task = getTaskFromForm();
         await addTaskToDatabase('tasks', tasks, task);
-    } catch (error) {
-        console.error('Error creating task:', error);
-    } finally {
+showToast('Task created successfully!');
         clearForm(taskForm);
-    showToast('Task created successfully!');
-    }
+    } catch (error) {
+showToast('Task could not be saved')
+        console.error('Error creating task:', error);
+        }
 }
