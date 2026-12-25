@@ -8,7 +8,17 @@ async function initContacts() {
   await init();
   sortContacts();
   renderContactList();
+  bindContactPageEventListeners();
+}
+
+/**
+ * Registers the event listeners of the contact page.
+ *
+ * @returns {void}
+ */
+function bindContactPageEventListeners() {
   const dialogRef = document.getElementById("contactDialog");
+  if (!(dialogRef instanceof HTMLDialogElement)) return;
   dialogRef.addEventListener("cancel", (event) => closeDialogAnimatedOnCancel(event, "contactDialog"));
   document.addEventListener("click", closeMenuOnOutsideClick);
   document.addEventListener("click", closeContactDetailsOnOutsideClick);
@@ -31,6 +41,7 @@ function sortContacts() {
  */
 function renderContactList() {
   const contactList = document.getElementById("contactList");
+  if (!contactList) return;
   let htmlText = "";
   htmlText += getCreateBtn();
   htmlText += getContactList();
@@ -59,20 +70,21 @@ function getContactList() {
 /**
  * Opens the contact details. Prevents event bubbling.
  *
- * @param {MouseEvent} event
+ * @param {Event} event
  * @param {string} contactId - Id of the contact to show.
  * @returns {void}
  */
 function openContactDetailView(event, contactId) {
+  event.stopPropagation();
   const contactDetailRef = document.getElementById("contactDetail");
   const contactOptionsRef = document.getElementById("contactOptions");
   const contact = getElementWithId(contacts, contactId);
+  if (!contactDetailRef || !contactOptionsRef || !contact) return;
   const initials = getInitials(contact.name);
   const phonenumberDetails = contact.phonenumber !== undefined ? getPhonenumberDetails(contact) : "";
   contactDetailRef.innerHTML = getDetailedContactView(contact, initials, phonenumberDetails);
   contactOptionsRef.innerHTML = getContactMobileDropdownControls(contact);
-  document.getElementById("contactDetailView").classList.add("open");
-  event.stopPropagation();
+  document.getElementById("contactDetailView")?.classList.add("open");
 }
 
 /**
@@ -81,8 +93,8 @@ function openContactDetailView(event, contactId) {
  * @returns {void}
  */
 function closeContactDetailView() {
-  document.getElementById("contactDetailView").classList.remove("open");
-  document.getElementById("contactDetail").innerHTML = "";
+  document.getElementById("contactDetailView")?.classList.remove("open");
+  document.getElementById("contactDetail")?.replaceChildren();
 }
 
 /**
@@ -92,9 +104,10 @@ function closeContactDetailView() {
  * @returns {void}
  */
 function toggleContactOptions(event) {
-  const isMenuVisible = document.getElementById("contactOptions").classList.toggle("open");
-  document.getElementById("mobileOptionsBtn").setAttribute("aria-expanded", isMenuVisible);
   event.stopPropagation();
+  const isMenuVisible = document.getElementById("contactOptions")?.classList.toggle("open");
+  if (isMenuVisible === undefined) return;
+  document.getElementById("mobileOptionsBtn")?.setAttribute("aria-expanded", isMenuVisible.toString());
 }
 
 /**
@@ -108,7 +121,7 @@ function closeMenuOnOutsideClick(event) {
   const wrapperRef = document.querySelector(".contact-dropdown-item");
   if (menuRef && wrapperRef && event.target instanceof Node && !wrapperRef.contains(event.target)) {
     menuRef.classList.remove("open");
-    document.getElementById("mobileOptionsBtn").setAttribute("aria-expanded", false);
+    document.getElementById("mobileOptionsBtn")?.setAttribute("aria-expanded", "false");
   }
 }
 
@@ -120,7 +133,7 @@ function closeMenuOnOutsideClick(event) {
  */
 function closeContactDetailsOnOutsideClick(event) {
   const menuRef = document.getElementById("contactDetailView");
-  if (menuRef && event.target instanceof Node && !menuRef.contains(event.target) && !event.target.closest("#contactDialog")) {
+  if (menuRef && event.target instanceof Element && !menuRef.contains(event.target) && !event.target.closest("#contactDialog")) {
     closeContactDetailView();
   }
 }
@@ -148,7 +161,7 @@ function closeDialogOnOutsideClick(event, dialogId) {
 function closeAnimatedDialog(dialogId) {
   const dialogRef = document.getElementById(dialogId);
   resetInputFormErrorMessages();
-  if (dialogRef.open) {
+  if (dialogRef instanceof HTMLDialogElement && dialogRef.open) {
     dialogRef.classList.add("close");
     dialogRef.addEventListener("animationend", () => closeDialog(dialogId), { once: true });
   }
@@ -172,13 +185,13 @@ function closeDialogAnimatedOnCancel(event, dialogId) {
  * @returns {void}
  */
 function openAddContactDialog() {
-  document.getElementById("dialogContactDetails").onsubmit = addNewContact;
-  document.getElementById("dialogDescription").innerHTML = getAddNewContactDescription();
-  document.getElementById("contactLogo").innerHTML = getAddNewContactLogo();
-  document.getElementById("formButtons").innerHTML = getAddNewContactFormButtons();
-  document.getElementById("contactName").value = "";
-  document.getElementById("contactEmail").value = "";
-  document.getElementById("contactPhonenumber").value = "";
+  const formRef = document.getElementById("dialogContactDetails");
+  if (!(formRef instanceof HTMLFormElement)) return;
+  formRef.onsubmit = addNewContact;
+  formRef.reset();
+  setInnerHtml("dialogDescription", getAddNewContactDescription());
+  setInnerHtml("contactLogo", getAddNewContactLogo());
+  setInnerHtml("formButtons", getAddNewContactFormButtons());
   openDialog("contactDialog");
 }
 
@@ -190,27 +203,56 @@ function openAddContactDialog() {
  */
 function openEditContactDialog(contactId) {
   const contact = getElementWithId(contacts, contactId);
+  if (!contact) return;
   const initials = getInitials(contact.name);
-  document.getElementById("dialogDescription").innerHTML = getEditContactDescription();
-  document.getElementById("contactLogo").innerHTML = getExistingContactInitialsLogo(contact, initials);
-  document.getElementById("formButtons").innerHTML = getEditContactFormButtons(contact);
-  document.getElementById("contactName").value = contact.name;
-  document.getElementById("contactEmail").value = contact.email;
-  document.getElementById("contactPhonenumber").value = contact.phonenumber ?? "";
-  document.getElementById("dialogContactDetails").onsubmit = (event) => editExistingContactListEntry(event, contactId);
+  setInnerHtml("dialogDescription", getEditContactDescription());
+  setInnerHtml("contactLogo", getExistingContactInitialsLogo(contact, initials));
+  setInnerHtml("formButtons", getEditContactFormButtons(contact));
+  setInputValue("contactName", contact.name);
+  setInputValue("contactEmail", contact.email);
+  setInputValue("contactPhonenumber", contact.phonenumber ?? "");
+  const dialogDetailsRef = document.getElementById("dialogContactDetails");
+  if (!(dialogDetailsRef instanceof HTMLFormElement)) return;
+  dialogDetailsRef.onsubmit = (event) => editExistingContactListEntry(event, contactId);
   openDialog("contactDialog");
+}
+
+/**
+ * Sets the inner HTML of an element, if it exists.
+ *
+ * @param {string} elementId
+ * @param {string} html
+ * @returns {void}
+ */
+function setInnerHtml(elementId, html) {
+  const element = document.getElementById(elementId);
+  if (element) element.innerHTML = html;
+}
+
+/**
+ * Sets the value of an input field, if it exists.
+ *
+ * @param {string} inputId
+ * @param {string} value
+ * @returns {void}
+ */
+function setInputValue(inputId, value) {
+  const inputRef = document.getElementById(inputId);
+  if (inputRef instanceof HTMLInputElement) inputRef.value = value;
 }
 
 /**
  * Gets the information in which table and array the entry should be deleted.
  *
+ *
  * @param {string} entryId - Id of the contact or user to delete.
- * @returns {{targetTable: string, targetArray: Object[], contact: (Object|undefined)}} The database table, the local array and the entry to delete.
+ * @returns {{targetTable: string, targetArray: {id: string}[], contact: ({id: string}|undefined)}} The database table, the local array and the entry to delete.
  */
 function getDeleteContactInformation(entryId) {
   let targetTable = "contacts";
+  /** @type {{id: string}[]} */
   let targetArray = contacts;
-  if (entryId === userId) {
+  if (entryId === currentUser?.id) {
     targetTable = "users";
     targetArray = users;
   }
@@ -233,7 +275,7 @@ async function deleteContact(entryId) {
     updateContactListAfterChange();
     closeContactDetailView();
     closeAnimatedDialog("contactDialog");
-    if (entryId === userId) handleLogout();
+    if (entryId === currentUser?.id) handleLogout();
   } catch (error) {
     console.log(`Something went wrong ${error}`); //Placeholder für Toastmessage
     setButtonsDisabledStatus(false, ".delete-button");
@@ -268,9 +310,10 @@ async function deleteContactFromTasks(entryId) {
  */
 async function deleteContactDataEverywhere(entryId) {
   const { targetTable, targetArray, contact } = getDeleteContactInformation(entryId);
+  if (!contact) throw new Error("Contact not found");
   await deleteContactFromTasks(entryId);
   await deleteEntryFromDatabase(targetTable, targetArray, contact);
-  if (entryId === userId) deleteEntryFromArray(contacts, entryId);
+  if (entryId === currentUser?.id) deleteEntryFromArray(contacts, entryId);
 }
 
 /**
@@ -299,7 +342,7 @@ async function addNewContact(event) {
     const newContact = getContactInformation();
     await addDataToDatabase("contacts", contacts, newContact);
     updateContactListAfterChange();
-    openContactDetailView(event, newContact.id);
+    if (newContact.id) openContactDetailView(event, newContact.id);
     closeAnimatedDialog("contactDialog");
   } catch (error) {
     console.log(`Something went wrong ${error}`); //Placeholder für Toastmessage
@@ -340,8 +383,8 @@ async function editExistingContactListEntry(event, entryId) {
  */
 async function editExistingContactDataEverywhere(entryId) {
   const entry = structuredClone(getElementWithId(contacts, entryId));
-  const editedEntry = getContactInformation(entry);
-  if (entryId !== userId) {
+  const editedEntry = { ...getContactInformation(entry), id: entryId};
+  if (entryId !== currentUser?.id) {
     await updateEntryInDatabase("contacts", contacts, editedEntry);
   } else {
     await updateEntryInDatabase("users", users, editedEntry);
@@ -353,15 +396,26 @@ async function editExistingContactDataEverywhere(entryId) {
  * Reads the contact information from the form.
  * Adds an avatar color if its unset.
  *
- * @param {Object} [entry={}]
- * @returns {Object}
+ * @param {Partial<Contact>} [entry={}]
+ * @returns {Partial<Contact>}
  */
 function getContactInformation(entry = {}) {
-  entry.name = document.getElementById("contactName").value.trim();
-  entry.email = document.getElementById("contactEmail").value.trim().toLowerCase();
-  entry.phonenumber = document.getElementById("contactPhonenumber").value.trim() || undefined;
+  entry.name = getInputValue("contactName")?.trim();
+  entry.email = getInputValue("contactEmail")?.trim()?.toLowerCase();
+  entry.phonenumber = getInputValue("contactPhonenumber")?.trim() || undefined;
   entry.avatarColor ??= getRandomAvatarColor();
   return entry;
+}
+
+/**
+ * Returns the value of an input field. Returns undefined if the input field doesn't exist.
+ *
+ * @param {string} inputId - Id of the input field.
+ * @returns {string|undefined}
+ */
+function getInputValue(inputId) {
+  const inputRef = document.getElementById(inputId);
+  if (inputRef instanceof HTMLInputElement) return inputRef.value;
 }
 
 /**
@@ -406,8 +460,8 @@ function isContactDataValid() {
  * @returns {boolean}
  */
 function isNameValid() {
-  const inputValue = document.getElementById("contactName").value.trim();
-  if (isInputFilledOut(inputValue)) {
+  const inputValue = getInputValue("contactName")?.trim();
+  if (inputValue) {
     removeErrorMessage("contactNameWrapper");
     return true;
   }
@@ -422,8 +476,8 @@ function isNameValid() {
  * @returns {boolean}
  */
 function isEmailValid() {
-  const inputValue = document.getElementById("contactEmail").value.trim().toLowerCase();
-  if (isInputFilledOut(inputValue) && isValidEmailAddress(inputValue)) {
+  const inputValue = getInputValue("contactEmail")?.trim()?.toLowerCase();
+  if (inputValue && isValidEmailAddress(inputValue)) {
     removeErrorMessage("contactEmailWrapper");
     return true;
   }
@@ -438,23 +492,13 @@ function isEmailValid() {
  * @returns {boolean}
  */
 function isPhonenumberValid() {
-  const inputValue = document.getElementById("contactPhonenumber").value.trim();
+  const inputValue = getInputValue("contactPhonenumber")?.trim();
   removeErrorMessage("contactPhonenumberWrapper");
-  if (inputValue === "" || PHONENUMBER_PATERN.test(inputValue)) {
+  if (!inputValue || PHONENUMBER_PATERN.test(inputValue)) {
     return true;
   }
   setErrorMessage("contactPhonenumberWrapper", "A number must be valid or empty.");
   return false;
-}
-
-/**
- * Checks if input field is not empty.
- *
- * @param {string} inputValue
- * @returns {boolean}
- */
-function isInputFilledOut(inputValue) {
-  return inputValue !== "";
 }
 
 /**
@@ -466,7 +510,7 @@ function isInputFilledOut(inputValue) {
  */
 function setButtonsDisabledStatus(disabledStatus, querySelector) {
   const buttons = document.querySelectorAll(querySelector);
-  for (const btn of buttons) {
-    btn.disabled = disabledStatus;
+  for (const btn  of buttons) {
+    if (btn instanceof HTMLButtonElement) btn.disabled = disabledStatus;
   }
 }
