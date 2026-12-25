@@ -102,7 +102,7 @@ function getInitials(name) {
 /**
  * Finds an element by its id in an array. Returns the element or undefined if nothing is found.
  *
- * @param {Object[]} array - array to search through.
+ * @param {{id: string}[]} array - array to search through.
  * @param {string} id - Id of element to find.
  * @returns {Object|undefined} Found element or undefined.
  */
@@ -137,6 +137,7 @@ function addLoggedInUserToContacts() {
  */
 function openDialog(elementId) {
   let dialogRef = document.getElementById(elementId);
+  if (!(dialogRef instanceof HTMLDialogElement)) return;
   dialogRef.showModal();
 }
 
@@ -148,6 +149,7 @@ function openDialog(elementId) {
  */
 function closeDialog(elementId) {
   let dialogRef = document.getElementById(elementId);
+  if (!(dialogRef instanceof HTMLDialogElement)) return;
   dialogRef.close();
   dialogRef.classList.remove("close");
 }
@@ -160,7 +162,8 @@ function closeDialog(elementId) {
  */
 function setErrorMessage(wrapperId, errormessage) {
   let wrapperRef = document.getElementById(wrapperId);
-  const input = wrapperRef.querySelector("input");
+  const input = wrapperRef?.querySelector("input");
+  if (!wrapperRef || !input) return;
   wrapperRef.classList.add("invalid-input");
   wrapperRef.setAttribute("data-error", errormessage);
   input.setAttribute("aria-invalid", true);
@@ -174,7 +177,8 @@ function setErrorMessage(wrapperId, errormessage) {
  */
 function removeErrorMessage(wrapperId) {
   let wrapperRef = document.getElementById(wrapperId);
-  const input = wrapperRef.querySelector("input");
+  const input = wrapperRef?.querySelector("input");
+  if (!wrapperRef || !input) return;
   wrapperRef.classList.remove("invalid-input");
   wrapperRef.removeAttribute("data-error");
   input.removeAttribute("aria-invalid");
