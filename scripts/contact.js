@@ -366,7 +366,7 @@ async function editExistingContactListEntry(event, entryId) {
   try {
     await editExistingContactDataEverywhere(entryId);
     updateContactListAfterChange();
-    closeContactDetailView();
+    openContactDetailView(event, entryId);
     closeAnimatedDialog("contactDialog");
   } catch (error) {
     console.log(`Something went wrong ${error}`); //Placeholder für Toastmessage
