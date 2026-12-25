@@ -124,13 +124,18 @@ function selectCategory(value, label) {
 
 async function createTask() {
     try {
+        document.getElementById('create-task-btn').disabled = true;
         const task = getTaskFromForm();
         await addTaskToDatabase('tasks', tasks, task);
+
         showToast('Task created successfully!');
         clearForm(taskForm);
     } catch (error) {
         showToast('Task could not be saved')
         console.error('Error creating task:', error);
+    }
+    finally {
+        document.getElementById('create-task-btn').disabled = false;
     }
 }
 
