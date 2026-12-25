@@ -99,7 +99,7 @@ function getTaskFromForm() {
         description: document.getElementById('task-description').value.trim(),
         dueDate: document.getElementById('task-due-date').value.trim(),
         priority: document.querySelector('input[name="priority"]:checked').value,
-        assignedTo: [],
+        assignedTo: getSelectedContactIds(),
         category: selectedCategory,
         subtasks: [],
         status: 'toDo'
@@ -132,4 +132,12 @@ async function createTask() {
         showToast('Task could not be saved')
         console.error('Error creating task:', error);
     }
+}
+
+function getSelectedContactIds() {
+    const checkedBoxes = document.querySelectorAll('input[name="assigned-to"]:checked');
+    const selectedContacts = [];
+    checkedBoxes.forEach(element => { selectedContacts.push(element.value);
+    });
+    return selectedContacts;
 }

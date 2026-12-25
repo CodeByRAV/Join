@@ -200,8 +200,39 @@ input[type="date"]::-webkit-calendar-picker-indicator {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    margin-right: 12px;
     width: 42px;
     height: 42px;
     border-radius: 50%;
     color: white;
+}
+
+.contact-option {
+    color: var(--color-text-dark);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.contact-option input {
+    appearance: none;
+    position: relative;
+    width: 18px;
+    height: 18px;
+    margin-left: auto;
+    cursor: pointer;
+    background: url(../assets/icons/add-task/dropdown-unchecked.svg) center no-repeat;
+
+}
+
+.contact-option input:checked {
+    background-image: url(../assets/icons/add-task/dropdown-checked.svg);
+}
+
+.contact-option input:checked:hover {
+    background-image: url(../assets/icons/add-task/dropdown-checked-hover.svg)
+}
+
+.contact-option input:hover {
+    background-image: url(../assets/icons/add-task/dropdown-unchecked-hover.svg)
 }

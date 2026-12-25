@@ -1,8 +1,9 @@
 function getTemplateContactDropdown(contact) {
-    return `
-        <button type="button">
-            <span class="contact-avatar avatar-bg-${contact.avatarColor}">${getInitials(contact.name)}</span>
+    return ` 
+    <label class="contact-option">
+        <span class="contact-avatar avatar-bg-${contact.avatarColor}">${getInitials(contact.name)}</span>
             ${contact.name}
-        </button>
+        <input type="checkbox" name="assigned-to" value="${contact.id}">
+    </label>
     `;
 }
