@@ -45,6 +45,10 @@
     padding-left: 8px;
 }
 
+button:disabled {
+    opacity: 0.6;
+}
+
 .contact-list {
     --sb-track-color: #ffffff;
     --sb-thumb-color: #e7e7e7;
