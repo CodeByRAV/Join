@@ -123,7 +123,7 @@ function addLoggedInUserToContacts() {
   if (currentUser) {
     let loggedInUser = getElementWithId(users, currentUser.id);
     if (loggedInUser) {
-      contacts.push({...loggedInUser, avatarColor: "teal"});
+      contacts.push({ ...loggedInUser, avatarColor: "teal" });
     }
   }
 }
@@ -185,10 +185,10 @@ function removeErrorMessage(wrapperId) {
 }
 
 /**
-* Pattern for an email with allowed characters before the single @ and a
-* domain ending of at least two letters.
-* @type {RegExp}
-* */
+ * Pattern for an email with allowed characters before the single @ and a
+ * domain ending of at least two letters.
+ * @type {RegExp}
+ * */
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[a-zA-Z]{2,}$/;
 
 /**
@@ -198,12 +198,11 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[a-zA-Z]{2,}$/;
 const PHONENUMBER_PATERN = /^(\+[1-9]|0)\d{1,18}$/;
 
 /**
-*
-* Checks whether the given email address matches the allowed format.
-* @param {string} emailAddress - Trimmed, lowercased email address.
-* @returns {boolean}
-* */
+ *
+ * Checks whether the given email address matches the allowed format.
+ * @param {string} emailAddress - Trimmed, lowercased email address.
+ * @returns {boolean}
+ * */
 function isValidEmailAddress(emailAddress) {
   return EMAIL_PATTERN.test(emailAddress);
 }
-
