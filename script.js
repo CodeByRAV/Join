@@ -166,7 +166,7 @@ function setErrorMessage(wrapperId, errormessage) {
   if (!wrapperRef || !input) return;
   wrapperRef.classList.add("invalid-input");
   wrapperRef.setAttribute("data-error", errormessage);
-  input.setAttribute("aria-invalid", true);
+  input.setAttribute("aria-invalid", "true");
   input.setAttribute("aria-description", errormessage);
 }
 
