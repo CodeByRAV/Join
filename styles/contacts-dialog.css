@@ -40,6 +40,8 @@
     padding: 48px 24px 78px 24px;
 
     background-color: var(--color-primary);
+
+    color: var(--color-text-white);
 }
 
 .close-btn {
@@ -69,6 +71,18 @@
     display: flex;
     flex-direction: column;
     gap: 16px;
+}
+
+.dialog-description h2 {
+    font-size: var(--fs-2xl);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--color-text-white);
+}
+
+.dialog-description p {
+    font-size: var(--fs-md);
+    color: var(--color-text-white);
 }
 
 .dialog-description img {
@@ -122,6 +136,9 @@
     height: 100%;
 
     border-radius: 50%;
+
+    font-size: var(--fs-2xl);
+    color: var(--color-text-white);
 }
 
 .dialog-contact-details {
@@ -155,11 +172,18 @@
     height: 50px;
 
     padding: 8px 40px 8px 20px;
+
+    font-size: var(--fs-md);
 }
 
 .invalid-input .input-field {
     outline: 1px solid var(--color-error);
     transition: outline-color var(--transition-fast);
+}
+
+.invalid-input::after {
+    font-size: var(--fs-xs);
+    color: var(--color-error);
 }
 
 .form-buttons {
@@ -185,6 +209,9 @@
     border-radius: 10px;
     padding: 0px 16px;
 
+    font-size: var(--fs-md);
+    font-weight: 700;
+
     transition: all var(--transition-fast);
 }
 
@@ -198,6 +225,8 @@
     background-color: var(--color-bg-white);
 
     outline: 1px solid var(--color-primary);
+
+    color: var(--color-primary);
 }
 
 .form-secondary-button:hover {
@@ -304,6 +333,15 @@
     .dialog-header {
         width: 470px;
     }
+
+    .dialog-description h2 {
+        font-size: var(--fs-3xl);
+    }
+
+    .dialog-description p {
+        font-size: var(--fs-lg);
+    }
+
     .form-buttons {
         flex-direction: row;
     }
