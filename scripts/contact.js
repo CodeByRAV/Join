@@ -20,7 +20,7 @@ function bindContactPageEventListeners() {
   const dialogRef = document.getElementById("contactDialog");
   if (!(dialogRef instanceof HTMLDialogElement)) return;
   dialogRef.addEventListener("cancel", (event) => closeDialogAnimatedOnCancel(event, "contactDialog"));
-  document.addEventListener("click", closeMenuOnOutsideClick);
+  document.addEventListener("click", closeContactOptionsOnOutsideClick);
   document.addEventListener("click", closeContactDetailsOnOutsideClick);
   document.addEventListener("click", (event) => closeDialogOnOutsideClick(event, "contactDialog"));
 }
@@ -116,7 +116,7 @@ function toggleContactOptions(event) {
  * @param {MouseEvent} event
  * @returns {void}
  */
-function closeMenuOnOutsideClick(event) {
+function closeContactOptionsOnOutsideClick(event) {
   const menuRef = document.getElementById("contactOptions");
   const wrapperRef = document.querySelector(".contact-dropdown-item");
   if (menuRef && wrapperRef && event.target instanceof Node && !wrapperRef.contains(event.target)) {
@@ -383,7 +383,7 @@ async function editExistingContactListEntry(event, entryId) {
  */
 async function editExistingContactDataEverywhere(entryId) {
   const entry = structuredClone(getElementWithId(contacts, entryId));
-  const editedEntry = { ...getContactInformation(entry), id: entryId};
+  const editedEntry = { ...getContactInformation(entry), id: entryId };
   if (entryId !== currentUser?.id) {
     await updateEntryInDatabase("contacts", contacts, editedEntry);
   } else {
@@ -510,7 +510,7 @@ function isPhonenumberValid() {
  */
 function setButtonsDisabledStatus(disabledStatus, querySelector) {
   const buttons = document.querySelectorAll(querySelector);
-  for (const btn  of buttons) {
+  for (const btn of buttons) {
     if (btn instanceof HTMLButtonElement) btn.disabled = disabledStatus;
   }
 }
