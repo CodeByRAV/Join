@@ -46,7 +46,6 @@ body {
 .login-page {
     display: flex;
     flex-direction: column;
-    align-items: center;
     gap: 40px;
 
     min-height: var(--min-viewport-height);
