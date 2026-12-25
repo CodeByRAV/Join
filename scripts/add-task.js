@@ -23,6 +23,7 @@ function clearForm(form) {
         switch (inputs[i].type) {
             // case 'hidden':
             case 'text':
+case 'date':
                 inputs[i].value = '';
                 break;
             case 'radio':
