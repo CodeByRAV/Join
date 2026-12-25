@@ -1,5 +1,6 @@
 label,
-input[type="text"], [type="date"] {
+input[type="text"],
+[type="date"] {
     display: flex;
     border-radius: 10px;
     width: 250px;
@@ -9,7 +10,8 @@ label {
     margin-bottom: 5px;
 }
 
-input[type="text"], [type="date"] {
+input[type="text"],
+[type="date"] {
     padding: 4px 22px;
     margin-bottom: 24px;
     outline-color: black;
