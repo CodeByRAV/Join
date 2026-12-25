@@ -101,10 +101,10 @@ function getInitials(name) {
 
 /**
  * Finds an element by its id in an array. Returns the element or undefined if nothing is found.
- *
- * @param {{id: string}[]} array - array to search through.
+ * @template {{id: string}} T
+ * @param {T[]} array - array to search through.
  * @param {string} id - Id of element to find.
- * @returns {Object|undefined} Found element or undefined.
+ * @returns {T|undefined} Found element or undefined.
  */
 function getElementWithId(array, id) {
   for (const element of array) {
@@ -120,11 +120,10 @@ function getElementWithId(array, id) {
  * @returns {void}
  */
 function addLoggedInUserToContacts() {
-  if (userId) {
-    let currentUser = getElementWithId(users, userId);
-    if (currentUser) {
-      currentUser.avatarColor = "teal";
-      contacts.push(currentUser);
+  if (currentUser) {
+    let loggedInUser = getElementWithId(users, currentUser.id);
+    if (loggedInUser) {
+      contacts.push({...loggedInUser, avatarColor: "teal"});
     }
   }
 }
