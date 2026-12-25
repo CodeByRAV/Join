@@ -89,12 +89,11 @@ taskForm.addEventListener('submit', function (event) {
 })
 
 function getTaskFromForm() {
-    const checkedPriority = document.querySelector('input[name="priority"]:checked');
-    return {
+        return {
         title: document.getElementById('task-name').value.trim(),
         description: document.getElementById('task-description').value.trim(),
         dueDate: document.getElementById('task-due-date').value.trim(),
-        priority: checkedPriority ? checkedPriority.value : null,
+        priority: document.querySelector('input[name="priority"]:checked').value,
         assignedTo: [],
         category: selectedCategory,
         subtasks: [],
