@@ -1,5 +1,26 @@
-* {
+*,
+*::before,
+*::after {
     box-sizing: border-box;
-    margin: 0;
+    margin: 0px;
+    padding: 0px;
     scroll-behavior: smooth;
+}
+
+button {
+    cursor: pointer;
+    border: unset;
+}
+
+button:disabled {
+    cursor: not-allowed;
+}
+
+ul {
+    padding: 0px;
+    list-style: none;
+}
+
+:html {
+    font-size: 16px;
 }

@@ -7,6 +7,7 @@ async function init() {
   setActiveNavLink();
   renderUserInitials();
   initHeaderEvents();
+  await loadBoardDataFromDatabase();
 }
 
 /**

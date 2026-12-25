@@ -1,0 +1,49 @@
+:root {
+    --color-primary: #2a3647;
+    --color-secondary: #091931;
+    --color-tertiary: #124658;
+    --color-accent: #29abe2;
+    --color-bg-main: #f6f7f8;
+    --color-bg-white: #ffffff;
+
+    --color-text-dark: #000000;
+    --color-text-muted: #a8a8a8;
+    --color-text-white: #ffffff;
+    --color-text-email: #007cee;
+    --color-border-default: #686868;
+    --color-bg-hover-light: #eeeeee;
+    --color-progress-bar-empty: #f4f4f4;
+    --color-progress-bar-filled: #4589ff;
+    --color-empty-tasklist: #e7e7e7;
+
+    --color-error: #e60026;
+    --color-urgent: #ff3d00;
+    --color-medium: #ffa800;
+    --color-low: #7ae229;
+
+    --color-cat-user-story: #0038ff;
+    --color-cat-technical: #1fd7c1;
+
+    --color-avatar-orange: #ff7a00;
+    --color-avatar-purple: #9327ff;
+    --color-avatar-pink: #fc71ff;
+    --color-avatar-teal: #1fd7c1;
+    --color-avatar-yellow: #ffc701;
+    --color-avatar-coral: #ff5eb3;
+
+    --fs-3xl: 3.75rem;
+    --fs-2xl: 3rem;
+    --fs-xl: 2.25rem;
+    --fs-lg: 1.75rem;
+    --fs-md: 1.25rem;
+    --fs-sm: 1rem;
+    --fs-xs: 0.875rem;
+
+    --min-viewport-height: 100dvh;
+    --border-radius-sm: 8px;
+    --border-radius-md: 10px;
+    --border-radius-lg: 30px;
+    --shadow-card: 0px 0px 4px 0px rgba(0, 0, 0, 0.1);
+    --shadow-button-hover: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+    --transition-fast: 100ms ease-in-out;
+}
