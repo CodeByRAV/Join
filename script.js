@@ -86,3 +86,19 @@ function stopToast() {
     const toast = document.getElementById('toast');
     toast.classList.remove('show');
 }
+
+/**
+ 
+Returns initials of a full name. Use first letter of first name and last name.
+Single names return one letter.
+@param {string} name
+@returns {string}*/
+function getInitials(name) {
+  let splittedName = name.split(" ");
+  let initials = "";
+  initials += splittedName[0].toUpperCase().slice(0, 1);
+  if (splittedName.length > 1) {
+    initials += splittedName[splittedName.length - 1].toUpperCase().slice(0, 1);
+  }
+  return initials;
+}

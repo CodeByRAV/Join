@@ -1,6 +1,11 @@
 const taskForm = document.querySelector('form');
 let selectedCategory = '';
 
+async function initAddTask() {
+    await init();
+    populateContactDropdown();
+}
+
 /**
  * When an onclick has this function, it opens or closes a dropwdown list.
  * It adds the "d-none" class if the dropdown list is visible and removes it if it is hidden.
@@ -89,7 +94,7 @@ taskForm.addEventListener('submit', function (event) {
 })
 
 function getTaskFromForm() {
-        return {
+    return {
         title: document.getElementById('task-name').value.trim(),
         description: document.getElementById('task-description').value.trim(),
         dueDate: document.getElementById('task-due-date').value.trim(),
@@ -99,6 +104,16 @@ function getTaskFromForm() {
         subtasks: [],
         status: 'toDo'
     };
+}
+
+function populateContactDropdown() {
+    const dropdown = document.getElementById('assigned-to-dropdown-content');
+    dropdown.innerHTML = '';
+
+    for (contact in contacts) {
+        const dropdownHTML = getTemplateContactDropdown(contacts[contact]);
+        dropdown.innerHTML += dropdownHTML;
+    }
 }
 
 function selectCategory(value, label) {
@@ -111,10 +126,10 @@ async function createTask() {
     try {
         const task = getTaskFromForm();
         await addTaskToDatabase('tasks', tasks, task);
-showToast('Task created successfully!');
+        showToast('Task created successfully!');
         clearForm(taskForm);
     } catch (error) {
-showToast('Task could not be saved')
+        showToast('Task could not be saved')
         console.error('Error creating task:', error);
-        }
+    }
 }

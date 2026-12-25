@@ -17,9 +17,10 @@
     <script src="../scripts/include.js"></script>
     <script src="../script.js"></script>
     <script src="../scripts/add-task.js" defer></script>
+    <script src="../scripts/template.js"></script>
 </head>
 
-<body onload="init()">
+<body onload="initAddTask()">
     <div data-include="../html/components/sidebar.html"></div>
 
     <div class="content-wrapper">
@@ -76,9 +77,9 @@
                     <div>
                         <label for="assigned-to-dropdown">Assigned to</label>
                         <div class="dropdown">
-                            <button type="button" onclick="toggleDropdown('assign-to-dropdown-content')"
+                            <button type="button" onclick="toggleDropdown('assigned-to-dropdown-content')"
                                 id="assigned-to-dropdown">Select contacts to assign</button>
-                            <div class="content d-none" id="assign-to-dropdown-content">
+                            <div class="content d-none" id="assigned-to-dropdown-content">
                                 <a href="#">Technical Task</a>
                             </div>
                         </div>

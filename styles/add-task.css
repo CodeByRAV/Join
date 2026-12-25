@@ -93,6 +93,8 @@ input[type="date"]::-webkit-calendar-picker-indicator {
     padding: 10px;
     border: none;
     cursor: pointer;
+    max-height: 240px;
+    overflow-y: auto;
 }
 
 .dropdown {
@@ -194,3 +196,12 @@ input[type="date"]::-webkit-calendar-picker-indicator {
     margin-top: 4px;
 }
 
+.contact-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    color: white;
+}
