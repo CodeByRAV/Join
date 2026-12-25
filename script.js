@@ -8,6 +8,7 @@ async function init() {
   renderUserInitials();
   initHeaderEvents();
   await loadBoardDataFromDatabase();
+  addLoggedInUserToContacts();
 }
 
 /**
@@ -55,12 +56,7 @@ function toggleUserMenu(event) {
 function closeMenuOnOutsideClick(event) {
   const menu = document.getElementById("user-dropdown");
   const wrapper = document.querySelector(".user-menu-wrapper");
-  if (
-    menu &&
-    wrapper &&
-    event.target instanceof Node &&
-    !wrapper.contains(event.target)
-  ) {
+  if (menu && wrapper && event.target instanceof Node && !wrapper.contains(event.target)) {
     menu.classList.add("display-none");
   }
 }
@@ -72,5 +68,141 @@ function closeMenuOnOutsideClick(event) {
 function handleLogout() {
   localStorage.removeItem("userInitials");
   localStorage.removeItem("isGuest");
-  window.location.href = "index.html";
+  localStorage.removeItem("userId");
+  window.location.href = "/index.html";
+}
+
+/**
+ * Returns the first character of a text in uppercase.
+ *
+ * @param {string} text
+ * @returns {string}
+ */
+function getFirstCharacterAsUpperCase(text) {
+  return text.toUpperCase().slice(0, 1);
+}
+
+/**
+ * Returns initials of a full name. Use first letter of first name and last name.
+ * Single names return one letter.
+ *
+ * @param {string} name
+ * @returns {string}
+ */
+function getInitials(name) {
+  let splittedName = name.split(" ");
+  let initials = "";
+  initials += splittedName[0].toUpperCase().slice(0, 1);
+  if (splittedName.length > 1) {
+    initials += splittedName[splittedName.length - 1].toUpperCase().slice(0, 1);
+  }
+  return initials;
+}
+
+/**
+ * Finds an element by its id in an array. Returns the element or undefined if nothing is found.
+ * @template {{id: string}} T
+ * @param {T[]} array - array to search through.
+ * @param {string} id - Id of element to find.
+ * @returns {T|undefined} Found element or undefined.
+ */
+function getElementWithId(array, id) {
+  for (const element of array) {
+    if (element.id === id) {
+      return element;
+    }
+  }
+}
+
+/**
+ * Adds logged in user to contacts, if someone is logged in.
+ *
+ * @returns {void}
+ */
+function addLoggedInUserToContacts() {
+  if (currentUser) {
+    let loggedInUser = getElementWithId(users, currentUser.id);
+    if (loggedInUser) {
+      contacts.push({ ...loggedInUser, avatarColor: "teal" });
+    }
+  }
+}
+
+/**
+ * Opens HTML dialog with given id.
+ *
+ * @param {string} elementId - Id of HTML element.
+ * @returns {void}
+ */
+function openDialog(elementId) {
+  let dialogRef = document.getElementById(elementId);
+  if (!(dialogRef instanceof HTMLDialogElement)) return;
+  dialogRef.showModal();
+}
+
+/**
+ * Closes HTML dialog with given id. Remove class for clsoing animation.
+ *
+ * @param {string} elementId - Id of HTML element
+ * @returns {void}
+ */
+function closeDialog(elementId) {
+  let dialogRef = document.getElementById(elementId);
+  if (!(dialogRef instanceof HTMLDialogElement)) return;
+  dialogRef.close();
+  dialogRef.classList.remove("close");
+}
+
+/**
+ * Sets an error message below an invalid input.
+ *
+ * @param {string} wrapperId
+ * @param {string} errormessage
+ */
+function setErrorMessage(wrapperId, errormessage) {
+  let wrapperRef = document.getElementById(wrapperId);
+  const input = wrapperRef?.querySelector("input");
+  if (!wrapperRef || !input) return;
+  wrapperRef.classList.add("invalid-input");
+  wrapperRef.setAttribute("data-error", errormessage);
+  input.setAttribute("aria-invalid", "true");
+  input.setAttribute("aria-description", errormessage);
+}
+
+/**
+ * Removes an error message below an valid input.
+ *
+ * @param {string} wrapperId
+ */
+function removeErrorMessage(wrapperId) {
+  let wrapperRef = document.getElementById(wrapperId);
+  const input = wrapperRef?.querySelector("input");
+  if (!wrapperRef || !input) return;
+  wrapperRef.classList.remove("invalid-input");
+  wrapperRef.removeAttribute("data-error");
+  input.removeAttribute("aria-invalid");
+  input.removeAttribute("aria-description");
+}
+
+/**
+ * Pattern for an email with allowed characters before the single @ and a
+ * domain ending of at least two letters.
+ * @type {RegExp}
+ * */
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[a-zA-Z]{2,}$/;
+
+/**
+ * Pattern for a phonenumber. Allowed startcharater is + with follwing 1-9 or 0. length.
+ * @type {RegExp}
+ */
+const PHONENUMBER_PATERN = /^(\+[1-9]|0)\d{1,18}$/;
+
+/**
+ *
+ * Checks whether the given email address matches the allowed format.
+ * @param {string} emailAddress - Trimmed, lowercased email address.
+ * @returns {boolean}
+ * */
+function isValidEmailAddress(emailAddress) {
+  return EMAIL_PATTERN.test(emailAddress);
 }

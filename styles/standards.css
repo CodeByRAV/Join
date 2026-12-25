@@ -24,3 +24,8 @@ ul {
 :html {
     font-size: 16px;
 }
+
+.main-header{
+    position: relative;
+    z-index: 1;
+}
