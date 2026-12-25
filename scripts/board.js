@@ -8,11 +8,22 @@ async function initBoard() {
 }
 
 function renderAllTasks() {
-  let taskListRef = document.getElementById("taskList");
-  taskListRef.innerHTML += "";
+  // let taskListRef = document.getElementById("taskList");
+  // taskListRef.innerHTML += "";
+  clearAllLists();
   for (const task of tasks) {
-    taskListRef.innerHTML += renderTaskPreview(task);
+    let listRef = document.getElementById(task.status);
+    console.log();
+
+    listRef.innerHTML += renderTaskPreview(task);
   }
+}
+
+function clearAllLists() {
+  document.getElementById("todo").replaceChildren();
+  document.getElementById("inProgress").replaceChildren();
+  document.getElementById("awaitFeedback").replaceChildren();
+  document.getElementById("done").replaceChildren();
 }
 
 function renderTaskPreview(task) {
