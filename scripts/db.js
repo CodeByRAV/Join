@@ -1,5 +1,4 @@
-const BASE_URL =
-  "https://join3333-development-database-default-rtdb.europe-west1.firebasedatabase.app/";
+const BASE_URL = "https://join3333-development-database-default-rtdb.europe-west1.firebasedatabase.app/";
 let contacts = [];
 
 /** @type {User|undefined} */
@@ -107,10 +106,7 @@ async function deleteDataFromDatabase(path = "") {
  */
 async function getDatabaseElementsWithFirebaseIdsAsArray(tablename) {
   let data = await getDataFromDatabase(tablename);
-  let array = Object.entries(data || {}).map(([id, entry]) => ({
-    id,
-    ...entry,
-  }));
+  let array = Object.entries(data || {}).map(([id, entry]) => ({ id, ...entry }));
   return array;
 }
 
@@ -125,22 +121,10 @@ async function getDatabaseElementsWithFirebaseIdsAsArray(tablename) {
 async function getTasksFromDatabaseAsArray(tablename) {
   let array = await getDatabaseElementsWithFirebaseIdsAsArray(tablename);
   for (let taskindex = 0; taskindex < array.length; taskindex++) {
-    array[taskindex].description =
-      array[taskindex].description === undefined
-        ? null
-        : array[taskindex].description;
-    array[taskindex].subtasks =
-      array[taskindex].subtasks === undefined
-        ? []
-        : JSON.parse(array[taskindex].subtasks);
-    array[taskindex].assignedTo =
-      array[taskindex].assignedTo === undefined
-        ? []
-        : JSON.parse(array[taskindex].assignedTo);
-    array[taskindex].priority =
-      array[taskindex].priority === undefined
-        ? null
-        : array[taskindex].priority;
+    array[taskindex].description = array[taskindex].description === undefined ? null : array[taskindex].description;
+    array[taskindex].subtasks = array[taskindex].subtasks === undefined ? [] : JSON.parse(array[taskindex].subtasks);
+    array[taskindex].assignedTo = array[taskindex].assignedTo === undefined ? [] : JSON.parse(array[taskindex].assignedTo);
+    array[taskindex].priority = array[taskindex].priority === undefined ? null : array[taskindex].priority;
   }
   return array;
 }
@@ -180,9 +164,7 @@ async function deleteEntryFromDatabase(tablename, arrayname, entry) {
  * @returns {void}
  */
 function deleteEntryFromArray(arrayname, entryId) {
-  let indexOfElementWithEntryId = arrayname.findIndex(
-    (element) => element.id === entryId,
-  );
+  let indexOfElementWithEntryId = arrayname.findIndex((element) => element.id === entryId);
   if (indexOfElementWithEntryId !== -1) {
     arrayname.splice(indexOfElementWithEntryId, 1);
   }
@@ -202,8 +184,7 @@ async function updateTaskInDatabase(tablename, array, task) {
     ...task,
     description: task.description !== "" ? task.description : null,
     subtasks: task.subtasks.length !== 0 ? JSON.stringify(task.subtasks) : null,
-    assignedTo:
-      task.assignedTo.length !== 0 ? JSON.stringify(task.assignedTo) : null,
+    assignedTo: task.assignedTo.length !== 0 ? JSON.stringify(task.assignedTo) : null,
   };
   await putEntryInDatabase(tablename, databaseEntry);
   updateEntryInArray(array, task);
@@ -246,9 +227,7 @@ async function putEntryInDatabase(tablename, entry) {
  * @returns {void}
  */
 function updateEntryInArray(array, entry) {
-  let indexOfElementWithEntryId = array.findIndex(
-    (element) => element.id === entry.id,
-  );
+  let indexOfElementWithEntryId = array.findIndex((element) => element.id === entry.id);
   if (indexOfElementWithEntryId !== -1) {
     array[indexOfElementWithEntryId] = entry;
   }
@@ -268,8 +247,7 @@ async function addTaskToDatabase(tablename, array, task) {
     ...task,
     description: task.description !== "" ? task.description : null,
     subtasks: task.subtasks.length !== 0 ? JSON.stringify(task.subtasks) : null,
-    assignedTo:
-      task.assignedTo.length !== 0 ? JSON.stringify(task.assignedTo) : null,
+    assignedTo: task.assignedTo.length !== 0 ? JSON.stringify(task.assignedTo) : null,
   };
   const entryId = await postDataToDatabase(tablename, databaseEntry);
   array.push({ ...task, id: entryId.name });
