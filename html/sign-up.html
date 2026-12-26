@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join</title>
+
+    <link rel="shortcut icon" href="/assets/icons/main-logo.svg" type="image/x-icon">
+
+    <link rel="stylesheet" href="/styles/variables.css">
+    <link rel="stylesheet" href="/styles/fonts.css">
+    <link rel="stylesheet" href="/styles/standards.css">
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/styles/login-signup.css">
+
+    <script src="/scripts/db.js"></script>
+    <script src="/script.js"></script>
+    <script src="/scripts/login-signup.js"></script>
+</head>
+
+<body onload="initLoginSignupPages()">
+    <div class="login-page">
+        <header class="login-header">
+            <img class="login-logo" src="/assets/icons/main-logo.svg" alt="Join logo">
+        </header>
+
+        <main class="login-main">
+            <section class="login-card">
+                <div class="signup-heading">
+                    <a href="/index.html" class="signup-back-link" aria-label="Back to log in"><img
+                            src="/assets/icons/back-arrow.svg" alt="back-arrow-icon"></a>
+                    <h1 class="login-title">Sign up</h1>
+                </div>
+                <span class="login-title-underline" aria-hidden="true"></span>
+
+                <form class="login-form" id="signup-form" novalidate aria-labelledby="login-title">
+                    <label class="input-wrapper" id="name-wrapper">
+                        <input type="text" name="name" class="input-field" placeholder="Name" autocomplete="name">
+                        <img src="/assets/icons/person.svg" alt="person-icon">
+                    </label>
+
+                    <label class="input-wrapper" id="email-wrapper">
+                        <input type="email" name="email" class="input-field" placeholder="Email" autocomplete="email">
+                        <img src="/assets/icons/mail.svg" alt="mail-icon">
+                    </label>
+
+                    <label class="input-wrapper" id="password-wrapper">
+                        <input type="password" name="password" class="input-field" placeholder="Password"
+                            autocomplete="new-password">
+                        <img src="/assets/icons/lock.svg" alt="lock-icon">
+                    </label>
+
+                    <label class="input-wrapper" id="confirm-password-wrapper">
+                        <input type="password" name="confirmPassword" class="input-field"
+                            placeholder="Confirm Password">
+                        <img src="/assets/icons/lock.svg" alt="lock-icon">
+                    </label>
+
+                    <div class="signup-privacy" id="privacy-wrapper">
+                        <input type="checkbox" id="privacy-checkbox" name="privacyAccepted">
+                        <label for="privacy-checkbox">I accept the</label>
+                        <a href="/html/privacy.html">Privacy policy</a>
+                    </div>
+
+                    <p class="login-error" id="signup-error" role="alert"></p>
+
+                    <button type="submit" class="login-button login-button-primary">Sign up</button>
+                </form>
+            </section>
+
+            <div class="signup-success" id="signup-success" role="status" hidden>You Signed Up successfully</div>
+        </main>
+
+        <footer class="login-legal">
+            <a href="/html/privacy.html">Privacy Policy</a>
+            <a href="/html/legal-notice.html">Legal notice</a>
+        </footer>
+    </div>
+</body>
+
+</html>

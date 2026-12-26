@@ -4,31 +4,65 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Join</title>
-    <script src="./scripts/db.js"></script>
-    <script src="./scripts/include.js"></script>
+    <title>Join - Log in</title>
 
     <link rel="shortcut icon" href="assets/icons/main-logo.svg" type="image/x-icon">
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="styles/variables.css">
+    <link rel="stylesheet" href="styles/fonts.css">
     <link rel="stylesheet" href="styles/standards.css">
-    <link rel="stylesheet" href="styles/shared-layouts.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="styles/login-signup.css">
 
-    <script src="scripts/include.js"></script>
+    <script src="scripts/db.js"></script>
     <script src="script.js"></script>
+    <script src="scripts/login-signup.js"></script>
 </head>
 
-<body onload="init()">
-    <div data-include="html/components/sidebar.html"></div>
+<body onload="initLoginSignupPages()">
+    <div class="login-page">
+        <header class="login-header">
+            <img class="login-logo" src="assets/icons/main-logo.svg" alt="Join logo">
 
-    <div class="content-wrapper">
-        <div data-include="html/components/header.html"></div>
+            <div class="login-switch">
+                <span>Not a Join user?</span>
+                <a href="html/sign-up.html" class="login-button login-button-small">Sign up</a>
+            </div>
+        </header>
 
-        <main class="main-content">
+        <main class="login-main">
+            <section class="login-card">
+                <h1 class="login-title">Log in</h1>
+                <span class="login-title-underline" aria-hidden="true"></span>
 
+                <form class="login-form" id="login-form" novalidate aria-labelledby="login-title">
+                    <label class="input-wrapper" id="email-wrapper">
+                        <input type="email" name="email" class="input-field" placeholder="Email" autocomplete="email">
+                        <img src="assets/icons/mail.svg" alt="mail-icon">
+                    </label>
+
+                    <label class="input-wrapper" id="password-wrapper">
+                        <input type="password" name="password" class="input-field" placeholder="Password"
+                            autocomplete="current-password">
+                        <img src="assets/icons/lock.svg" alt="lock-icon">
+                    </label>
+
+                    <p class="login-error" id="login-error" role="alert"></p>
+
+                    <div class="login-actions">
+                        <button type="submit" class="login-button login-button-primary">Log in</button>
+                        <button type="button" class="login-button login-button-secondary" id="guest-login-btn">Guest
+                            Login</button>
+                    </div>
+                </form>
+            </section>
         </main>
-    </div>
 
+        <footer class="login-legal">
+            <a href="html/privacy.html">Privacy Policy</a>
+            <a href="html/legal-notice.html">Legal notice</a>
+        </footer>
+    </div>
 </body>
 
 </html>
