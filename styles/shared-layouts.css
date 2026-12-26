@@ -1,10 +1,15 @@
+/* Utility */
 .display-none {
     display: none !important;
 }
 
+/* Page frame */
 .content-wrapper {
-    margin-left: 230px;
-    min-height: 100dvh;
+    min-height: var(--min-viewport-height);
+
+    margin-left: 232px;
+
+    background-color: var(--color-bg-main);
 }
 
 /* Header */
@@ -13,10 +18,14 @@
     align-items: center;
     justify-content: space-between;
 
+    position: relative;
+    z-index: 10;
+
     height: 96px;
+
     padding: 0 40px;
 
-    background-color: #ffffff;
+    background-color: var(--color-bg-white);
     box-shadow: 0 4px 4px rgba(0, 0, 0, 0.08);
 }
 
@@ -27,8 +36,8 @@
 .header-title p {
     margin-left: 116px;
 
-    font-size: 1.25rem;
-    color: #000000;
+    font-size: var(--fs-md);
+    color: var(--color-text-dark);
 }
 
 .header-actions {
@@ -46,14 +55,12 @@
     height: 32px;
 
     padding: 0;
-
-    background-color: transparent;
-
     border-radius: 50%;
     border: none;
 
-    cursor: pointer;
+    background-color: transparent;
 
+    cursor: pointer;
     transition: transform 0.15s ease;
 }
 
@@ -71,9 +78,10 @@
     display: none;
 }
 
-/* User Button & Dropdown */
+/* User button and dropdown */
 .user-menu-wrapper {
     position: relative;
+    z-index: 10;
 }
 
 .user-icon {
@@ -85,20 +93,19 @@
     height: 48px;
 
     border-radius: 50%;
-    border: 2px solid #2a3647;
+    border: 2px solid var(--color-primary);
 
-    background-color: #ffffff;
+    background-color: var(--color-bg-white);
 
-    color: #29abe2;
+    color: var(--color-accent);
     font-weight: 700;
 
     cursor: pointer;
-
     transition: background-color 0.15s ease;
 }
 
 .user-icon:hover {
-    background-color: #f0f2f5;
+    background-color: var(--color-bg-hover-light);
 }
 
 .user-dropdown {
@@ -109,21 +116,22 @@
     position: absolute;
     top: calc(100% + 12px);
     right: 0;
+    z-index: 10;
 
     min-width: 156px;
 
     padding: 10px;
-
-    background-color: #2a3647;
-
     border-radius: 20px 0 20px 20px;
-    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22);
 
-    z-index: 3;
+    background-color: var(--color-primary);
+
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22);
 }
 
 .dropdown-item {
     padding: 10px 16px;
+    border-radius: var(--border-radius-sm);
+    border: none;
 
     background: transparent;
 
@@ -131,28 +139,24 @@
     text-decoration: none;
     text-align: left;
     font-family: inherit;
-    font-size: 15px;
-
-    border-radius: 8px;
-    border: none;
+    font-size: var(--fs-sm);
 
     cursor: pointer;
-
     transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .dropdown-item:hover,
 .dropdown-item.active {
-    color: #ffffff;
+    color: var(--color-text-white);
 
-    background-color: #091931;
+    background-color: var(--color-secondary);
 }
 
 .dropdown-help {
     display: none;
 }
 
-/* Sidebar (Desktop) */
+/* Sidebar (desktop) */
 .sidebar {
     display: flex;
     flex-direction: column;
@@ -162,19 +166,19 @@
     position: fixed;
     top: 0;
     left: 0;
+    z-index: 10;
 
     width: 232px;
-    height: 100dvh;
+    height: var(--min-viewport-height);
 
     padding: 64px 0 48px;
 
-    background-color: #2a3647;
-
-    z-index: 2;
+    background-color: var(--color-primary);
 }
 
 .sidebar-logo {
     flex-shrink: 0;
+
     margin-bottom: 116px;
 }
 
@@ -207,7 +211,7 @@
 
     color: #cdcdcd;
     text-decoration: none;
-    font-size: 16px;
+    font-size: var(--fs-sm);
 
     transition: background-color 0.15s ease, color 0.15s ease;
 }
@@ -219,8 +223,7 @@
 .nav-item:hover,
 .nav-item.active {
     background-color: #212c3b;
-
-    color: #ffffff;
+    color: var(--color-text-white);
 }
 
 .sidebar-legal {
@@ -240,17 +243,17 @@
 .sidebar-legal a {
     color: #cdcdcd;
     text-decoration: none;
-    font-size: 15px;
+    font-size: var(--fs-xs);
 
     transition: color 0.15s ease;
 }
 
 .sidebar-legal a:hover,
 .sidebar-legal a.active {
-    color: #29abe2;
+    color: var(--color-accent);
 }
 
-/* Mobile Layout */
+/* Mobile */
 @media (max-width: 768px) {
     .content-wrapper {
         margin-left: 0;
@@ -286,7 +289,6 @@
 
         width: 100%;
         height: 80px;
-
         padding: 4px 8px;
 
         overflow: hidden;
@@ -315,11 +317,9 @@
         width: auto;
         min-width: 68px;
         height: 100%;
-
         padding: 6px 10px;
 
-        font-size: 12px;
-
+        font-size: var(--fs-xs);
         border-radius: 12px;
     }
 }
