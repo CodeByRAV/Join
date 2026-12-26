@@ -209,7 +209,7 @@
 
     padding: 12px 20px 12px 52px;
 
-    color: #cdcdcd;
+    color: var(--color-text-white);
     text-decoration: none;
     font-size: var(--fs-sm);
 
@@ -222,7 +222,8 @@
 
 .nav-item:hover,
 .nav-item.active {
-    background-color: #212c3b;
+    background-color: var(--color-secondary);
+
     color: var(--color-text-white);
 }
 
@@ -241,7 +242,7 @@
 }
 
 .sidebar-legal a {
-    color: #cdcdcd;
+    color: var(--color-text-white);
     text-decoration: none;
     font-size: var(--fs-xs);
 
