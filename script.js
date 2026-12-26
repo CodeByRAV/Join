@@ -6,6 +6,12 @@
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[a-zA-Z]{2,}$/;
 
 /**
+ * Message shown when the database cannot be reached.
+ * @type {string}
+ */
+const NETWORK_ERROR_MESSAGE = "The server could not be reached. Please try again.";
+
+/**
  * Initializes shared layout components, user initials, and header events.
  * @returns {Promise<void>}
  */
@@ -95,12 +101,7 @@ function toggleUserMenu(event) {
 function closeMenuOnOutsideClick(event) {
   const menu = document.getElementById("user-dropdown");
   const wrapper = document.querySelector(".user-menu-wrapper");
-  if (
-    menu &&
-    wrapper &&
-    event.target instanceof Node &&
-    !wrapper.contains(event.target)
-  ) {
+  if (menu && wrapper && event.target instanceof Node && !wrapper.contains(event.target)) {
     menu.classList.add("display-none");
   }
 }
@@ -129,30 +130,12 @@ function readInputValue(form, fieldName) {
 }
 
 /**
- * Removes whitespace at the start and end of a raw input value.
- * @param {string} rawValue - Value as typed by the user.
- * @returns {string}
- */
-function trimInputValue(rawValue) {
-  return rawValue.trim();
-}
-
-/**
- * Converts an email address to lowercase before it is compared or stored.
- * @param {string} emailAddress - Trimmed email address.
- * @returns {string}
- */
-function toStorableEmail(emailAddress) {
-  return emailAddress.toLowerCase();
-}
-
-/**
  * Reads the email field and returns it trimmed and lowercased.
  * @param {HTMLFormElement} form - The form that contains the email field.
  * @returns {string}
  */
 function readEmailValue(form) {
-  return toStorableEmail(trimInputValue(readInputValue(form, "email")));
+  return readInputValue(form, "email").trim().toLowerCase();
 }
 
 /**
@@ -170,11 +153,7 @@ function isValidEmailAddress(emailAddress) {
  * @returns {boolean}
  */
 function validateEmailField(emailAddress) {
-  return applyFieldResult(
-    "email-wrapper",
-    isValidEmailAddress(emailAddress),
-    "Please enter a valid email address.",
-  );
+  return applyFieldResult("email-wrapper", isValidEmailAddress(emailAddress), "Please enter a valid email address.");
 }
 
 /**

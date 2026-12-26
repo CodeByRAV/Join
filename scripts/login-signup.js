@@ -5,13 +5,6 @@
 const SIGN_UP_REDIRECT_DELAY_MS = 2000;
 
 /**
- * Message shown when the database cannot be reached.
- * @type {string}
- */
-const NETWORK_ERROR_MESSAGE =
-  "The server could not be reached. Please try again.";
-
-/**
  * Starts the logic of the login and sign-up pages.
  * @returns {void}
  */
@@ -28,8 +21,7 @@ function bindLoginPageEvents() {
   const loginForm = document.getElementById("login-form");
   const guestLoginButton = document.getElementById("guest-login-btn");
   if (loginForm) loginForm.addEventListener("submit", handleLoginSubmit);
-  if (guestLoginButton)
-    guestLoginButton.addEventListener("click", startGuestSession);
+  if (guestLoginButton) guestLoginButton.addEventListener("click", startGuestSession);
 }
 
 /**
@@ -119,9 +111,7 @@ async function findUserForLogin(values) {
  * @returns {User|undefined}
  */
 function findUserByCredentials(emailAddress, password) {
-  return users.find(
-    (user) => user.email === emailAddress && user.password === password,
-  );
+  return users.find((user) => user.email === emailAddress && user.password === password);
 }
 
 /**
@@ -162,19 +152,28 @@ async function handleSignUpSubmit(event) {
     const isRegistered = await attemptSignUp(values);
     if (!isRegistered) setFormBusy(form, false);
   } catch {
-    renderFieldError("signup-error", NETWORK_ERROR_MESSAGE);
-    setFormBusy(form, false);
+    handleSignUpNetworkError(form);
   }
 }
 
 /**
- * Reads all sign-up fields and normalizes the email address.
+ * Shows the network error on the sign-up form and unlocks it again.
+ * @param {HTMLFormElement} form - The sign-up form.
+ * @returns {void}
+ */
+function handleSignUpNetworkError(form) {
+  renderFieldError("signup-error", NETWORK_ERROR_MESSAGE);
+  setFormBusy(form, false);
+}
+
+/**
+ * Reads all sign-up fields and normalizes the name.
  * @param {HTMLFormElement} form - The sign-up form.
  * @returns {{name: string, emailAddress: string, password: string, confirmPassword: string, privacyAccepted: boolean}}
  */
 function collectSignUpValues(form) {
   return {
-    name: trimInputValue(readInputValue(form, "name")),
+    name: readInputValue(form, "name").trim(),
     emailAddress: readEmailValue(form),
     password: readInputValue(form, "password"),
     confirmPassword: readInputValue(form, "confirmPassword"),
@@ -220,10 +219,7 @@ async function attemptSignUp(values) {
 async function registerNewUser(values) {
   await loadUsers();
   if (findUserByEmail(values.emailAddress)) {
-    setErrorMessage(
-      "email-wrapper",
-      "This email address is already registered.",
-    );
+    setErrorMessage("email-wrapper", "This email address is already registered.");
     return false;
   }
   await addDataToDatabase("users", users, buildUserEntry(values));
@@ -270,11 +266,7 @@ function showSignUpSuccess() {
  * @returns {boolean}
  */
 function validateNameField(name) {
-  return applyFieldResult(
-    "name-wrapper",
-    name !== "",
-    "Please enter your name.",
-  );
+  return applyFieldResult("name-wrapper", name !== "", "Please enter your name.");
 }
 
 /**
@@ -283,11 +275,7 @@ function validateNameField(name) {
  * @returns {boolean}
  */
 function validatePasswordField(password) {
-  return applyFieldResult(
-    "password-wrapper",
-    password !== "",
-    "Please enter a password.",
-  );
+  return applyFieldResult("password-wrapper", password !== "", "Please enter a password.");
 }
 
 /**
@@ -297,11 +285,7 @@ function validatePasswordField(password) {
  * @returns {boolean}
  */
 function validateConfirmPasswordField(password, confirmPassword) {
-  return applyFieldResult(
-    "confirm-password-wrapper",
-    password === confirmPassword,
-    "The passwords do not match.",
-  );
+  return applyFieldResult("confirm-password-wrapper", password === confirmPassword, "The passwords do not match.");
 }
 
 /**
@@ -310,11 +294,7 @@ function validateConfirmPasswordField(password, confirmPassword) {
  * @returns {boolean}
  */
 function validatePrivacyField(privacyAccepted) {
-  return applyFieldResult(
-    "privacy-wrapper",
-    privacyAccepted,
-    "Please accept the privacy policy.",
-  );
+  return applyFieldResult("privacy-wrapper", privacyAccepted, "Please accept the privacy policy.");
 }
 
 /**

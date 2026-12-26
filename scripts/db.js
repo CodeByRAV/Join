@@ -14,6 +14,7 @@ let currentUser = undefined;
  * @property {string[]} assignedTo - Assigned contact IDs, empty array when unset.
  * @property {string|null} priority - Priority, null when unset.
  */
+/** @type {Task[]} */
 let tasks = [];
 
 /**
