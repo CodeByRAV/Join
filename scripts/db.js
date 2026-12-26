@@ -117,7 +117,7 @@ async function getDatabaseElementsWithFirebaseIdsAsArray(tablename) {
  *
  * @async
  * @param {string} tablename - Name of the table in the database that holds the tasks, e.g. "tasks".
- * @returns {Promise<Object[]>} All tasks with their Firebase `id`
+ * @returns {Promise<Task[]>} All tasks with their Firebase `id`.
  */
 async function getTasksFromDatabaseAsArray(tablename) {
   let array = await getDatabaseElementsWithFirebaseIdsAsArray(tablename);
