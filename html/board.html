@@ -46,7 +46,7 @@
                         <div class="task-list" id="done"></div>
                     </section>
                 </div>
-                <!-- <dialog class="task-dialog" id="taskDialog">
+                <dialog class="task-dialog" id="taskDialog">
                     <div class="dialog-content-wrapper">
                         <button class="close-btn" aria-label="Close dialog">
                             <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -75,18 +75,53 @@
                             </div>
                             <div class="overview-assigned-to">
                                 <span class="property-heading">Assigned To:</span>
-                                <ul>
+                                <ul class="overview-assigned-contact-list">
                                     <li class="overview-assigned-contact">
                                         <span class="medium-initials-icon avatar-bg-orange">EM</span>
                                         <span class="overview-contact-name">Emmanuel Mauer</span>
                                     </li>
-                                    <li></li>
-                                    <li></li>
+                                    <li class="overview-assigned-contact">
+                                        <span class="medium-initials-icon avatar-bg-orange">EM</span>
+                                        <span class="overview-contact-name">Emmanuel Mauer</span>
+                                    </li>
+                                    <li class="overview-assigned-contact">
+                                        <span class="medium-initials-icon avatar-bg-orange">EM</span>
+                                        <span class="overview-contact-name">Emmanuel Mauer</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div>
+                                <span class="property-heading">Subtasks</span>
+                                <ul class="overview-subtasks-list">
+                                    <li>
+                                        <label class="overview-subtask">
+                                            <input type="checkbox" name="" id="" />
+                                            <span>Implement Recipe recommendations</span>
+                                        </label>
+                                    </li>
+                                    <li>
+                                        <label class="overview-subtask">
+                                            <input type="checkbox" name="" id="" />
+                                            <span>Implement Recipe recommendation</span>
+                                        </label>
+                                    </li>
                                 </ul>
                             </div>
                         </article>
                     </div>
-                </dialog> -->
+                    <ul class="task-options">
+                        <li>
+                            <button onclick="deleteContact('${contact.id}')" class="task-options-btn">
+                                <img src="../assets/icons/delete.svg" alt="" />Delete
+                            </button>
+                        </li>
+                        <li>
+                            <button onclick="openEditContactDialog('${contact.id}')" class="task-options-btn">
+                                <img src="../assets/icons/edit.svg" alt="" />Edit
+                            </button>
+                        </li>
+                    </ul>
+                </dialog>
             </main>
         </div>
     </body>
