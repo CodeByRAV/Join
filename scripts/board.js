@@ -3,10 +3,18 @@
 async function initBoard() {
   await init();
   await loadBoardDataFromDatabase();
-  //renderAllTasks();
+  renderAllTasks();
+  bindBoradPageEventListeners();
   let dialogRef = document.getElementById("taskDialog");
   dialogRef.innerHTML = renderTaskOverviewDialog(tasks[4]);
   dialogRef.showModal();
+}
+
+function bindBoradPageEventListeners() {
+  const dialogRef = document.getElementById("taskDialog");
+  if (!(dialogRef instanceof HTMLDialogElement)) return;
+  document.addEventListener("click", (event) => closeDialogOnOutsideClick(event, "taskDialog"));
+  dialogRef.addEventListener("cancel", (event) => closeDialogAnimatedOnCancel(event, "taskDialog"));
 }
 
 function renderAllTasks() {

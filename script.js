@@ -114,3 +114,69 @@ function capitalizeWord(word) {
     word = firstLetter + word.slice(1);
     return word;
 }
+
+/**
+ * Opens HTML dialog with given id.
+ *
+ * @param {string} elementId - Id of HTML element.
+ * @returns {void}
+ */
+function openDialog(elementId) {
+  let dialogRef = document.getElementById(elementId);
+  if (!(dialogRef instanceof HTMLDialogElement)) return;
+  dialogRef.showModal();
+}
+
+/**
+ * Closes HTML dialog with given id. Remove class for clsoing animation.
+ *
+ * @param {string} elementId - Id of HTML element
+ * @returns {void}
+ */
+function closeDialog(elementId) {
+  let dialogRef = document.getElementById(elementId);
+  if (!(dialogRef instanceof HTMLDialogElement)) return;
+  dialogRef.close();
+  dialogRef.classList.remove("close");
+}
+
+/**
+ * Closes the dialog, when clicking on the backdrop.
+ *
+ * @param {MouseEvent} event
+ * @param {string} dialogId
+ * @returns {void}
+ */
+function closeDialogOnOutsideClick(event, dialogId) {
+  const dialogRef = document.getElementById(dialogId);
+  if (event.target === dialogRef) {
+    closeAnimatedDialog(dialogId);
+  }
+}
+
+/**
+ * Animates the closing progress of an HTML dialog.
+ *
+ * @param {string} dialogId
+ * @returns {void}
+ */
+function closeAnimatedDialog(dialogId) {
+  const dialogRef = document.getElementById(dialogId);
+  // resetInputFormErrorMessages();
+  if (dialogRef instanceof HTMLDialogElement && dialogRef.open) {
+    dialogRef.classList.add("close");
+    dialogRef.addEventListener("animationend", () => closeDialog(dialogId), { once: true });
+  }
+}
+
+/**
+ * Closes the dialog animated on cancel event.
+ *
+ * @param {Event} event
+ * @param {string} dialogId
+ * @returns {void}
+ */
+function closeDialogAnimatedOnCancel(event, dialogId) {
+  event.preventDefault();
+  closeAnimatedDialog(dialogId);
+}

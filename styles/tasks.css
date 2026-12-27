@@ -135,13 +135,13 @@
     overflow-y: hidden;
 }
 
-/* .contact-dialog:open {
+.task-dialog:open {
     animation: slide-in 250ms ease-in-out 1;
 }
 
-.contact-dialog.close {
+.task-dialog.close {
     animation: slide-out 250ms ease-in-out 1 backwards;
-} */
+}
 
 .dialog-content-wrapper {
     display: flex;
