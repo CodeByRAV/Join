@@ -47,7 +47,7 @@ function getTaskStatusId(taskStatus) {
 
 function getTaskPreview(task) {
   let taskHtml = "";
-  taskHtml += getTaskStartHtml();
+  taskHtml += getTaskStartHtml(task.id);
   taskHtml += getStyledTaskCategory(task);
   taskHtml += getStyledTaskText(task);
   taskHtml += getStyledSubtaskProgress(task);
@@ -163,4 +163,12 @@ function getStyledOverviewSubtasks(task) {
     styledSubtasks += getOverviewSubtask(subtask.name, checkedstatus);
   }
   return styledSubtasks;
+}
+
+function openTaskOverview(taskId) {
+  const task = getElementWithId(tasks, taskId);
+  let dialogRef = document.getElementById("taskDialog");
+  if (!(dialogRef instanceof HTMLDialogElement)) return;
+  dialogRef.innerHTML = renderTaskOverviewDialog(task);
+  openDialog("taskDialog");
 }

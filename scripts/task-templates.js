@@ -1,7 +1,7 @@
 // @ts-nocheck
 
-function getTaskStartHtml() {
-  return `<article class="task" tabindex="0" role="button">`;
+function getTaskStartHtml(taskId) {
+  return `<article class="task" tabindex="0" role="button" onclick="openTaskOverview('${taskId}')">`;
 }
 
 function getTaskEndHtml() {
