@@ -5,9 +5,6 @@ async function initBoard() {
   await loadBoardDataFromDatabase();
   renderAllTasks();
   bindBoradPageEventListeners();
-  let dialogRef = document.getElementById("taskDialog");
-  dialogRef.innerHTML = renderTaskOverviewDialog(tasks[4]);
-  dialogRef.showModal();
 }
 
 function bindBoradPageEventListeners() {
@@ -158,9 +155,9 @@ function getOverviewSubtaskList(task) {
 
 function getStyledOverviewSubtasks(task) {
   let styledSubtasks = "";
-  for (const subtask of task.subtasks) {
-    const checkedstatus = subtask.isDone === true ? "checked" : "";
-    styledSubtasks += getOverviewSubtask(subtask.name, checkedstatus);
+  for (let subtaskIndex = 0; subtaskIndex < task.subtasks.length; subtaskIndex++) {
+    const checkedstatus = task.subtasks[subtaskIndex].isDone === true ? "checked" : "";
+    styledSubtasks += getOverviewSubtask(task, checkedstatus, subtaskIndex);
   }
   return styledSubtasks;
 }
@@ -171,4 +168,22 @@ function openTaskOverview(taskId) {
   if (!(dialogRef instanceof HTMLDialogElement)) return;
   dialogRef.innerHTML = renderTaskOverviewDialog(task);
   openDialog("taskDialog");
+}
+
+async function changeSubtaskStatus(id, subtaskIndex) {
+  const task = structuredClone(getElementWithId(tasks, id));
+  let subtaskStatus = task.subtasks[subtaskIndex]?.isDone;
+  if (subtaskStatus === undefined) return;
+  task.subtasks[subtaskIndex].isDone = subtaskStatus === true ? false : true;
+  return task;
+}
+
+async function updateSubtaskStatus(id, subtaskIndex) {
+  const changedTask = await changeSubtaskStatus(id, subtaskIndex);
+  try {
+    await updateTaskInDatabase("tasks", tasks, changedTask);
+    renderAllTasks();
+  } catch (error) {
+    
+  }
 }
