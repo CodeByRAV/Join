@@ -4,14 +4,16 @@ async function initBoard() {
   await init();
   await loadBoardDataFromDatabase();
   //renderAllTasks();
-  document.getElementById("taskDialog").showModal();
+  let dialogRef = document.getElementById("taskDialog");
+  dialogRef.innerHTML = renderTaskOverviewDialog(tasks[4]);
+  dialogRef.showModal();
 }
 
 function renderAllTasks() {
   clearAllLists();
   for (const task of tasks) {
     let listRef = document.getElementById(task.status);
-    listRef.innerHTML += renderTaskPreview(task);
+    listRef.innerHTML += getTaskPreview(task);
   }
 }
 
@@ -22,7 +24,7 @@ function clearAllLists() {
   document.getElementById("done").replaceChildren();
 }
 
-function renderTaskPreview(task) {
+function getTaskPreview(task) {
   let taskHtml = "";
   taskHtml += getTaskStartHtml();
   taskHtml += getStyledTaskCategory(task);
@@ -95,4 +97,49 @@ function getContactSymbolsSelection(task) {
     listOfContactSymbols += getSmallTaskUserIcon(initials, contact.avatarColor);
   }
   return listOfContactSymbols;
+}
+
+function renderTaskOverviewDialog(task) {
+  let dialogHtml = "";
+  dialogHtml += getDialogCloseBtn();
+  dialogHtml += getTaskOverviewStartHtml();
+  dialogHtml += getStyledTaskCategory(task);
+  dialogHtml += getOverviewTaskTitle(task.title);
+  if (task.description ?? false) dialogHtml += getOverviewTaskDescription(task.description);
+  dialogHtml += getOverviewDueDate(task.dueDate);
+  dialogHtml += getOverviewPriority(task.priority, capitalizeWord(task.priority));
+  if (task.assignedTo.length > 0) dialogHtml += getOverviewAssignedContactList(task);
+  if (task.subtasks.length > 0) dialogHtml += getOverviewSubtaskList(task);
+  dialogHtml += getTaskOverviewEndHtml();
+  dialogHtml += getOverviewControlButtons();
+  return dialogHtml;
+}
+
+function getOverviewAssignedContactList(task) {
+  const assignedContacts = getAllAssingedContactsForTaskOverview(task);
+  return getOverviewAssignedTo(assignedContacts);
+}
+
+function getAllAssingedContactsForTaskOverview(task) {
+  let listOfAssignedContacts = "";
+  for (const contactId of task.assignedTo) {
+    const contact = getElementWithId(contacts, contactId);
+    const initials = getInitials(contact.name);
+    listOfAssignedContacts += getOverviewAssignedEntry(initials, contact);
+  }
+  return listOfAssignedContacts;
+}
+
+function getOverviewSubtaskList(task) {
+  const subtaskList = getStyledOverviewSubtasks(task);
+  return getOverviewSubtasks(subtaskList);
+}
+
+function getStyledOverviewSubtasks(task) {
+  let styledSubtasks = "";
+  for (const subtask of task.subtasks) {
+    const checkedstatus = subtask.isDone === true ? "checked" : "";
+    styledSubtasks += getOverviewSubtask(subtask.name, checkedstatus);
+  }
+  return styledSubtasks;
 }

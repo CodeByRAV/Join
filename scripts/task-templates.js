@@ -56,3 +56,95 @@ function getAdditionalTaskInformation(icons, taskPriority) {
                 <img class="priority-icon" src="../assets/icons/prio_${taskPriority}.svg" alt="" />
             </section>`;
 }
+
+function getTaskOverviewStartHtml() {
+  return `<div class="dialog-content-wrapper">
+              <article class="task-overview">`;
+}
+
+function getTaskOverviewEndHtml() {
+  return `</article></div>`;
+}
+
+function getDialogCloseBtn() {
+  return `<button class="close-btn" aria-label="Close dialog">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path
+                      d="M6.575 7.975L1.675 12.875C1.49167 13.0583 1.25833 13.15 0.975 13.15C0.691667 13.15 0.458333 13.0583 0.275 12.875C0.0916667 12.6917 0 12.4583 0 12.175C0 11.8917 0.0916667 11.6583 0.275 11.475L5.175 6.575L0.275 1.675C0.0916667 1.49167 0 1.25833 0 0.975C0 0.691667 0.0916667 0.458333 0.275 0.275C0.458333 0.0916667 0.691667 0 0.975 0C1.25833 0 1.49167 0.0916667 1.675 0.275L6.575 5.175L11.475 0.275C11.6583 0.0916667 11.8917 0 12.175 0C12.4583 0 12.6917 0.0916667 12.875 0.275C13.0583 0.458333 13.15 0.691667 13.15 0.975C13.15 1.25833 13.0583 1.49167 12.875 1.675L7.975 6.575L12.875 11.475C13.0583 11.6583 13.15 11.8917 13.15 12.175C13.15 12.4583 13.0583 12.6917 12.875 12.875C12.6917 13.0583 12.4583 13.15 12.175 13.15C11.8917 13.15 11.6583 13.0583 11.475 12.875L6.575 7.975Z"
+                      fill="currentColor"
+                  />
+              </svg>
+          </button>`
+}
+
+function getOverviewTaskTitle(title) {
+  return `<h3 class="overview-title">${title}</h3>`;
+}
+
+function getOverviewTaskDescription(description) {
+  return `<p class="overview-description">${description}</p>`;
+}
+
+function getOverviewDueDate(dueDate) {
+  return `<div class="property-wrapper-horizontal">
+              <span class="property-heading">Due Date:</span>
+              <span>${dueDate}</span>
+          </div>`
+}
+
+function getOverviewPriority(priority, priorityName) {
+  return `<div class="property-wrapper-horizontal">
+              <span class="property-heading">Priority:</span>
+              <div class="overview-status-wrapper">
+                  <span>${priorityName}</span>
+                  <img src="../assets/icons/prio_${priority}.svg" alt="" />
+              </div>
+          </div>`
+}
+
+function getOverviewAssignedEntry(initials, contact) {
+  return `<li class="overview-assigned-contact">
+              <span class="medium-initials-icon avatar-bg-${contact.avatarColor}">${initials}</span>
+              <span class="overview-contact-name">${contact.name}</span>
+          </li>`
+}
+
+function getOverviewAssignedTo(assignedContacts) {
+  return`<div class="overview-assigned-to">
+              <span class="property-heading">Assigned To:</span>
+              <ul class="overview-assigned-contact-list">${assignedContacts}</ul>
+          </div>`
+}
+
+function getOverviewSubtasks(subtaskentries) {
+  return`<div>
+            <span class="property-heading">Subtasks</span>
+            <ul class="overview-subtasks-list">
+                ${subtaskentries}
+            </ul>
+        </div>`
+}
+
+function getOverviewSubtask(name, checkedstatus) {
+  return `<li>
+              <label class="overview-subtask">
+                  <input type="checkbox" ${checkedstatus} />
+                  <span>${name}</span>
+              </label>
+          </li>`
+}
+
+function getOverviewControlButtons() {
+  return`<ul class="task-options">
+            <li>
+                <button class="task-options-btn">
+                    <img src="../assets/icons/delete.svg" alt="" />Delete
+                </button>
+            </li>
+            <li>
+                <button class="task-options-btn">
+                    <img src="../assets/icons/edit.svg" alt="" />Edit
+                </button>
+            </li>
+        </ul>`
+}

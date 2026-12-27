@@ -102,3 +102,15 @@ function getElementWithId(array, id) {
     }
   }
 }
+
+/**
+ * Returns the word with the capitalized first letter.
+ *
+ * @param {string} word
+ * @returns
+ */
+function capitalizeWord(word) {
+    let firstLetter = word.slice(0, 1).toUpperCase();
+    word = firstLetter + word.slice(1);
+    return word;
+}
