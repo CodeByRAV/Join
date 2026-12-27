@@ -12,16 +12,29 @@ async function initBoard() {
 function renderAllTasks() {
   clearAllLists();
   for (const task of tasks) {
-    let listRef = document.getElementById(task.status);
+    let listRef = document.getElementById(getTaskStatusId(task.status));
     listRef.innerHTML += getTaskPreview(task);
   }
 }
 
 function clearAllLists() {
-  document.getElementById("todo").replaceChildren();
+  document.getElementById("toDo").replaceChildren();
   document.getElementById("inProgress").replaceChildren();
   document.getElementById("awaitFeedback").replaceChildren();
   document.getElementById("done").replaceChildren();
+}
+
+function getTaskStatusId(taskStatus) {
+  switch (taskStatus.toLowerCase()) {
+    case "todo":
+      return "toDo";
+    case "inprogress":
+      return "inProgress";
+    case "awaitfeedback":
+      return "awaitFeedback";
+    case  "done":
+      return "done";
+  }
 }
 
 function getTaskPreview(task) {
