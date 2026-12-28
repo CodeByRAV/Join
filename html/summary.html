@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        <link rel="shortcut icon" href="../assets/icons/main-logo.svg" type="image/x-icon" />
+
+        <script src="../scripts/summary.js"></script>
+        <script src="../scripts/include.js"></script>
+        <script src="../scripts/db.js"></script>
+        <script src="../script.js"></script>
+
+        <link rel="stylesheet" href="../styles/variables.css" />
+        <link rel="stylesheet" href="../styles/fonts.css" />
+        <link rel="stylesheet" href="../styles/standards.css" />
+        <link rel="stylesheet" href="../styles/shared-layouts.css" />
+        <link rel="stylesheet" href="../styles/summary.css" />
+        <link rel="stylesheet" href="../style.css" />
+
+        <title>Join - Summary</title>
+    </head>
+    <body onload="initSummary()">
+        <div data-include="../html/components/sidebar.html"></div>
+
+        <div class="content-wrapper">
+            <div data-include="../html/components/header.html"></div>
+
+            <main class="main-content">
+                <header class="content-header">
+                    <h1>Join 360</h1>
+                    <p class="header-subtitle">Key Metrics at a Glance</p>
+                    <div class="decorative-line"></div>
+                </header>
+                <div class="to-do-done-wrapper">
+                    <a class="status-wrapper">
+                        <div class="logo-wrapper">
+                            <svg width="14" height="19" viewBox="0 0 14 19" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M4.5965 16.4746L1.37055 14.5168L9.20197 1.61297C9.74261 0.722153 10.903 0.438281 11.7939 0.978927C12.6847 1.51957 12.9686 2.68001 12.4279 3.57083L4.5965 16.4746Z"
+                                    fill="currentColor"
+                                />
+                                <path
+                                    d="M4.20469 17.12L0.978744 15.1621L1.37517 16.7827C1.50641 17.3191 2.04768 17.6476 2.58415 17.5164L4.20469 17.12Z"
+                                    fill="currentColor"
+                                />
+                            </svg>
+                        </div>
+                        <div class="task-information">
+                            <span class="task-counter">1</span>
+                            <span class="task-status-name">To-do</span>
+                        </div>
+                    </a>
+                    <a class="status-wrapper">
+                        <div class="logo-wrapper">
+                            <svg width="16" height="12" viewBox="0 0 16 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M5.288 8.775L13.763 0.3C13.963 0.1 14.2005 0 14.4755 0C14.7505 0 14.988 0.1 15.188 0.3C15.388 0.5 15.488 0.7375 15.488 1.0125C15.488 1.2875 15.388 1.525 15.188 1.725L5.988 10.925C5.788 11.125 5.55467 11.225 5.288 11.225C5.02133 11.225 4.788 11.125 4.588 10.925L0.288 6.625C0.088 6.425 -0.00783333 6.1875 0.0005 5.9125C0.00883333 5.6375 0.113 5.4 0.313 5.2C0.513 5 0.7505 4.9 1.0255 4.9C1.3005 4.9 1.538 5 1.738 5.2L5.288 8.775Z"
+                                    fill="white"
+                                />
+                            </svg>
+                        </div>
+                        <div class="task-information">
+                            <span class="task-counter">1</span>
+                            <span class="task-status-name">Done</span>
+                        </div>
+                    </a>
+                </div>
+            </main>
+        </div>
+    </body>
+</html>
