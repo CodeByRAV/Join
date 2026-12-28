@@ -134,10 +134,10 @@ function getOverviewSubtask(task, checkedstatus, subtaskIndex) {
           </li>`
 }
 
-function getOverviewControlButtons() {
+function getOverviewControlButtons(taskId) {
   return`<ul class="task-options">
             <li>
-                <button class="task-options-btn">
+                <button class="task-options-btn" onclick="delteTaskFromBoard('${taskId}')">
                     <img src="../assets/icons/delete.svg" alt="" />Delete
                 </button>
             </li>

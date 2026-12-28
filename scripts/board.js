@@ -129,7 +129,7 @@ function renderTaskOverviewDialog(task) {
   if (task.assignedTo.length > 0) dialogHtml += getOverviewAssignedContactList(task);
   if (task.subtasks.length > 0) dialogHtml += getOverviewSubtaskList(task);
   dialogHtml += getTaskOverviewEndHtml();
-  dialogHtml += getOverviewControlButtons();
+  dialogHtml += getOverviewControlButtons(task.id);
   return dialogHtml;
 }
 
@@ -192,5 +192,33 @@ async function updateSubtaskStatus(id, subtaskIndex) {
   } catch (error) {
     revetSubtaskStatuschangeOnUpdateError(subtaskIndex);
     //Toastmessage "Somethign went wrong"
+  }
+}
+
+async function delteTaskFromBoard(taskId) {
+  const task = getElementWithId(tasks, taskId);
+  if (!task) throw new Error("Task cannot be found");
+  try {
+    setButtonsDisabledStatus(true, ".task-options-btn");
+    await deleteEntryFromDatabase("tasks", tasks, task);
+    closeAnimatedDialog("taskDialog");
+    renderAllTasks();
+  } catch (error) {
+    console.log("something went wrong"); //Placeholder for Toastmessage
+    setButtonsDisabledStatus(false, ".task-options-btn");
+  }
+}
+
+/**
+ * Sets disabled status of buttons.
+ *
+ * @param {boolean} disabledStatus
+ * @param {string} querySelector
+ * @returns {void}
+ */
+function setButtonsDisabledStatus(disabledStatus, querySelector) {
+  const buttons = document.querySelectorAll(querySelector);
+  for (const btn of buttons) {
+    if (btn instanceof HTMLButtonElement) btn.disabled = disabledStatus;
   }
 }
