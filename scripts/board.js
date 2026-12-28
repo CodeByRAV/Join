@@ -170,7 +170,7 @@ function openTaskOverview(taskId) {
   openDialog("taskDialog");
 }
 
-async function changeSubtaskStatus(id, subtaskIndex) {
+function changeSubtaskStatus(id, subtaskIndex) {
   const task = structuredClone(getElementWithId(tasks, id));
   let subtaskStatus = task.subtasks[subtaskIndex]?.isDone;
   if (subtaskStatus === undefined) return;
@@ -179,11 +179,11 @@ async function changeSubtaskStatus(id, subtaskIndex) {
 }
 
 async function updateSubtaskStatus(id, subtaskIndex) {
-  const changedTask = await changeSubtaskStatus(id, subtaskIndex);
+  const changedTask = changeSubtaskStatus(id, subtaskIndex);
   try {
     await updateTaskInDatabase("tasks", tasks, changedTask);
     renderAllTasks();
   } catch (error) {
-    
+
   }
 }
