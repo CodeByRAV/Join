@@ -150,9 +150,7 @@ function getOverviewControlButtons(taskId) {
 }
 
 function getEmptySectionPlaceholder(sectionName) {
-  return `<div class="task-list" id="toDo">
-              <div class="empty-section">
-                  <span>No tasks ${sectionName}</span>
-              </div>
+  return `<div class="empty-section">
+              <p>No tasks ${sectionName}</p>
           </div>`
 }
