@@ -3,7 +3,7 @@
 async function initBoard() {
   await init();
   await loadBoardDataFromDatabase();
-  renderAllTasks();
+  renderTasksToBoard();
   bindBoradPageEventListeners();
 }
 
@@ -14,13 +14,35 @@ function bindBoradPageEventListeners() {
   dialogRef.addEventListener("cancel", (event) => closeDialogAnimatedOnCancel(event, "taskDialog"));
 }
 
-function renderAllTasks() {
-  clearAllLists();
-  for (const task of tasks) {
+function renderTaskPreviews(renderTasks) {
+  for (const task of renderTasks) {
     let listRef = document.getElementById(getTaskStatusId(task.status));
     listRef.innerHTML += getTaskPreview(task);
   }
 }
+
+function renderTasksToBoard() {
+  clearAllLists();
+  const searchbarRef = document.getElementById("searchbar");
+  const searchValue = searchbarRef.value.trim().toLowerCase();
+  if (searchValue === "") {
+    renderTaskPreviews(tasks);
+  } else {
+    const matchingTasks = getMatchingTasks(searchValue);
+    renderTaskPreviews(matchingTasks);
+  }
+}
+
+function getMatchingTasks(searchValue) {
+  let matchingTasks = [];
+  for (const task of tasks) {
+    if (task.description.toLowerCase().includes(searchValue) || task.title.toLowerCase().includes(searchValue)) {
+      matchingTasks.push(task);
+    }
+  }
+  return matchingTasks;
+}
+
 
 function clearAllLists() {
   document.getElementById("toDo").replaceChildren();
@@ -194,7 +216,7 @@ async function updateSubtaskStatus(id, subtaskIndex) {
   const changedTask = changeSubtaskStatus(id, subtaskIndex);
   try {
     await updateTaskInDatabase("tasks", tasks, changedTask);
-    renderAllTasks();
+    renderTasksToBoard();
   } catch (error) {
     revetSubtaskStatuschangeOnUpdateError(subtaskIndex);
     //Toastmessage "Somethign went wrong"
@@ -208,7 +230,7 @@ async function delteTaskFromBoard(taskId) {
     setButtonsDisabledStatus(true, ".task-options-btn");
     await deleteEntryFromDatabase("tasks", tasks, task);
     closeAnimatedDialog("taskDialog");
-    renderAllTasks();
+    renderTasksToBoard();
   } catch (error) {
     console.log("something went wrong"); //Placeholder for Toastmessage
     setButtonsDisabledStatus(false, ".task-options-btn");
