@@ -29,14 +29,15 @@
 
             <main class="main-content">
                 <label class="input-wrapper">
-                    <input type="text" class="input-field" id="searchbar" placeholder="Find Task" oninput="renderTasksToBoard()">
-                    <img src="../assets/icons/search.svg" alt="">
+                    <input type="text" class="input-field" id="searchbar" placeholder="Find Task" oninput="renderTasksToBoard()" />
+                    <img src="../assets/icons/search.svg" alt="" />
                     <div class="search-decorative-line"></div>
                 </label>
                 <div class="task-list" id="taskList">
                     <section>
                         <h2>ToDo</h2>
-                        <div class="task-list" id="toDo"></div>
+                        <div class="task-list" id="toDo">
+                        </div>
                     </section>
                     <section>
                         <h2>In Progress</h2>
@@ -51,8 +52,7 @@
                         <div class="task-list" id="done"></div>
                     </section>
                 </div>
-                <dialog class="task-dialog" id="taskDialog">
-                </dialog>
+                <dialog class="task-dialog" id="taskDialog"></dialog>
             </main>
         </div>
     </body>

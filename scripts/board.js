@@ -31,6 +31,7 @@ function renderTasksToBoard() {
     const matchingTasks = getMatchingTasks(searchValue);
     renderTaskPreviews(matchingTasks);
   }
+  addPlaceholderForEmptySections();
 }
 
 function getMatchingTasks(searchValue) {
@@ -43,12 +44,22 @@ function getMatchingTasks(searchValue) {
   return matchingTasks;
 }
 
-
 function clearAllLists() {
   document.getElementById("toDo").replaceChildren();
   document.getElementById("inProgress").replaceChildren();
   document.getElementById("awaitFeedback").replaceChildren();
   document.getElementById("done").replaceChildren();
+}
+
+function addPlaceholderForEmptySections() {
+  const toDoListRef = document.getElementById("toDo");
+  const inProgressListRef = document.getElementById("inProgress");
+  const awaitFeedbackListRef = document.getElementById("awaitFeedback");
+  const doneListRef = document.getElementById("done");
+  if (!toDoListRef.hasChildNodes()) toDoListRef.innerHTML += getEmptySectionPlaceholder("To do");
+  if (!inProgressListRef.hasChildNodes()) inProgressListRef.innerHTML += getEmptySectionPlaceholder("in progress");
+  if (!awaitFeedbackListRef.hasChildNodes()) awaitFeedbackListRef.innerHTML += getEmptySectionPlaceholder("in await feedback");
+  if (!doneListRef.hasChildNodes()) doneListRef.innerHTML += getEmptySectionPlaceholder("done");
 }
 
 function getTaskStatusId(taskStatus) {
