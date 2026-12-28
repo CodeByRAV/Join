@@ -1,4 +1,5 @@
 const taskForm = document.querySelector('form');
+const dropdowns = document.querySelectorAll('.dropdown');
 let selectedCategory = '';
 
 async function initAddTask() {
@@ -146,3 +147,16 @@ function getSelectedContactIds() {
     });
     return selectedContacts;
 }
+
+function closeDropdowns(event) {
+    for (const dropdown of dropdowns) {
+        const list = dropdown.querySelector('.content');
+        const clickedInside = dropdown.contains(event.target);
+
+        if (clickedInside === false) {
+            list.classList.add('d-none');
+        }
+    }
+}
+
+document.addEventListener('click', closeDropdowns);
