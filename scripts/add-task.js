@@ -53,10 +53,10 @@ function validateTaskFormTitle() {
   const titleError = document.getElementById("task-name-error");
   let isValid = true;
   if (title.value === "") {
-    titleError.classList.remove("d-none");
+    titleError.classList.remove("hidden");
     isValid = false;
   } else {
-    titleError.classList.add("d-none");
+    titleError.classList.add("hidden");
   }
   return isValid;
 }
@@ -66,10 +66,10 @@ function validateTaskFormDate() {
   const titleError = document.getElementById("task-due-date-error");
   let isValid = true;
   if (title.value === "") {
-    titleError.classList.remove("d-none");
+    titleError.classList.remove("hidden");
     isValid = false;
   } else {
-    titleError.classList.add("d-none");
+    titleError.classList.add("hidden");
   }
   return isValid;
 }
@@ -78,10 +78,10 @@ function validateTaskFormCategory() {
   const categoryError = document.getElementById("category-selection-error");
   let isValid = true;
   if (selectedCategory === "") {
-    categoryError.classList.remove("d-none");
+    categoryError.classList.remove("hidden");
     isValid = false;
   } else {
-    categoryError.classList.add("d-none");
+    categoryError.classList.add("hidden");
   }
   return isValid;
 }

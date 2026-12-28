@@ -40,7 +40,7 @@
                 name="task-name"
                 required
               />
-              <span class="error-message d-none" id="task-name-error"
+              <span class="error-message hidden" id="task-name-error"
                 >This field is required*</span
               >
 
@@ -50,6 +50,7 @@
                 placeholder="Enter a description"
                 id="task-description"
                 name="task-description"
+                class="description-input"
               />
 
               <label for="task-due-date"
@@ -64,7 +65,7 @@
                 onclick="this.showPicker()"
                 required
               />
-              <span class="error-message d-none" id="task-due-date-error"
+              <span class="error-message hidden" id="task-due-date-error"
                 >This field is required*</span
               >
             </div>
@@ -74,7 +75,7 @@
               role="group"
               aria-labelledby="priority-label"
             >
-              <label id="priority-label">Priority</label>
+              <label class="priority-label" id="priority-label">Priority</label>
               <div class="button-row">
                 <label for="prio-urgent" class="prio-btn prio-urgent"
                   ><input
@@ -185,7 +186,7 @@
                     User Story
                   </button>
                 </div>
-                <span class="error-message d-none" id="category-selection-error"
+                <span class="error-message hidden" id="category-selection-error"
                   >This field is required*</span
                 >
               </div>
