@@ -43,6 +43,7 @@ function clearForm(form) {
     "Select task category";
   document.getElementById("prio-medium").checked = true;
   allSubtasks = [];
+  renderSubtasks();
   showSubtaskBtn();
   return false;
 }
@@ -176,6 +177,7 @@ function addSubtask() {
     input.value = "";
     showSubtaskBtn();
   }
+  renderSubtasks();
 }
 
 function clearSubtask() {
@@ -190,5 +192,15 @@ function showSubtaskBtn() {
   } else {
     document.querySelector(".subtask-add-btn").classList.add("d-none");
     document.querySelector(".subtask-clear-btn").classList.add("d-none");
+  }
+}
+
+function renderSubtasks() {
+  const list = document.getElementById("subtask-list");
+  list.innerHTML = "";
+
+  for (let i = 0; i < allSubtasks.length; i++) {
+    const subtask = allSubtasks[i];
+    list.innerHTML += getTemplateSubtask(subtask);
   }
 }

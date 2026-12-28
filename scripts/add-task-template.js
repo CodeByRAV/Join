@@ -7,3 +7,7 @@ function getTemplateContactDropdown(contact) {
     </label>
     `;
 }
+
+function getTemplateSubtask(subtask) {
+  return `<li>${subtask.name}</li>`;
+}
