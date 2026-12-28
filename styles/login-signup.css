@@ -97,7 +97,7 @@ body {
     gap: 16px;
 }
 
-/* Sign-up heading: back arrow left, title centered */
+/* Sign-up heading*/
 .signup-heading {
     display: flex;
     align-items: center;
@@ -153,7 +153,6 @@ body {
     display: block;
 }
 
-/* Error text below each field; the negative margin keeps the form gap from separating it from its field */
 .login-error {
     min-height: 16px;
     margin: -8px 0 0;
@@ -265,7 +264,7 @@ body {
     text-decoration: none;
 }
 
-/* Success message, shown instead of alert() */
+/* Success message*/
 .signup-success {
     display: flex;
     align-items: center;
