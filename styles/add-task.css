@@ -238,3 +238,38 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   opacity: 0.6;
   cursor: not-allowed;
 }
+
+.subtask-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 250px;
+  margin-bottom: 24px;
+}
+
+.subtask-field input {
+  margin-bottom: 0;
+  padding-right: 60px;
+}
+
+.subtask-add-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  right: 10px;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.subtask-clear-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  right: 34px;
+  border: none;
+  background: none;
+  cursor: pointer;
+}

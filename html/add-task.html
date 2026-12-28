@@ -190,12 +190,35 @@
                 >
               </div>
               <label for="task-subtasks">Subtasks</label>
-              <input
-                type="text"
-                id="task-subtasks"
-                placeholder="Add a new subtask"
-                name="task-subtasks"
-              />
+              <div class="subtask-field">
+                <input
+                  type="text"
+                  id="task-subtasks"
+                  placeholder="Add a new subtask"
+                  name="task-subtasks"
+                  oninput="showSubtaskBtn()"
+                />
+                <button
+                  type="button"
+                  class="subtask-clear-btn d-none"
+                  onclick="clearSubtask()"
+                >
+                  <img
+                    src="../assets/icons/add-task/subtask-clear-btn.svg"
+                    alt="Clear subtask"
+                  />
+                </button>
+                <button
+                  type="button"
+                  class="subtask-add-btn d-none"
+                  onclick="addSubtask()"
+                >
+                  <img
+                    src="../assets/icons/add-task/subtask-check.svg"
+                    alt="Add subtask"
+                  />
+                </button>
+              </div>
             </div>
             <div>
               <input

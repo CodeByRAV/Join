@@ -1,6 +1,7 @@
 const taskForm = document.querySelector("form");
 const dropdowns = document.querySelectorAll(".dropdown");
 let selectedCategory = "";
+let allSubtasks = [];
 
 async function initAddTask() {
   await init();
@@ -41,6 +42,8 @@ function clearForm(form) {
   document.getElementById("category-selection").innerText =
     "Select task category";
   document.getElementById("prio-medium").checked = true;
+  allSubtasks = [];
+  showSubtaskBtn();
   return false;
 }
 
@@ -102,7 +105,7 @@ function getTaskFromForm() {
     priority: document.querySelector('input[name="priority"]:checked').value,
     assignedTo: getSelectedContactIds(),
     category: selectedCategory,
-    subtasks: [],
+    subtasks: allSubtasks,
     status: "toDo",
   };
 }
@@ -162,3 +165,30 @@ function closeDropdowns(event) {
 }
 
 document.addEventListener("click", closeDropdowns);
+
+function addSubtask() {
+  let input = document.getElementById("task-subtasks");
+  const subtask = input.value.trim();
+  if (subtask === "") {
+    return;
+  } else {
+    allSubtasks.push({ name: subtask, isDone: false });
+    input.value = "";
+    showSubtaskBtn();
+  }
+}
+
+function clearSubtask() {
+  document.getElementById("task-subtasks").value = "";
+  showSubtaskBtn();
+}
+
+function showSubtaskBtn() {
+  if (document.getElementById("task-subtasks").value !== "") {
+    document.querySelector(".subtask-add-btn").classList.remove("d-none");
+    document.querySelector(".subtask-clear-btn").classList.remove("d-none");
+  } else {
+    document.querySelector(".subtask-add-btn").classList.add("d-none");
+    document.querySelector(".subtask-clear-btn").classList.add("d-none");
+  }
+}
