@@ -1,10 +1,10 @@
-const taskForm = document.querySelector('form');
-const dropdowns = document.querySelectorAll('.dropdown');
-let selectedCategory = '';
+const taskForm = document.querySelector("form");
+const dropdowns = document.querySelectorAll(".dropdown");
+let selectedCategory = "";
 
 async function initAddTask() {
-    await init();
-    populateContactDropdown();
+  await init();
+  populateContactDropdown();
 }
 
 /**
@@ -14,149 +14,151 @@ async function initAddTask() {
  * @param {string} id - The id of the dropdown list to open or close.
  */
 function toggleDropdown(id) {
-    document.getElementById(id).classList.toggle('d-none');
+  document.getElementById(id).classList.toggle("d-none");
 }
 
 /**
  * Clears all text input and checkboxes inside the form
- * @param {*} form 
- * @returns 
+ * @param {*} form
+ * @returns
  */
 
 function clearForm(form) {
-    var inputs = form.getElementsByTagName('input');
-    for (var i = 0; i < inputs.length; i++) {
-        switch (inputs[i].type) {
-            // case 'hidden':
-            case 'text':
-            case 'date':
-                inputs[i].value = '';
-                break;
-            case 'radio':
-            case 'checkbox':
-                inputs[i].checked = false;
-        }
+  var inputs = form.getElementsByTagName("input");
+  for (var i = 0; i < inputs.length; i++) {
+    switch (inputs[i].type) {
+      // case 'hidden':
+      case "text":
+      case "date":
+        inputs[i].value = "";
+        break;
+      case "radio":
+      case "checkbox":
+        inputs[i].checked = false;
     }
-    selectedCategory = '';
-    document.getElementById('category-selection').innerText = 'Select task category';
-    document.getElementById('prio-medium').checked = true;
-    return false
+  }
+  selectedCategory = "";
+  document.getElementById("category-selection").innerText =
+    "Select task category";
+  document.getElementById("prio-medium").checked = true;
+  return false;
 }
 
 function validateTaskFormTitle() {
-    const title = document.getElementById('task-name');
-    const titleError = document.getElementById('task-name-error');
-    let isValid = true
-    if (title.value === "") {
-        titleError.classList.remove('d-none');
-        isValid = false;
-    } else {
-        titleError.classList.add('d-none');
-    }
-    return isValid
+  const title = document.getElementById("task-name");
+  const titleError = document.getElementById("task-name-error");
+  let isValid = true;
+  if (title.value === "") {
+    titleError.classList.remove("d-none");
+    isValid = false;
+  } else {
+    titleError.classList.add("d-none");
+  }
+  return isValid;
 }
 
 function validateTaskFormDate() {
-    const title = document.getElementById('task-due-date');
-    const titleError = document.getElementById('task-due-date-error');
-    let isValid = true
-    if (title.value === "") {
-        titleError.classList.remove('d-none');
-        isValid = false;
-    } else {
-        titleError.classList.add('d-none');
-    }
-    return isValid
+  const title = document.getElementById("task-due-date");
+  const titleError = document.getElementById("task-due-date-error");
+  let isValid = true;
+  if (title.value === "") {
+    titleError.classList.remove("d-none");
+    isValid = false;
+  } else {
+    titleError.classList.add("d-none");
+  }
+  return isValid;
 }
 
 function validateTaskFormCategory() {
-    const categoryError = document.getElementById('category-selection-error');
-    let isValid = true
-    if (selectedCategory === "") {
-        categoryError.classList.remove('d-none');
-        isValid = false;
-    } else {
-        categoryError.classList.add('d-none');
-    }
-    return isValid
+  const categoryError = document.getElementById("category-selection-error");
+  let isValid = true;
+  if (selectedCategory === "") {
+    categoryError.classList.remove("d-none");
+    isValid = false;
+  } else {
+    categoryError.classList.add("d-none");
+  }
+  return isValid;
 }
 
-
-taskForm.addEventListener('submit', function (event) {
-    let validTitle = validateTaskFormTitle();
-    let validDate = validateTaskFormDate();
-    let validCategory = validateTaskFormCategory();
-    event.preventDefault();
-    if (!validTitle || !validDate || !validCategory) {
-        return
-    } else {
-        createTask();
-    }
-})
+taskForm.addEventListener("submit", function (event) {
+  let validTitle = validateTaskFormTitle();
+  let validDate = validateTaskFormDate();
+  let validCategory = validateTaskFormCategory();
+  event.preventDefault();
+  if (!validTitle || !validDate || !validCategory) {
+    return;
+  } else {
+    createTask();
+  }
+});
 
 function getTaskFromForm() {
-    return {
-        title: document.getElementById('task-name').value.trim(),
-        description: document.getElementById('task-description').value.trim(),
-        dueDate: document.getElementById('task-due-date').value.trim(),
-        priority: document.querySelector('input[name="priority"]:checked').value,
-        assignedTo: getSelectedContactIds(),
-        category: selectedCategory,
-        subtasks: [],
-        status: 'toDo'
-    };
+  return {
+    title: document.getElementById("task-name").value.trim(),
+    description: document.getElementById("task-description").value.trim(),
+    dueDate: document.getElementById("task-due-date").value.trim(),
+    priority: document.querySelector('input[name="priority"]:checked').value,
+    assignedTo: getSelectedContactIds(),
+    category: selectedCategory,
+    subtasks: [],
+    status: "toDo",
+  };
 }
 
 function populateContactDropdown() {
-    const dropdown = document.getElementById('assigned-to-dropdown-content');
-    dropdown.innerHTML = '';
+  const dropdown = document.getElementById("assigned-to-dropdown-content");
+  dropdown.innerHTML = "";
 
-    for (contact in contacts) {
-        const dropdownHTML = getTemplateContactDropdown(contacts[contact]);
-        dropdown.innerHTML += dropdownHTML;
-    }
+  for (contact in contacts) {
+    const dropdownHTML = getTemplateContactDropdown(contacts[contact]);
+    dropdown.innerHTML += dropdownHTML;
+  }
 }
 
 function selectCategory(value, label) {
-    selectedCategory = value;
-    document.getElementById('category-selection').innerText = label;
-    toggleDropdown('category-content');
+  selectedCategory = value;
+  document.getElementById("category-selection").innerText = label;
+  toggleDropdown("category-content");
 }
 
 async function createTask() {
-    try {
-        document.getElementById('create-task-btn').disabled = true;
-        const task = getTaskFromForm();
-        await addTaskToDatabase('tasks', tasks, task);
+  try {
+    document.getElementById("create-task-btn").disabled = true;
+    const task = getTaskFromForm();
+    await addTaskToDatabase("tasks", tasks, task);
 
-        showToast('Task created successfully!');
-        clearForm(taskForm);
-    } catch (error) {
-        showToast('Task could not be saved')
-        console.error('Error creating task:', error);
-    }
-    finally {
-        document.getElementById('create-task-btn').disabled = false;
-    }
+    showToast("Task created successfully!");
+    clearForm(taskForm);
+  } catch (error) {
+    showToast("Task could not be saved");
+    console.error("Error creating task:", error);
+  } finally {
+    document.getElementById("create-task-btn").disabled = false;
+  }
 }
 
 function getSelectedContactIds() {
-    const checkedBoxes = document.querySelectorAll('input[name="assigned-to"]:checked');
-    const selectedContacts = [];
-    checkedBoxes.forEach(element => { selectedContacts.push(element.value);
-    });
-    return selectedContacts;
+  const checkedBoxes = document.querySelectorAll(
+    'input[name="assigned-to"]:checked',
+  );
+  const selectedContacts = [];
+  checkedBoxes.forEach((element) => {
+    selectedContacts.push(element.value);
+  });
+  return selectedContacts;
 }
 
 function closeDropdowns(event) {
-    for (const dropdown of dropdowns) {
-        const list = dropdown.querySelector('.content');
-        const clickedInside = dropdown.contains(event.target);
+  for (const dropdown of dropdowns) {
+    const list = dropdown.querySelector(".content");
+    const clickedInside = dropdown.contains(event.target);
 
-        if (clickedInside === false) {
-            list.classList.add('d-none');
-        }
+    if (clickedInside === false) {
+      list.classList.add("d-none");
     }
+  }
 }
 
-document.addEventListener('click', closeDropdowns);
+document.addEventListener("click", closeDropdowns);

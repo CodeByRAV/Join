@@ -1,5 +1,5 @@
 function getTemplateContactDropdown(contact) {
-    return ` 
+  return ` 
     <label class="contact-option">
         <span class="contact-avatar avatar-bg-${contact.avatarColor}">${getInitials(contact.name)}</span>
             ${contact.name}

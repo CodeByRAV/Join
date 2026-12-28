@@ -1,240 +1,240 @@
 label,
 input[type="text"],
 [type="date"] {
-    display: flex;
-    border-radius: 10px;
-    width: 250px;
+  display: flex;
+  border-radius: 10px;
+  width: 250px;
 }
 
 label {
-    margin-bottom: 5px;
+  margin-bottom: 5px;
 }
 
 input[type="text"],
 [type="date"] {
-    padding: 4px 22px;
-    margin-bottom: 24px;
-    outline-color: black;
-    border-style: solid;
-    border-width: 1.5px;
-    border-color: gray;
+  padding: 4px 22px;
+  margin-bottom: 24px;
+  outline-color: black;
+  border-style: solid;
+  border-width: 1.5px;
+  border-color: gray;
 }
 
 h1 {
-    margin: 30px 0;
-    padding-left: 20px;
+  margin: 30px 0;
+  padding-left: 20px;
 }
 
 form {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .form-container {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-evenly;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
 }
 
 input[type="date"]::-webkit-calendar-picker-indicator {
-    display: none;
+  display: none;
 }
 
 .calendar-icon {
-    background: url(../assets/icons/add-task/calendar.svg) right 10px center no-repeat;
-    padding-right: 40px;
-    background-size: 16px;
-    cursor: pointer;
+  background: url(../assets/icons/add-task/calendar.svg) right 10px center
+    no-repeat;
+  padding-right: 40px;
+  background-size: 16px;
+  cursor: pointer;
 }
 
 .button-row {
-    display: flex;
-    align-items: center;
-    gap: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 #priority-label {
-    padding-left: 16px;
-    margin-bottom: 8px;
+  padding-left: 16px;
+  margin-bottom: 8px;
 }
 
 .prio-btn {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 6px;
-    border: none;
-    border-radius: 10px;
-    background-color: white;
-    box-shadow: 0 0 4px rgba(0, 0, 0, 0.2);
-    cursor: pointer;
-    color: black;
-    width: 90px;
-    justify-content: center;
-    font-size: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 6px;
+  border: none;
+  border-radius: 10px;
+  background-color: white;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  color: black;
+  width: 90px;
+  justify-content: center;
+  font-size: 16px;
 }
 
 .prio-btn img {
-    width: 16px;
-    height: 16px;
+  width: 16px;
+  height: 16px;
 }
 
 .button-group {
-    margin-bottom: 20px;
+  margin-bottom: 20px;
 }
 
 .dropdown .content {
-    background-color: #4CAF50;
-    color: white;
-    padding: 10px;
-    border: none;
-    cursor: pointer;
-    max-height: 240px;
-    overflow-y: auto;
+  background-color: #4caf50;
+  color: white;
+  padding: 10px;
+  border: none;
+  cursor: pointer;
+  max-height: 240px;
+  overflow-y: auto;
 }
 
 .dropdown {
-    display: inline-block;
+  display: inline-block;
 }
 
 .dropdown a {
-    display: block;
-    color: black;
-    text-decoration: none;
-    padding: 10px;
+  display: block;
+  color: black;
+  text-decoration: none;
+  padding: 10px;
 }
 
 .dropdown .content {
-    position: absolute;
-    background-color: var(--color-bg-white);
-    min-width: 130px;
-    box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
-    padding: 12px 16px;
-    transform: translateX(-20px);
+  position: absolute;
+  background-color: var(--color-bg-white);
+  min-width: 130px;
+  box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+  padding: 12px 16px;
+  transform: translateX(-20px);
 }
 
 .clear-btn {
-    padding: 8px 16px;
-    border: 1px solid var(--color-primary);
-    border-radius: 10px;
-    background-color: var(--color-bg-white);
-    color: var(--color-primary);
-    cursor: pointer;
+  padding: 8px 16px;
+  border: 1px solid var(--color-primary);
+  border-radius: 10px;
+  background-color: var(--color-bg-white);
+  color: var(--color-primary);
+  cursor: pointer;
 }
 
 .clear-btn:hover {
-    border-color: var(--color-primary-hover);
-    color: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+  color: var(--color-primary-hover);
 }
 
 .create-task-btn {
-    padding: 8px 16px;
-    border: 1px solid var(--color-primary);
-    border-radius: 10px;
-    background-color: var(--color-primary);
-    color: white;
-    cursor: pointer;
+  padding: 8px 16px;
+  border: 1px solid var(--color-primary);
+  border-radius: 10px;
+  background-color: var(--color-primary);
+  color: white;
+  cursor: pointer;
 }
 
 .create-task-btn img {
-    padding-left: 8px;
+  padding-left: 8px;
 }
 
 .create-task-btn:hover {
-    background-color: #124658;
+  background-color: #124658;
 }
 
 .prio-group {
-    border: none;
-    padding: 0;
-    margin: 0 0 20px 0;
+  border: none;
+  padding: 0;
+  margin: 0 0 20px 0;
 }
 
 .hide-input {
-    position: absolute;
-    opacity: 0;
+  position: absolute;
+  opacity: 0;
 }
 
 .prio-btn .icon-active {
-    display: none;
+  display: none;
 }
 
 .prio-btn:has(:checked) .icon-normal {
-    display: none;
+  display: none;
 }
 
 .prio-btn:has(:checked) .icon-active {
-    display: block;
+  display: block;
 }
 
 .prio-urgent:has(:checked) {
-    background-color: var(--color-urgent);
+  background-color: var(--color-urgent);
 }
 
 .prio-medium:has(:checked) {
-    background-color: var(--color-medium);
+  background-color: var(--color-medium);
 }
 
 .prio-low:has(:checked) {
-    background-color: var(--color-low);
+  background-color: var(--color-low);
 }
 
 .prio-btn:has(:checked) {
-    color: white;
+  color: white;
 }
 
 .error-message {
-    color: #ff8190;
-    font-size: 12px;
-    margin-top: 4px;
+  color: #ff8190;
+  font-size: 12px;
+  margin-top: 4px;
 }
 
 .contact-avatar {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    margin-right: 12px;
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    color: white;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 12px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  color: white;
 }
 
 .contact-option {
-    color: var(--color-text-dark);
-    display: flex;
-    justify-content: center;
-    align-items: center;
+  color: var(--color-text-dark);
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .contact-option input {
-    appearance: none;
-    position: relative;
-    width: 18px;
-    height: 18px;
-    margin-left: auto;
-    cursor: pointer;
-    background: url(../assets/icons/add-task/dropdown-unchecked.svg) center no-repeat;
-
+  appearance: none;
+  position: relative;
+  width: 18px;
+  height: 18px;
+  margin-left: auto;
+  cursor: pointer;
+  background: url(../assets/icons/add-task/dropdown-unchecked.svg) center
+    no-repeat;
 }
 
 .contact-option input:checked {
-    background-image: url(../assets/icons/add-task/dropdown-checked.svg);
+  background-image: url(../assets/icons/add-task/dropdown-checked.svg);
 }
 
 .contact-option input:checked:hover {
-    background-image: url(../assets/icons/add-task/dropdown-checked-hover.svg)
+  background-image: url(../assets/icons/add-task/dropdown-checked-hover.svg);
 }
 
 .contact-option input:hover {
-    background-image: url(../assets/icons/add-task/dropdown-unchecked-hover.svg)
+  background-image: url(../assets/icons/add-task/dropdown-unchecked-hover.svg);
 }
 
 .create-task-btn:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
+  opacity: 0.6;
+  cursor: not-allowed;
 }
