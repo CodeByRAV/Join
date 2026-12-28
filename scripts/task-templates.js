@@ -128,7 +128,7 @@ function getOverviewSubtasks(subtaskentries) {
 function getOverviewSubtask(task, checkedstatus, subtaskIndex) {
   return `<li>
               <label class="overview-subtask" onchange="updateSubtaskStatus('${task.id}', ${subtaskIndex})">
-                  <input type="checkbox" ${checkedstatus} />
+                  <input type="checkbox" ${checkedstatus} class="overview-subtask-checkbox"/>
                   <span>${task.subtasks[subtaskIndex].name}</span>
               </label>
           </li>`

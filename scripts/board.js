@@ -37,7 +37,7 @@ function getTaskStatusId(taskStatus) {
       return "inProgress";
     case "awaitfeedback":
       return "awaitFeedback";
-    case  "done":
+    case "done":
       return "done";
   }
 }
@@ -178,12 +178,19 @@ function changeSubtaskStatus(id, subtaskIndex) {
   return task;
 }
 
+function revetSubtaskStatuschangeOnUpdateError(subtaskIndex) {
+  const subtaskInputs = document.querySelectorAll(".overview-subtask-checkbox");
+  const subtaskStatus = subtaskInputs[subtaskIndex];
+  subtaskStatus.checked = !subtaskStatus.checked;
+}
+
 async function updateSubtaskStatus(id, subtaskIndex) {
   const changedTask = changeSubtaskStatus(id, subtaskIndex);
   try {
     await updateTaskInDatabase("tasks", tasks, changedTask);
     renderAllTasks();
   } catch (error) {
-
+    revetSubtaskStatuschangeOnUpdateError(subtaskIndex);
+    //Toastmessage "Somethign went wrong"
   }
 }
