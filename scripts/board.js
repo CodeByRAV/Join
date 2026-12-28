@@ -121,16 +121,22 @@ function renderTaskOverviewDialog(task) {
   let dialogHtml = "";
   dialogHtml += getDialogCloseBtn();
   dialogHtml += getTaskOverviewStartHtml();
-  dialogHtml += getStyledTaskCategory(task);
-  dialogHtml += getOverviewTaskTitle(task.title);
-  if (task.description ?? false) dialogHtml += getOverviewTaskDescription(task.description);
-  dialogHtml += getOverviewDueDate(task.dueDate);
-  dialogHtml += getOverviewPriority(task.priority, capitalizeWord(task.priority));
-  if (task.assignedTo.length > 0) dialogHtml += getOverviewAssignedContactList(task);
-  if (task.subtasks.length > 0) dialogHtml += getOverviewSubtaskList(task);
+  dialogHtml += getTaskOverviewContent(task);
   dialogHtml += getTaskOverviewEndHtml();
   dialogHtml += getOverviewControlButtons(task.id);
   return dialogHtml;
+}
+
+function getTaskOverviewContent(task) {
+  let taskContent = "";
+  taskContent += getStyledTaskCategory(task);
+  taskContent += getOverviewTaskTitle(task.title);
+  if (task.description ?? false) taskContent += getOverviewTaskDescription(task.description);
+  taskContent += getOverviewDueDate(task.dueDate);
+  taskContent += getOverviewPriority(task.priority, capitalizeWord(task.priority));
+  if (task.assignedTo.length > 0) taskContent += getOverviewAssignedContactList(task);
+  if (task.subtasks.length > 0) taskContent += getOverviewSubtaskList(task);
+  return taskContent;
 }
 
 function getOverviewAssignedContactList(task) {
