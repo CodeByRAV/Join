@@ -42,9 +42,8 @@ function bindSignUpPageEvents() {
 async function handleLoginSubmit(event) {
   event.preventDefault();
   const form = getSubmittedForm(event);
-  if (!form) return;
+  if (!form || !validateEmailField(collectLoginValues(form).emailAddress)) return;
   const values = collectLoginValues(form);
-  if (!validateEmailField(values.emailAddress)) return;
   setFormBusy(form, true);
   try {
     await checkLoginAttempt(values);
