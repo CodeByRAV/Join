@@ -227,6 +227,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   width: 24px;
   height: 24px;
   margin-left: auto;
+  border-radius: 50%;
   cursor: pointer;
   background: url(../assets/icons/add-task/dropdown-unchecked.svg) center
     no-repeat;
@@ -236,12 +237,8 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   background-image: url(../assets/icons/add-task/dropdown-checked.svg);
 }
 
-.contact-option input:checked:hover {
-  background-image: url(../assets/icons/add-task/dropdown-checked-hover.svg);
-}
-
 .contact-option input:hover {
-  background-image: url(../assets/icons/add-task/dropdown-unchecked-hover.svg);
+  background-color: #edf2fa;
 }
 
 .create-task-btn:disabled {
