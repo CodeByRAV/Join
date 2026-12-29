@@ -4,13 +4,115 @@
  */
 const SIGN_UP_REDIRECT_DELAY_MS = 2000;
 
+/** @type {number} */
+const START_HOLD_MS = 650;
+
+/** @type {number} */
+const START_REVEAL_MS = 1250;
+
+/** @type {number} */
+const START_CLEANUP_MS = 2050;
+
 /**
  * Starts the logic of the login and sign-up pages.
  * @returns {void}
  */
 function initLoginSignupPages() {
+  runLoginStart();
   bindLoginPageEvents();
   bindSignUpPageEvents();
+}
+
+/**
+ * Runs the entry splash animation for the login logo if DOM targets exist.
+ * @returns {void}
+ */
+function runLoginStart() {
+  const domReferences = getStartRefs();
+  if (!domReferences) return;
+  if (shouldSkipStart()) return cleanupStart(domReferences);
+  applyStart(domReferences.logo);
+  playStartAnimation(domReferences);
+}
+
+/**
+ * Resolves the DOM elements needed for the start animation.
+ * @returns {{body: HTMLElement, overlay: HTMLElement | null, logo: HTMLElement | SVGElement} | null}
+ */
+function getStartRefs() {
+  const overlay = document.getElementById("start-overlay");
+  const logo = document.querySelector(".login-logo");
+  if (!(logo instanceof HTMLElement || logo instanceof SVGElement)) return null;
+  return { body: document.body, overlay: overlay instanceof HTMLElement ? overlay : null, logo };
+}
+
+/**
+ * Calculates the centered start transform relative to the logo's final box.
+ * @param {HTMLElement | SVGElement} logo - Target SVG or image element.
+ * @returns {string}
+ */
+function getStartTransform(logo) {
+  const rect = logo.getBoundingClientRect();
+  const scale = 2.2;
+  const deltaX = window.innerWidth / 2 - (rect.width * scale) / 2 - rect.left;
+  const deltaY = window.innerHeight / 2 - (rect.height * scale) / 2 - rect.top;
+  return `translate3d(${deltaX}px, ${deltaY}px, 0) scale(${scale})`;
+}
+
+/**
+ * Moves the logo to its centered starting transform without animating.
+ * @param {HTMLElement | SVGElement} logo - Target logo element.
+ * @returns {void}
+ */
+function applyStart(logo) {
+  logo.style.transition = "none";
+  logo.style.transform = getStartTransform(logo);
+}
+
+/**
+ * Waits two animation frames so the start transform paints before playing.
+ * @param {{body: HTMLElement, overlay: HTMLElement | null, logo: HTMLElement | SVGElement}} domReferences - DOM references.
+ * @returns {void}
+ */
+function playStartAnimation(domReferences) {
+  requestAnimationFrame(() => requestAnimationFrame(() => scheduleStartPhases(domReferences)));
+}
+
+/**
+ * Runs the timed start phases: hold, reveal and cleanup.
+ * @param {{body: HTMLElement, overlay: HTMLElement | null, logo: HTMLElement | SVGElement}} domReferences - DOM references.
+ * @returns {void}
+ */
+function scheduleStartPhases(domReferences) {
+  window.setTimeout(() => {
+    domReferences.body.classList.add("start-play");
+    domReferences.logo.style.transition = "";
+    domReferences.logo.style.transform = "translate3d(0, 0, 0) scale(1)";
+  }, START_HOLD_MS);
+  window.setTimeout(() => domReferences.body.classList.add("start-done"), START_REVEAL_MS);
+  window.setTimeout(() => cleanupStart(domReferences), START_CLEANUP_MS);
+}
+
+/**
+ * Checks whether the user prefers reduced motion.
+ * @returns {boolean}
+ */
+function shouldSkipStart() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+/**
+ * Removes temporary start classes, inline styles, and the overlay element.
+ * @param {{body: HTMLElement, overlay: HTMLElement | null, logo: HTMLElement | SVGElement} | null} domReferences - DOM references.
+ * @returns {void}
+ */
+function cleanupStart(domReferences) {
+  if (!domReferences) return;
+  const { body, overlay, logo } = domReferences;
+  body.classList.remove("start-active", "start-play", "start-done");
+  logo.style.transform = "";
+  logo.style.transition = "";
+  if (overlay) overlay.remove();
 }
 
 /**

@@ -1,3 +1,61 @@
+/* Start Animation */
+.start-overlay {
+    position: fixed;
+    inset: 0;
+
+    opacity: 1;
+
+    background-color: var(--color-primary);
+
+    pointer-events: none;
+
+    transition: opacity 650ms cubic-bezier(0.22, 1, 0.36, 1);
+
+    z-index: 20;
+}
+
+body.start-active .login-logo {
+    position: relative;
+
+    color: var(--color-text-white);
+
+    transform-origin: top left;
+    will-change: transform, color;
+
+    z-index: 30;
+}
+
+body.start-play .login-logo {
+    transition: transform 850ms cubic-bezier(0.22, 1, 0.36, 1);
+    transform: translate3d(0, 0, 0) scale(1);
+}
+
+body.start-done .start-overlay {
+    opacity: 0;
+}
+
+body.start-done .login-logo {
+    color: var(--color-primary);
+
+    transition: color 500ms ease 120ms;
+}
+
+/* Reduced motion: no animation at all, overlay hidden. Must stay last. */
+@media (prefers-reduced-motion: reduce) {
+
+    .start-overlay,
+    body.start-active .login-logo,
+    body.start-play .login-logo,
+    body.start-done .login-logo {
+        transition: none !important;
+        transform: none !important;
+    }
+
+    .start-overlay {
+        display: none;
+    }
+}
+
 /* Page background*/
 body {
     background-color: var(--color-bg-main);
@@ -9,10 +67,12 @@ body {
 }
 
 .login-logo {
-    order: 0;
-
     width: 64px;
     height: auto;
+
+    margin-left: 24px;
+
+    color: var(--color-primary);
 }
 
 /* Mobile order */
@@ -51,11 +111,6 @@ body {
     min-height: var(--min-viewport-height);
 
     padding: 48px 16px 24px;
-}
-
-.login-logo {
-    width: 64px;
-    height: auto;
 }
 
 /* Card */
@@ -294,7 +349,20 @@ body {
     display: none;
 }
 
+/* Destop */
+
 @media (min-width: 768px) {
+    .start-overlay {
+        background-color: var(--color-bg-white);
+    }
+
+    body.start-active .login-logo,
+    body.start-done .login-logo {
+        color: var(--color-primary);
+
+        transition: transform 850ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
     .login-header {
         display: flex;
         flex-direction: row;
