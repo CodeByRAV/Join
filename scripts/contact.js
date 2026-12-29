@@ -84,7 +84,24 @@ function openContactDetailView(event, contactId) {
   const phonenumberDetails = contact.phonenumber !== undefined ? getPhonenumberDetails(contact) : "";
   contactDetailRef.innerHTML = getDetailedContactView(contact, initials, phonenumberDetails);
   contactOptionsRef.innerHTML = getContactMobileDropdownControls(contact);
+  setClassForOpenedDetailView(contact);
   document.getElementById("contactDetailView")?.classList.add("open");
+}
+
+/**
+ * Highlghts the selected contact in the contact list
+ *
+ * @param {Contact} contact
+ * @returns
+ */
+function setClassForOpenedDetailView(contact) {
+  const indexOfId = contacts.indexOf(contact);
+  console.log(indexOfId);
+  if (indexOfId === undefined) return;
+  const selectedContactPreview = document.querySelector(".selected-contact");
+  selectedContactPreview?.classList.remove("selected-contact");
+  const contactPreviewRef = document.querySelectorAll(".contact-preview");
+  contactPreviewRef[indexOfId].classList.add("selected-contact");
 }
 
 /**
@@ -95,6 +112,8 @@ function openContactDetailView(event, contactId) {
 function closeContactDetailView() {
   document.getElementById("contactDetailView")?.classList.remove("open");
   document.getElementById("contactDetail")?.replaceChildren();
+  const selectedContactPreview = document.querySelector(".selected-contact");
+  selectedContactPreview?.classList.remove("selected-contact");
 }
 
 /**

@@ -138,7 +138,8 @@
     transition: background-color var(--transition-fast);
 }
 
-.contact-dropdown-item:active, .contact-dropdown-item:hover{
+.contact-dropdown-item:active,
+.contact-dropdown-item:hover {
     background-color: var(--color-bg-hover-light);
 
     -webkit-text-stroke: 0.5px;
@@ -199,13 +200,20 @@
 
 .contact-preview:active {
     background: unset;
-    background-color: var(--color-tertiary);
+    background-color: var(--color-primary);
 
     transition: all var(--transition-fast);
 }
 
 .contact-preview:active .contact-name {
     color: var(--color-text-white);
+}
+
+.contact-preview.selected-contact {
+    background: unset;
+    background-color: var(--color-primary);
+    color: var(--color-text-white);
+    transition: all var(--transition-fast);
 }
 
 .initials-icon {
@@ -314,7 +322,8 @@
     transition: all var(--transition-fast);
 }
 
-.close-details:active, .close-details:hover {
+.close-details:active,
+.close-details:hover {
     background-color: var(--color-bg-hover-light);
     transition: all var(--transition-fast);
 }
@@ -466,7 +475,6 @@
 
     .contact-detail-view.open {
         position: unset;
-
     }
 
     .page-intro {
@@ -497,15 +505,14 @@
         padding: 24px 0px;
     }
 
-    .contact-detail-view.open .contact-detail{
+    .contact-detail-view.open .contact-detail {
         transform: translateX(0%);
         transition: all var(--transition-fast);
     }
 
-    .contact-detail-view .contact-detail{
+    .contact-detail-view .contact-detail {
         transform: translateX(100%);
     }
-
 }
 
 @media screen and (min-width: 1250px) {
