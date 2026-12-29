@@ -195,7 +195,7 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[a-zA-Z]{2,}$/;
  * Pattern for a phonenumber. Allowed startcharater is + with follwing 1-9 or 0. length.
  * @type {RegExp}
  */
-const PHONENUMBER_PATTERN = /^(\+[1-9]|0)\d{1,18}$/;
+const PHONENUMBER_PATTERN = /^(\+[1-9]|0)\d{6,14}$/;
 
 /**
  *
