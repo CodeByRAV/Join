@@ -28,6 +28,7 @@ function initLoginSignupPages() {
  * @returns {void}
  */
 function runLoginStart() {
+  if (document.body.dataset.page !== "login") return;
   const domReferences = getStartRefs();
   if (!domReferences) return;
   if (shouldSkipStart()) return cleanupStart(domReferences);
