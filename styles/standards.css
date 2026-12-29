@@ -21,6 +21,6 @@ ul {
     list-style: none;
 }
 
-:html {
+html {
     font-size: 16px;
 }
