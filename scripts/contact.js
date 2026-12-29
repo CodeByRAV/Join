@@ -275,9 +275,10 @@ async function deleteContact(entryId) {
     updateContactListAfterChange();
     closeContactDetailView();
     closeAnimatedDialog("contactDialog");
+    showToast("Contact deleted successfully!");
     if (entryId === currentUser?.id) handleLogout();
   } catch (error) {
-    console.log(`Something went wrong ${error}`); //Placeholder für Toastmessage
+    showToast("Something went wrong. Please try again later.");
     setButtonsDisabledStatus(false, ".delete-button");
   }
 }
@@ -344,8 +345,9 @@ async function addNewContact(event) {
     updateContactListAfterChange();
     if (newContact.id) openContactDetailView(event, newContact.id);
     closeAnimatedDialog("contactDialog");
+    showToast("Contact added successfully!");
   } catch (error) {
-    console.log(`Something went wrong ${error}`); //Placeholder für Toastmessage
+    showToast("Something went wrong. Please try again later.");
     setButtonsDisabledStatus(false, ".form-button");
   }
 }
@@ -368,8 +370,9 @@ async function editExistingContactListEntry(event, entryId) {
     updateContactListAfterChange();
     openContactDetailView(event, entryId);
     closeAnimatedDialog("contactDialog");
+    showToast("Contact edited successfully!");
   } catch (error) {
-    console.log(`Something went wrong ${error}`); //Placeholder für Toastmessage
+    showToast("Something went wrong. Please try again later.");
     setButtonsDisabledStatus(false, ".form-button");
   }
 }

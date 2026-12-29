@@ -206,3 +206,17 @@ const PHONENUMBER_PATERN = /^(\+[1-9]|0)\d{1,18}$/;
 function isValidEmailAddress(emailAddress) {
   return EMAIL_PATTERN.test(emailAddress);
 }
+
+function showToast(message) {
+  const toast = document.getElementById("toast");
+  if (!toast) return;
+  toast.innerHTML = message;
+  toast.classList.add("show");
+  setTimeout(stopToast, 3000);
+}
+
+function stopToast() {
+  const toast = document.getElementById("toast");
+  if (!toast) return;
+  toast.classList.remove("show");
+}
