@@ -201,6 +201,11 @@ function renderSubtasks() {
 
   for (let i = 0; i < allSubtasks.length; i++) {
     const subtask = allSubtasks[i];
-    list.innerHTML += getTemplateSubtask(subtask);
+    list.innerHTML += getTemplateSubtask(subtask, i);
   }
+}
+
+function removeSubtask(index) {
+  allSubtasks.splice(index, 1);
+  renderSubtasks();
 }

@@ -282,3 +282,20 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   background: none;
   cursor: pointer;
 }
+
+.subtask-delete-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin-left: 8px;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+
+.subtask-delete-btn:hover {
+  background-color: var(--color-bg-hover-light);
+}

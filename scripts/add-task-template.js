@@ -8,6 +8,13 @@ function getTemplateContactDropdown(contact) {
     `;
 }
 
-function getTemplateSubtask(subtask) {
-  return `<li>${subtask.name}</li>`;
+function getTemplateSubtask(subtask, i) {
+  return `
+    <li>
+      ${subtask.name}
+      <button type="button" class="subtask-delete-btn" onclick="removeSubtask(${i})">
+        <img src="../assets/icons/delete.svg" alt="Delete subtask">
+      </button>
+    </li>
+    `;
 }
