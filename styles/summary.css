@@ -7,8 +7,17 @@ h1 {
     font-weight: 700;
 }
 
+.content-wrapper {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+}
+
 .main-content {
+    flex: 1;
     padding: 32px 16px;
+    overflow-y: auto;
+    scrollbar-gutter: stable;
 }
 
 .content-header {
@@ -30,6 +39,14 @@ h1 {
     background-color: var(--color-accent);
 }
 
+.key-metrics {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    max-width: 560px;
+}
+
 .to-do-done-wrapper {
     display: flex;
     gap: 32px;
@@ -42,19 +59,26 @@ h1 {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 16px;
+    gap: 8px;
 
     width: 100%;
+    min-height: 110px;
     border-radius: var(--border-radius-lg);
+    padding: 16px 4px;
 
     background-color: var(--color-bg-white);
     box-shadow: 0px 0px 4px 0px rgba(0, 0, 0, 0.4);
+
+    text-decoration: none;
+
+    transition: all var(--transition-fast);
 }
 
 .logo-wrapper {
     display: flex;
     justify-content: center;
     align-items: center;
+    flex-shrink: 0;
 
     width: 40px;
     height: 40px;
@@ -72,8 +96,92 @@ h1 {
 .task-counter {
     font-size: var(--fs-2xl);
     font-weight: 600;
+    line-height: 1;
+
+    transition: all var(--transition-fast);
 }
 
 .task-status-name {
     color: var(--color-primary);
+
+    transition: all var(--transition-fast);
+}
+
+.urgent-background {
+    background-color: var(--color-urgent);
+}
+
+/* TODO change varaible for line */
+.vertical-divider {
+    width: 2px;
+    height: 68px;
+    background-color: var(--color-text-muted);
+}
+
+.deadline-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    color: var(--color-primary);
+
+    transition: all var(--transition-fast);
+}
+
+.deadline-date {
+    font-weight: 700;
+}
+
+.further-information-wrapper {
+    display: flex;
+    gap: 16px;
+}
+
+.key-metrics a:visited {
+    color: var(--color-text-dark);
+}
+
+.status-wrapper:hover {
+    background-color: var(--color-primary);
+
+    box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.4);
+
+    transition: all var(--transition-fast);
+}
+
+.status-wrapper:hover .task-counter,
+.status-wrapper:hover .task-status-name,
+.status-wrapper:hover .deadline-wrapper {
+    color: var(--color-text-white);
+
+    transition: all var(--transition-fast);
+}
+
+.status-wrapper:hover .logo-wrapper:not(.urgent-background) {
+    background-color: var(--color-primary);
+    color: var(--color-text-white);
+
+    transition: all var(--transition-fast);
+}
+
+.status-wrapper:active {
+    background-color: var(--color-bg-white);
+
+    box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.4);
+
+    transition: all var(--transition-fast);
+}
+
+.status-wrapper:active .task-counter,
+.status-wrapper:active .task-status-name,
+.status-wrapper:active .deadline-wrapper {
+    color: var(--color-primary);
+
+    transition: all var(--transition-fast);
+}
+
+.status-wrapper:active .logo-wrapper:not(.urgent-background) {
+    background-color: var(--color-primary);
+    color: var(--color-bg-white);
+
+    transition: all var(--transition-fast);
 }
