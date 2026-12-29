@@ -96,7 +96,6 @@ function openContactDetailView(event, contactId) {
  */
 function setClassForOpenedDetailView(contact) {
   const indexOfId = contacts.indexOf(contact);
-  console.log(indexOfId);
   if (indexOfId === undefined) return;
   const selectedContactPreview = document.querySelector(".selected-contact");
   selectedContactPreview?.classList.remove("selected-contact");
