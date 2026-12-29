@@ -7,7 +7,7 @@
  */
 function getContactSeparator(char) {
     return `<h2 class="contact-separator">${char}</h2>
-            <hr class="separator-line">`
+            <div class="separator-line"></div>`
 }
 
 /**
@@ -141,7 +141,7 @@ function getAddNewContactDescription() {
     return `<img src="../assets/icons/main-logo-inverted.svg" alt="">
             <h2 id="dialogTitle">Add contact</h2>
             <p>Tasks are better with a team!</p>
-            <hr class="dialog-decorative-line">`
+            <div class="dialog-decorative-line"></div>`
 }
 
 /**
@@ -152,7 +152,7 @@ function getAddNewContactDescription() {
 function getEditContactDescription() {
     return `<img src="../assets/icons/main-logo-inverted.svg" alt="">
             <h2 id="dialogTitle">Edit Contact</h2>
-            <hr class="dialog-decorative-line">
+            <div class="dialog-decorative-line"></div>
     `
 }
 
