@@ -97,8 +97,13 @@ h1 {
     font-size: var(--fs-2xl);
     font-weight: 600;
     line-height: 1;
+    opacity: 0;
 
     transition: all var(--transition-fast);
+}
+
+.loaded.task-counter {
+    animation: fadeIn var(--transition-fast) forwards;
 }
 
 .task-status-name {
@@ -184,4 +189,13 @@ h1 {
     color: var(--color-bg-white);
 
     transition: all var(--transition-fast);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
 }
