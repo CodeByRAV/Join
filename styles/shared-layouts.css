@@ -170,6 +170,10 @@
     display: none;
 }
 
+.user-dropdown.closing {
+    animation: dropdown-slide-out 0.25s ease-in forwards;
+}
+
 @keyframes dropdown-slide-in {
     from {
         opacity: 0;
@@ -182,8 +186,22 @@
     }
 }
 
+@keyframes dropdown-slide-out {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
-    .user-dropdown {
+
+    .user-dropdown,
+    .user-dropdown.closing {
         animation: none;
     }
 }
