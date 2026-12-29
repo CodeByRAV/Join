@@ -231,7 +231,6 @@ async function updateSubtaskStatus(id, subtaskIndex) {
   } catch (error) {
     revetSubtaskStatuschangeOnUpdateError(subtaskIndex);
     showToast("Something went wrong. Please try again later.");
-    setTimeout(stopToast, 3000);
   }
 }
 
@@ -247,8 +246,6 @@ async function delteTaskFromBoard(taskId) {
   } catch (error) {
     showToast("Something went wrong. Please try again later.");
     setButtonsDisabledStatus(false, ".task-options-btn");
-  } finally {
-    setTimeout(stopToast, 3000);
   }
 }
 
