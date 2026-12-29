@@ -40,7 +40,7 @@ body.start-done .login-logo {
     transition: color 500ms ease 120ms;
 }
 
-/* Reduced motion: no animation at all, overlay hidden. Must stay last. */
+/* Reduced motion: no animation at all, overlay hidden. */
 @media (prefers-reduced-motion: reduce) {
 
     .start-overlay,
