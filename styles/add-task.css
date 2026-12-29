@@ -93,7 +93,8 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   border: none;
   cursor: pointer;
   max-height: 240px;
-  overflow-y: auto;
+  overflow-y: scroll;
+  z-index: 1;
 }
 
 .dropdown {
@@ -223,8 +224,8 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 .contact-option input {
   appearance: none;
   position: relative;
-  width: 18px;
-  height: 18px;
+  width: 24px;
+  height: 24px;
   margin-left: auto;
   cursor: pointer;
   background: url(../assets/icons/add-task/dropdown-unchecked.svg) center
