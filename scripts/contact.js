@@ -424,7 +424,8 @@ async function editExistingContactDataEverywhere(entryId) {
 function getContactInformation(entry = {}) {
   entry.name = getInputValue("contactName")?.trim();
   entry.email = getInputValue("contactEmail")?.trim()?.toLowerCase();
-  entry.phonenumber = getInputValue("contactPhonenumber")?.trim() || undefined;
+  const phonenumber = getInputValue("contactPhonenumber")?.trim();
+  entry.phonenumber = phonenumber ? formatPhonenumber(phonenumber) : undefined;
   entry.avatarColor ??= getRandomAvatarColor();
   return entry;
 }
@@ -514,13 +515,26 @@ function isEmailValid() {
  * @returns {boolean}
  */
 function isPhonenumberValid() {
-  const inputValue = getInputValue("contactPhonenumber")?.trim();
+  let inputValue = getInputValue("contactPhonenumber")?.trim();
+  inputValue = inputValue?.replace(/\s/g, "");
   removeErrorMessage("contactPhonenumberWrapper");
   if (!inputValue || PHONENUMBER_PATTERN.test(inputValue)) {
     return true;
   }
   setErrorMessage("contactPhonenumberWrapper", "A number must be valid or empty.");
   return false;
+}
+
+/**
+ * Formats the number for better readabilty in blocks of 3.
+ * @param {string} phonenumber
+ * @returns
+ */
+function formatPhonenumber(phonenumber) {
+  if (!phonenumber) return;
+  const trimmedNumber = phonenumber.replace(/\s/g, "");
+  const splittedNumber = trimmedNumber.match(/.{1,3}/g);
+  return splittedNumber?.join(" ");
 }
 
 /**
