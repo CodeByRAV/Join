@@ -497,7 +497,7 @@ function isEmailValid() {
 function isPhonenumberValid() {
   const inputValue = getInputValue("contactPhonenumber")?.trim();
   removeErrorMessage("contactPhonenumberWrapper");
-  if (!inputValue || PHONENUMBER_PATERN.test(inputValue)) {
+  if (!inputValue || PHONENUMBER_PATTERN.test(inputValue)) {
     return true;
   }
   setErrorMessage("contactPhonenumberWrapper", "A number must be valid or empty.");
