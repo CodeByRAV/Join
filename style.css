@@ -58,25 +58,54 @@
     color: var(--color-invalid-input);
 }
 
-.contact-list, .dialog-content-wrapper {
+.contact-list,
+.dialog-content-wrapper {
     --sb-track-color: #ffffff;
     --sb-thumb-color: #e7e7e7;
     --sb-size: 12px;
 }
 
-.contact-list::-webkit-scrollbar, .dialog-content-wrapper::-webkit-scrollbar {
+.contact-list::-webkit-scrollbar,
+.dialog-content-wrapper::-webkit-scrollbar {
     width: var(--sb-size);
 }
 
-.contact-list::-webkit-scrollbar-track, .dialog-content-wrapper::-webkit-scrollbar-track {
+.contact-list::-webkit-scrollbar-track,
+.dialog-content-wrapper::-webkit-scrollbar-track {
     background: var(--sb-track-color);
     border-radius: 3px;
 }
 
-.contact-list::-webkit-scrollbar-thumb, .dialog-content-wrapper::-webkit-scrollbar-thumb {
+.contact-list::-webkit-scrollbar-thumb,
+.dialog-content-wrapper::-webkit-scrollbar-thumb {
     background: var(--sb-thumb-color);
     border-radius: 3px;
     border: 4px solid #ffffff;
+}
+
+.contact-option {
+    display: flex;
+    align-items: center;
+}
+
+.contact-option input {
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    background: url(../assets/icons/dropdown-unchecked.svg) center no-repeat;
+}
+
+.contact-option input:hover {
+    background-image: url(../assets/icons/dropdown-unchecked-hover.svg);
+}
+
+.contact-option input:checked {
+    background-image: url(../assets/icons/dropdown-checked.svg);
+}
+
+.contact-option input:checked:hover {
+    background-image: url(../assets/icons/dropdown-checked-hover.svg);
 }
 
 @supports not selector(::-webkit-scrollbar) {
