@@ -141,7 +141,7 @@
 .contact-dropdown-item:active, .contact-dropdown-item:hover{
     background-color: var(--color-bg-hover-light);
 
-    font-weight: 700;
+    -webkit-text-stroke: 0.5px;
     color: var(--color-tertiary);
 
     transition: all var(--transition-fast);
@@ -382,7 +382,7 @@
 }
 
 .desktop-options-btn:hover {
-    font-weight: 700;
+    -webkit-text-stroke: 0.5px;
     color: var(--color-tertiary);
 
     transition: all var(--transition-fast);
@@ -466,14 +466,14 @@
 
     .contact-detail-view.open {
         position: unset;
-        
+
     }
 
     .page-intro {
         flex-direction: row;
         align-items: center;
         gap: 30px;
-        
+
         margin-bottom: 32px;
     }
 
