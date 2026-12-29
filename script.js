@@ -183,6 +183,7 @@ function closeDialogAnimatedOnCancel(event, dialogId) {
 
 function showToast(message) {
   const toast = document.getElementById("toast");
+  if (!toast) return;
   toast.innerHTML = message;
   toast.classList.add("show");
   setTimeout(stopToast, 3000);
@@ -190,5 +191,6 @@ function showToast(message) {
 
 function stopToast() {
   const toast = document.getElementById("toast");
+  if (!toast) return;
   toast.classList.remove("show");
 }
