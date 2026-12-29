@@ -10,6 +10,8 @@
     margin-left: 232px;
 
     background-color: var(--color-bg-main);
+
+    overflow-x: hidden
 }
 
 /* Header */
@@ -26,7 +28,7 @@
     padding: 0 40px;
 
     background-color: var(--color-bg-white);
-    box-shadow: 0 4px 4px rgba(0, 0, 0, 0.08);
+    box-shadow: var(--shadow-card)
 }
 
 .main-logo {
@@ -51,8 +53,8 @@
     align-items: center;
     justify-content: center;
 
-    width: 32px;
-    height: 32px;
+    width: 36px;
+    height: 36px;
 
     padding: 0;
     border-radius: 50%;
@@ -61,17 +63,26 @@
     background-color: transparent;
 
     cursor: pointer;
-    transition: transform 0.15s ease;
+
+    transition: background-color 0.15s ease;
 }
 
 .help svg {
     display: block;
-    width: 28px;
-    height: 28px;
+    width: 32px;
+    height: 32px;
+
+    transition: transform 0.15s ease;
 }
 
-.help:hover {
-    transform: scale(1.2);
+.help:hover,
+.help:focus-visible {
+    background-color: var(--color-bg-hover-light);
+}
+
+.help:hover svg,
+.help:focus-visible svg {
+    transform: scale(1.5);
 }
 
 .mobile-only {
@@ -93,11 +104,12 @@
     height: 48px;
 
     border-radius: 50%;
-    border: 2px solid var(--color-primary);
+    border: 3px solid var(--color-tertiary);
 
     background-color: var(--color-bg-white);
 
-    color: var(--color-accent);
+    color: var(--color-tertiary);
+    font-size: var(--fs-md);
     font-weight: 700;
 
     cursor: pointer;
@@ -126,6 +138,8 @@
     background-color: var(--color-primary);
 
     box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22);
+
+    animation: dropdown-slide-in 0.25s ease-out;
 }
 
 .dropdown-item {
@@ -154,6 +168,24 @@
 
 .dropdown-help {
     display: none;
+}
+
+@keyframes dropdown-slide-in {
+    from {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .user-dropdown {
+        animation: none;
+    }
 }
 
 /* Sidebar (desktop) */
