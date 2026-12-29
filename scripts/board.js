@@ -230,7 +230,8 @@ async function updateSubtaskStatus(id, subtaskIndex) {
     renderTasksToBoard();
   } catch (error) {
     revetSubtaskStatuschangeOnUpdateError(subtaskIndex);
-    //Toastmessage "Somethign went wrong"
+    showToast("Something went wrong. Please try again later.");
+    setTimeout(stopToast, 3000);
   }
 }
 
@@ -242,9 +243,12 @@ async function delteTaskFromBoard(taskId) {
     await deleteEntryFromDatabase("tasks", tasks, task);
     closeAnimatedDialog("taskDialog");
     renderTasksToBoard();
+    showToast("Task successfully deleted!");
   } catch (error) {
-    console.log("something went wrong"); //Placeholder for Toastmessage
+    showToast("Something went wrong. Please try again later.");
     setButtonsDisabledStatus(false, ".task-options-btn");
+  } finally {
+    setTimeout(stopToast, 3000);
   }
 }
 

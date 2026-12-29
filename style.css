@@ -89,6 +89,28 @@
     }
 }
 
+.toast {
+    visibility: hidden;
+    min-width: 250px;
+    margin-left: -125px; /* Divide value of min-width by 2 */
+    background-color: var(--color-primary);
+    color: #fff;
+    text-align: center;
+    border-radius: 8px;
+    padding: 16px;
+    position: fixed;
+    z-index: 1;
+    left: 50%;
+    bottom: 90px;
+}
+
+.toast.show {
+    visibility: visible;
+    animation:
+        fadein 0.5s,
+        fadeout 0.5s 2.5s;
+}
+
 @keyframes slide-in {
     0% {
         transform: translateY(100%);
@@ -104,6 +126,30 @@
     }
     100% {
         transform: translateY(100%);
+    }
+}
+
+@keyframes fadein {
+    from {
+        bottom: 0;
+        opacity: 0;
+    }
+
+    to {
+        bottom: 90px;
+        opacity: 1;
+    }
+}
+
+@keyframes fadeout {
+    from {
+        bottom: 90px;
+        opacity: 1;
+    }
+
+    to {
+        bottom: 0;
+        opacity: 0;
     }
 }
 

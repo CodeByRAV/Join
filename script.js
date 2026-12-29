@@ -71,12 +71,12 @@ function handleLogout() {
 }
 
 /**
-*
-* Returns initials of a full name. Use first letter of first name and last name.
-* Single names return one letter.
-* @param {string} name
-* @returns {string}
-* */
+ *
+ * Returns initials of a full name. Use first letter of first name and last name.
+ * Single names return one letter.
+ * @param {string} name
+ * @returns {string}
+ * */
 function getInitials(name) {
   let splittedName = name.split(" ");
   let initials = "";
@@ -110,9 +110,9 @@ function getElementWithId(array, id) {
  * @returns
  */
 function capitalizeWord(word) {
-    let firstLetter = word.slice(0, 1).toUpperCase();
-    word = firstLetter + word.slice(1);
-    return word;
+  let firstLetter = word.slice(0, 1).toUpperCase();
+  word = firstLetter + word.slice(1);
+  return word;
 }
 
 /**
@@ -179,4 +179,16 @@ function closeAnimatedDialog(dialogId) {
 function closeDialogAnimatedOnCancel(event, dialogId) {
   event.preventDefault();
   closeAnimatedDialog(dialogId);
+}
+
+function showToast(message) {
+  const toast = document.getElementById("toast");
+  toast.innerHTML = message;
+  toast.classList.add("show");
+  setTimeout(stopToast, 3000);
+}
+
+function stopToast() {
+  const toast = document.getElementById("toast");
+  toast.classList.remove("show");
 }
