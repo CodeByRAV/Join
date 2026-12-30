@@ -1,18 +1,23 @@
 .avatar-bg-orange {
     background-color: var(--color-avatar-orange);
 }
+
 .avatar-bg-purple {
     background-color: var(--color-avatar-purple);
 }
+
 .avatar-bg-pink {
     background-color: var(--color-avatar-pink);
 }
+
 .avatar-bg-teal {
     background-color: var(--color-avatar-teal);
 }
+
 .avatar-bg-yellow {
     background-color: var(--color-avatar-yellow);
 }
+
 .avatar-bg-coral {
     background-color: var(--color-avatar-coral);
 }

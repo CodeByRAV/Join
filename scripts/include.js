@@ -45,10 +45,7 @@ function showComponentError(container) {
  * @returns {string}
  */
 function extractBodyHtml(componentDocumentHtml) {
-  const parsedDocument = new DOMParser().parseFromString(
-    componentDocumentHtml,
-    "text/html",
-  );
+  const parsedDocument = new DOMParser().parseFromString(componentDocumentHtml, "text/html");
   return parsedDocument.body.innerHTML;
 }
 
@@ -58,9 +55,7 @@ function extractBodyHtml(componentDocumentHtml) {
  */
 function setActiveNavLink() {
   const currentPage = window.location.pathname.split("/").pop() || "index.html";
-  const navLinks = document.querySelectorAll(
-    ".nav-item, .sidebar-legal a, .dropdown-item",
-  );
+  const navLinks = document.querySelectorAll(".nav-item, .sidebar-legal a, .dropdown-item");
   navLinks.forEach((link) => {
     if (link instanceof HTMLAnchorElement) toggleActiveClass(link, currentPage);
   });
@@ -76,4 +71,61 @@ function toggleActiveClass(link, currentPage) {
   if (link.getAttribute("href") === currentPage) {
     link.classList.add("active");
   }
+}
+
+/**
+ * Toggles visibility of the user dropdown menu.
+ * @param {MouseEvent} event - Click event from the user button.
+ * @returns {void}
+ */
+function toggleUserMenu(event) {
+  event.stopPropagation();
+  const menu = document.getElementById("user-dropdown");
+  if (!menu) return;
+  if (menu.classList.contains("display-none")) {
+    openUserMenu(menu);
+  } else {
+    closeUserMenuAnimated(menu);
+  }
+}
+
+/**
+ * Shows the user dropdown and removes a pending closing state.
+ * @param {HTMLElement} menu - The dropdown element.
+ * @returns {void}
+ */
+function openUserMenu(menu) {
+  menu.classList.remove("closing");
+  menu.classList.remove("display-none");
+}
+
+/**
+ * Closes the user dropdown menu when clicking outside its wrapper.
+ * @param {MouseEvent} event - Document click event.
+ * @returns {void}
+ */
+function closeMenuOnOutsideClick(event) {
+  const menu = document.getElementById("user-dropdown");
+  const wrapper = document.querySelector(".user-menu-wrapper");
+  if (menu && wrapper && event.target instanceof Node && !wrapper.contains(event.target)) {
+    closeUserMenuAnimated(menu);
+  }
+}
+
+/**
+ * Hides the user dropdown with a slide-out animation.
+ * @param {HTMLElement} menu - The dropdown element.
+ * @returns {void}
+ */
+function closeUserMenuAnimated(menu) {
+  if (menu.classList.contains("display-none") || menu.classList.contains("closing")) return;
+  menu.classList.add("closing");
+  menu.addEventListener(
+    "animationend",
+    () => {
+      menu.classList.remove("closing");
+      menu.classList.add("display-none");
+    },
+    { once: true },
+  );
 }
