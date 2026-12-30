@@ -280,6 +280,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   cursor: pointer;
 }
 
+.subtask-edit-btn,
 .subtask-delete-btn {
   display: inline-flex;
   align-items: center;
@@ -293,6 +294,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   cursor: pointer;
 }
 
+.subtask-edit-btn:hover,
 .subtask-delete-btn:hover {
   background-color: var(--color-bg-hover-light);
 }
