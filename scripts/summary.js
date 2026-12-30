@@ -6,15 +6,15 @@ async function initSummary() {
 }
 
 function renderTaskAmounts() {
-  setInnerText("amountOfToDo", getAmountOfTasksInStatus("todo"));
-  setInnerText("amountOfDone", getAmountOfTasksInStatus("done"));
-  setInnerText("amountOfInProgress", getAmountOfTasksInStatus("inprogress"));
-  setInnerText("amountOfAwaitingFeedback", getAmountOfTasksInStatus("awaitingfeedback"));
-  setInnerText("amountOfTotalTasks", tasks.length.toString());
-  setInnerText("amountOfUrgentTasks", getAmountOfTasksInPriority("urgent"));
+  setTaskCounter("amountOfToDo", getAmountOfTasksInStatus("todo"));
+  setTaskCounter("amountOfDone", getAmountOfTasksInStatus("done"));
+  setTaskCounter("amountOfInProgress", getAmountOfTasksInStatus("inprogress"));
+  setTaskCounter("amountOfAwaitingFeedback", getAmountOfTasksInStatus("awaitingfeedback"));
+  setTaskCounter("amountOfTotalTasks", tasks.length.toString());
+  setTaskCounter("amountOfUrgentTasks", getAmountOfTasksInPriority("urgent"));
 }
 
-function setInnerText(elementId, text) {
+function setTaskCounter(elementId, text) {
   const element = document.getElementById(elementId);
   element.classList.add("loaded");
   if (element) element.innerText = text;
