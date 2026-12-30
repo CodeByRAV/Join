@@ -388,7 +388,7 @@ async function editExistingContactListEntry(event, entryId) {
     updateContactListAfterChange();
     openContactDetailView(event, entryId);
     closeAnimatedDialog("contactDialog");
-    showToast("Contact edited successfully!");
+    showToast("Contact saved.");
   } catch (error) {
     showToast("Something went wrong. Please try again later.");
     setButtonsDisabledStatus(false, ".form-button");
