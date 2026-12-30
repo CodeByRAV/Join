@@ -78,7 +78,7 @@ function getDialogCloseBtn() {
 }
 
 function getOverviewTaskTitle(title) {
-  return `<h3 class="overview-title">${title}</h3>`;
+  return `<h3 class="overview-title" id="taskDialogTitle">${title}</h3>`;
 }
 
 function getOverviewTaskDescription(description) {
@@ -104,22 +104,22 @@ function getOverviewPriority(priority, priorityName) {
 
 function getOverviewAssignedEntry(initials, contact) {
   return `<li class="overview-assigned-contact">
-              <span class="medium-initials-icon avatar-bg-${contact.avatarColor}">${initials}</span>
+              <span class="medium-initials-icon avatar-bg-${contact.avatarColor}" aria-hidden="true">${initials}</span>
               <span class="overview-contact-name">${contact.name}</span>
           </li>`
 }
 
 function getOverviewAssignedTo(assignedContacts) {
   return`<div class="overview-assigned-to">
-              <span class="property-heading">Assigned To:</span>
-              <ul class="overview-assigned-contact-list">${assignedContacts}</ul>
+              <span class="property-heading" id="assignedTitle">Assigned To:</span>
+              <ul class="overview-assigned-contact-list" aria-labelledby="assignedTitle">${assignedContacts}</ul>
           </div>`
 }
 
 function getOverviewSubtasks(subtaskentries) {
   return`<div>
-            <span class="property-heading">Subtasks</span>
-            <ul class="overview-subtasks-list">
+            <span class="property-heading" id="subtaskTitle">Subtasks</span>
+            <ul class="overview-subtasks-list" aria-labelledby="subtaskTitle">
                 ${subtaskentries}
             </ul>
         </div>`
