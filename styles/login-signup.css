@@ -20,7 +20,6 @@ body.start-active .login-logo {
     color: var(--color-text-white);
 
     transform-origin: top left;
-    will-change: transform, color;
 
     z-index: 30;
 }
@@ -209,8 +208,7 @@ body {
 }
 
 .login-error {
-    min-height: 16px;
-    margin: -8px 0 0;
+    height: 24px;
 
     color: var(--color-error);
 }
@@ -278,7 +276,8 @@ body {
     justify-content: center;
     gap: 8px;
 
-    margin-top: 32px;
+    height: 20px;
+    margin-top: 42px;
 
     font-size: var(--fs-xs);
     color: var(--color-primary);
