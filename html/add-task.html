@@ -201,9 +201,10 @@
                   name="task-subtasks"
                   oninput="showSubtaskBtn()"
                 />
+              <div class="subtask-add-actions d-none">
                 <button
                   type="button"
-                  class="subtask-clear-btn d-none"
+                  class="subtask-clear-btn"
                   onclick="clearSubtask()"
                 >
                   <img
@@ -211,9 +212,10 @@
                     alt="Clear subtask"
                   />
                 </button>
+                <div class="subtask-separator"></div>
                 <button
                   type="button"
-                  class="subtask-add-btn d-none"
+                  class="subtask-add-btn"
                   onclick="addSubtask()"
                 >
                   <img
@@ -221,6 +223,7 @@
                     alt="Add subtask"
                   />
                 </button>
+              </div>
               </div>
               <ul class="subtask-list" id="subtask-list"></ul>
             </div>

@@ -278,16 +278,12 @@ position: relative;
 }
 
 .subtask-add-btn {
-  position: absolute;
-  right: 10px;
   border: none;
   background: none;
   cursor: pointer;
 }
 
 .subtask-clear-btn {
-  position: absolute;
-  right: 34px;
   border: none;
   background: none;
   cursor: pointer;
@@ -300,7 +296,6 @@ position: relative;
   justify-content: center;
   width: 24px;
   height: 24px;
-  margin-left: 8px;
   border: none;
   border-radius: 50%;
   background: none;
@@ -315,4 +310,23 @@ position: relative;
 .subtask-list li {
   display: flex;
   align-items: center;
+  gap: 6px;
+}
+
+.subtask-separator {
+  width: 1px;
+  height: 24px;
+  background-color: var(--color-text-muted);
+}
+
+.subtask-add-actions {
+  display: flex;
+  align-items: center;
+  position: absolute;
+  gap: 6px;
+  right: 10px;
+}
+
+.subtask-add-actions.d-none {
+  display: none;
 }

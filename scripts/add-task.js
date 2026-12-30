@@ -187,11 +187,9 @@ function clearSubtask() {
 
 function showSubtaskBtn() {
   if (document.getElementById("task-subtasks").value !== "") {
-    document.querySelector(".subtask-add-btn").classList.remove("d-none");
-    document.querySelector(".subtask-clear-btn").classList.remove("d-none");
+    document.querySelector(".subtask-add-actions").classList.remove("d-none");
   } else {
-    document.querySelector(".subtask-add-btn").classList.add("d-none");
-    document.querySelector(".subtask-clear-btn").classList.add("d-none");
+    document.querySelector(".subtask-add-actions").classList.add("d-none");
   }
 }
 
