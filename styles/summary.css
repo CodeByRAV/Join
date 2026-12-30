@@ -287,7 +287,6 @@ h1 {
     justify-content: center;
     align-items: center;
     gap: 8px;
-    flex: 1;
 
     position: absolute;
     top: 0px;
@@ -308,7 +307,7 @@ h1 {
     display: flex;
 }
 
-.greeting.loaded {
+.from-login .greeting.loaded {
     animation: fadeGreetingOnMobile 250ms linear 1500ms forwards;
 }
 
@@ -376,25 +375,25 @@ h1 {
     }
 
     .status-wrapper:hover svg {
-    scale: 1;
-    transition: all var(--transition-fast);
-}
+        scale: 1;
+        transition: all var(--transition-fast);
+    }
 
-.task-counter {
-    font-size: var(--fs-3xl);
-}
+    .task-counter {
+        font-size: var(--fs-3xl);
+    }
 
-.task-status-name {
-    font-size: var(--fs-md);
-}
+    .task-status-name {
+        font-size: var(--fs-md);
+    }
 
-.deadline-wrapper {
-    gap: 12px;
-}
+    .deadline-wrapper {
+        gap: 12px;
+    }
 
-.deadline-date {
-    font-size: var(--fs-md);
-}
+    .deadline-date {
+        font-size: var(--fs-md);
+    }
 
     .content-header {
         flex-direction: row;
@@ -444,20 +443,16 @@ h1 {
 
     .greeting {
         display: flex;
+        flex-shrink: 0;
 
         position: static;
         top: 0px;
         left: -0px;
-        z-index: 2;
 
         height: 100%;
-        width: min(30vw, 350px);
+        width: 300px;
 
-        padding: 48px 16px 32px 24px;
-
-        background-color: var(--color-bg-main);
-
-        opacity: 1;
+        padding: 0px;
     }
 }
 
@@ -466,7 +461,11 @@ h1 {
         padding-left: 96px;
     }
 
-    .greeting-phrase{
+    .greeting {
+        width: 400px;
+    }
+
+    .greeting-phrase {
         font-size: var(--fs-2xl);
     }
 
