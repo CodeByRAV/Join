@@ -18,7 +18,7 @@ h1 {
     flex-direction: column;
     flex: 1;
 
-    padding: 32px max(16px, calc((100% - 560px) / 2));
+    padding: 32px 4px 32px max(16px, calc((100% - 560px) / 2));
     overflow-y: auto;
     scrollbar-gutter: stable;
 }
@@ -94,7 +94,7 @@ h1 {
 .urgent-status {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 4px;
 }
 
 .logo-wrapper {
