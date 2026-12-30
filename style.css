@@ -26,12 +26,15 @@
     border: unset;
     outline: 1px solid var(--color-border-default);
     border-radius: var(--border-radius-md);
+
     background-color: var(--color-bg-white);
+
     transition: outline-color var(--transition-fast);
 }
 
 .input-field::placeholder {
     color: var(--color-text-muted);
+
     transition: outline-color var(--transition-fast);
 }
 
@@ -40,13 +43,15 @@
     transition: outline-color var(--transition-fast);
 }
 
-.input-field.input-error {
+.invalid-input .input-field {
     outline: 1px solid var(--color-error);
+
     transition: outline-color var(--transition-fast);
 }
 
 .invalid-input::after {
     content: attr(data-error);
+
     padding-left: 8px;
 }
 
@@ -82,22 +87,29 @@ button:disabled {
 }
 
 .toast {
-    visibility: hidden;
-    min-width: 250px;
-    margin-left: -125px; /* Divide value of min-width by 2 */
-    background-color: var(--color-primary);
-    color: #fff;
-    text-align: center;
-    border-radius: 8px;
-    padding: 16px;
     position: fixed;
-    z-index: 10;
     left: 50%;
     bottom: 90px;
+   
+    min-width: 250px;
+  
+    margin-left: -125px; /* Divide value of min-width by 2 */
+    border-radius: 8px;
+    padding: 16px;
+  
+    background-color: var(--color-primary);
+  
+    color: #fff;
+    text-align: center;
+    
+    visibility: hidden;
+  
+    z-index: 10;
 }
 
 .toast.show {
     visibility: visible;
+  
     animation:
         fadein 0.5s,
         fadeout 0.5s 2.5s;
