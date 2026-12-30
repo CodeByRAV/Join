@@ -83,12 +83,12 @@
     border: 4px solid #ffffff;
 }
 
-.contact-option {
+.checkbox {
     display: flex;
     align-items: center;
 }
 
-.contact-option input {
+.checkbox input {
     appearance: none;
     width: 18px;
     height: 18px;
@@ -96,15 +96,15 @@
     background: url(../assets/icons/dropdown-unchecked.svg) center no-repeat;
 }
 
-.contact-option input:hover {
+.checkbox input:hover {
     background-image: url(../assets/icons/dropdown-unchecked-hover.svg);
 }
 
-.contact-option input:checked {
+.checkbox input:checked {
     background-image: url(../assets/icons/dropdown-checked.svg);
 }
 
-.contact-option input:checked:hover {
+.checkbox input:checked:hover {
     background-image: url(../assets/icons/dropdown-checked-hover.svg);
 }
 
