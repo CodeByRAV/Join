@@ -86,35 +86,42 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   margin-bottom: 20px;
 }
 
-.dropdown .content {
-  background-color: #4caf50;
-  color: white;
-  padding: 10px;
-  border: none;
-  cursor: pointer;
-  max-height: 240px;
-  overflow-y: scroll;
-  z-index: 1;
-}
-
 .dropdown {
-  display: inline-block;
+position: relative;
 }
 
-.dropdown a {
-  display: block;
-  color: black;
-  text-decoration: none;
-  padding: 10px;
+.dropdown-btn {
+  width: 100%;
+  padding: 8px 42px 8px 22px;
+  border: 1.5px solid gray;
+  border-radius: 10px;
+  background: var(--color-bg-white) url(../assets/icons/arrow-dropdown.svg)
+    right 14px center no-repeat;
+  text-align: left;
 }
 
 .dropdown .content {
   position: absolute;
+  z-index: 1;
+  width: 100%;
+  max-height: 240px;
+  padding: 8px;
+  overflow-y: auto;
+  border-radius: 0 0 16px 16px;
   background-color: var(--color-bg-white);
-  min-width: 130px;
-  box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
-  padding: 12px 16px;
-  transform: translateX(-20px);
+  box-shadow: var(--shadow-card);
+}
+
+.category-option {
+  width: 100%;
+  padding: 8px 14px;
+  border-radius: 5px;
+  background: none;
+  text-align: left;
+}
+
+.category-option:hover {
+  background-color: #EEEEEE;
 }
 
 .clear-btn {
@@ -214,16 +221,18 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   color: white;
 }
 
-.contact-option {
+.checkbox {
+  width: 100%;
+  margin-bottom: 0;
+  padding: 6px 8px;
   color: var(--color-text-dark);
   display: flex;
-  justify-content: center;
   align-items: center;
+  cursor: pointer;
 }
 
-.contact-option input {
+.checkbox input {
   appearance: none;
-  position: relative;
   width: 24px;
   height: 24px;
   margin-left: auto;
@@ -233,11 +242,15 @@ input[type="date"]::-webkit-calendar-picker-indicator {
     no-repeat;
 }
 
-.contact-option input:checked {
+.checkbox input:checked {
   background-image: url(../assets/icons/add-task/dropdown-checked.svg);
 }
 
-.contact-option input:hover {
+.contact-option:hover {
+  background-color: #EEEEEE;
+}
+
+.checkbox input:hover {
   background-color: #edf2fa;
 }
 
