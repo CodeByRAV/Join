@@ -17,6 +17,7 @@ h1 {
     display: flex;
     flex-direction: column;
     flex: 1;
+
     padding: 32px max(16px, calc((100% - 560px) / 2));
     overflow-y: auto;
     scrollbar-gutter: stable;
@@ -125,7 +126,7 @@ h1 {
 }
 
 .loaded.task-counter {
-    animation: fadeIn var(--transition-fast) forwards;
+    animation: fadeInCounters var(--transition-fast) forwards;
 }
 
 .task-status-name {
@@ -280,12 +281,75 @@ h1 {
     transition: all var(--transition-fast);
 }
 
-@keyframes fadeIn {
+.greeting {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+
+    position: absolute;
+    top: 0px;
+    left: -0px;
+    z-index: 2;
+
+    height: var(--min-viewport-height);
+    width: 100%;
+
+    padding: 48px 16px 32px 24px;
+
+    background-color: var(--color-bg-main);
+
+    opacity: 1;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.from-login .greeting {
+    display: flex;
+}
+
+.greeting.loaded {
+    animation: fadeGreetingOnMobile 250ms linear 1500ms forwards;
+}
+
+.greeting-phrase {
+    font-size: var(--fs-xl);
+    color: var(--color-primary);
+}
+
+.user-name {
+    font-size: var(--fs-2xl);
+    font-weight: 700;
+    color: var(--color-tertiary);
+
+    text-align: center;
+    padding: 0px 32px;
+}
+
+.greeting-phrase,
+.user-name {
+    animation: fadeInCounters var(--transition-fast) forwards;
+}
+
+@keyframes fadeInCounters {
     from {
         opacity: 0;
     }
     to {
         opacity: 1;
+    }
+}
+
+@keyframes fadeGreetingOnMobile {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+        visibility: hidden;
     }
 }
 
