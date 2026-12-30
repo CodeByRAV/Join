@@ -12,6 +12,7 @@ function renderTaskAmounts() {
   setTaskCounter("amountOfAwaitingFeedback", getAmountOfTasksInStatus("awaitingfeedback"));
   setTaskCounter("amountOfTotalTasks", tasks.length.toString());
   setTaskCounter("amountOfUrgentTasks", getAmountOfTasksInPriority("urgent"));
+  setTaskCounter("deadlineDate", getNextDeadline());
 }
 
 function setTaskCounter(elementId, text) {
@@ -38,4 +39,29 @@ function getAmountOfTasksInPriority(priorityName) {
     }
   }
   return priorityCounter.toString();
+}
+
+function getCurrentDateInMs() {
+  let currentDate = new Date();
+  let DateInMs = Date.UTC(currentDate.getFullYear(), currentDate.getMonth(), currentDate.getDate());
+  return DateInMs;
+}
+
+function getNextDeadline() {
+  const currentDate = getCurrentDateInMs();
+  let nextDeadlineInMs = Infinity;
+  for (const task of tasks) {
+    if (!(currentDate - Date.parse(task.dueDate) <= 0)) continue;
+    if (nextDeadlineInMs > Date.parse(task.dueDate)) {
+      nextDeadlineInMs = Date.parse(task.dueDate);
+    }
+  }
+  const deadlineText = (nextDeadlineInMs !== Infinity) ? getDeadlineAsText(nextDeadlineInMs) : "None";
+  return deadlineText;
+}
+
+function getDeadlineAsText(nextDeadlineInMs) {
+  const deadline = new Date(nextDeadlineInMs);
+  const deadlineText = deadline.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+  return deadlineText;
 }
