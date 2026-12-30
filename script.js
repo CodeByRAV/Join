@@ -214,23 +214,6 @@ function applyFieldResult(wrapperId, isValid, errorMessage) {
 }
 
 /**
- *
- * Returns initials of a full name. Use first letter of first name and last name.
- * Single names return one letter.
- * @param {string} name
- * @returns {string}
- * */
-function getInitials(name) {
-  let splittedName = name.split(" ");
-  let initials = "";
-  initials += splittedName[0].toUpperCase().slice(0, 1);
-  if (splittedName.length > 1) {
-    initials += splittedName[splittedName.length - 1].toUpperCase().slice(0, 1);
-  }
-  return initials;
-}
-
-/**
  * Finds an element by its id in an array. Returns the element or undefined if nothing is found.
  *
  * @template {{id: string}} T
@@ -242,6 +225,20 @@ function getElementWithId(array, id) {
   for (const element of array) {
     if (element.id === id) {
       return element;
+    }
+  }
+}
+
+/**
+ * Adds logged in user to contacts, if someone is logged in.
+ *
+ * @returns {void}
+ */
+function addLoggedInUserToContacts() {
+  if (currentUser) {
+    let loggedInUser = getElementWithId(users, currentUser.id);
+    if (loggedInUser) {
+      contacts.push({ ...loggedInUser, avatarColor: "teal" });
     }
   }
 }

@@ -1,11 +1,11 @@
 // @ts-nocheck
 
 function getTaskStartHtml(taskId) {
-  return `<article class="task" tabindex="0" role="button" onclick="openTaskOverview('${taskId}')" onkeydown="openTaskWithKeyboard(event, '${taskId}')" draggable='true'>`;
+  return `<article class="task" data-task-id="${taskId}" tabindex="0" role="button" onclick="openTaskOverview('${taskId}')" onkeydown="openTaskWithKeyboard(event, '${taskId}')">`;
 }
 
 function getTaskEndHtml() {
-  return `</article>`
+  return `</article>`;
 }
 
 function getBoardTask(task) {
@@ -74,7 +74,7 @@ function getDialogCloseBtn() {
                       fill="currentColor"
                   />
               </svg>
-          </button>`
+          </button>`;
 }
 
 function getOverviewTaskTitle(title) {
@@ -89,7 +89,7 @@ function getOverviewDueDate(dueDate) {
   return `<div class="property-wrapper-horizontal">
               <span class="property-heading">Due Date:</span>
               <span>${dueDate}</span>
-          </div>`
+          </div>`;
 }
 
 function getOverviewPriority(priority, priorityName) {
@@ -99,30 +99,30 @@ function getOverviewPriority(priority, priorityName) {
                   <span>${priorityName}</span>
                   <img src="../assets/icons/prio_${priority}.svg" alt="" />
               </div>
-          </div>`
+          </div>`;
 }
 
 function getOverviewAssignedEntry(initials, contact) {
   return `<li class="overview-assigned-contact">
               <span class="medium-initials-icon avatar-bg-${contact.avatarColor}" aria-hidden="true">${initials}</span>
               <span class="overview-contact-name">${contact.name}</span>
-          </li>`
+          </li>`;
 }
 
 function getOverviewAssignedTo(assignedContacts) {
-  return`<div class="overview-assigned-to">
+  return `<div class="overview-assigned-to">
               <span class="property-heading" id="assignedTitle">Assigned To:</span>
               <ul class="overview-assigned-contact-list" aria-labelledby="assignedTitle">${assignedContacts}</ul>
-          </div>`
+          </div>`;
 }
 
 function getOverviewSubtasks(subtaskentries) {
-  return`<div>
+  return `<div>
             <span class="property-heading" id="subtaskTitle">Subtasks</span>
             <ul class="overview-subtasks-list" aria-labelledby="subtaskTitle">
                 ${subtaskentries}
             </ul>
-        </div>`
+        </div>`;
 }
 
 function getOverviewSubtask(task, checkedstatus, subtaskIndex) {
@@ -131,11 +131,11 @@ function getOverviewSubtask(task, checkedstatus, subtaskIndex) {
                   <input type="checkbox" ${checkedstatus} class="overview-subtask-checkbox"/>
                   <span>${task.subtasks[subtaskIndex].name}</span>
               </label>
-          </li>`
+          </li>`;
 }
 
 function getOverviewControlButtons(taskId) {
-  return`<ul class="task-options">
+  return `<ul class="task-options">
             <li>
                 <button class="task-options-btn" onclick="delteTaskFromBoard('${taskId}')">
                     <img src="../assets/icons/delete.svg" alt="" />Delete
@@ -146,11 +146,11 @@ function getOverviewControlButtons(taskId) {
                     <img src="../assets/icons/edit.svg" alt="" />Edit
                 </button>
             </li>
-        </ul>`
+        </ul>`;
 }
 
 function getEmptySectionPlaceholder(sectionName) {
   return `<div class="empty-section">
               <p>No tasks ${sectionName}</p>
-          </div>`
+          </div>`;
 }
