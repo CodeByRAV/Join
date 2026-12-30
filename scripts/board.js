@@ -262,3 +262,10 @@ function setButtonsDisabledStatus(disabledStatus, querySelector) {
     if (btn instanceof HTMLButtonElement) btn.disabled = disabledStatus;
   }
 }
+
+function openTaskWithKeyboard(event, taskId) {
+  if (event.key === "Enter" || event.key === " "){
+    event.preventDefault();
+    openTaskOverview(taskId)
+  }
+}

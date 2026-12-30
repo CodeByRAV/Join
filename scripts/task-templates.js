@@ -1,7 +1,7 @@
 // @ts-nocheck
 
 function getTaskStartHtml(taskId) {
-  return `<article class="task" tabindex="0" role="button" onclick="openTaskOverview('${taskId}')" draggable='true'>`;
+  return `<article class="task" tabindex="0" role="button" onclick="openTaskOverview('${taskId}')" onkeydown="openTaskWithKeyboard(event, '${taskId}')" draggable='true'>`;
 }
 
 function getTaskEndHtml() {
