@@ -6,16 +6,16 @@ async function initSummary() {
 }
 
 function renderTaskAmounts() {
-  setTaskCounter("amountOfToDo", getAmountOfTasksInStatus("todo"));
-  setTaskCounter("amountOfDone", getAmountOfTasksInStatus("done"));
-  setTaskCounter("amountOfInProgress", getAmountOfTasksInStatus("inprogress"));
-  setTaskCounter("amountOfAwaitingFeedback", getAmountOfTasksInStatus("awaitingfeedback"));
-  setTaskCounter("amountOfTotalTasks", tasks.length.toString());
-  setTaskCounter("amountOfUrgentTasks", getAmountOfTasksInPriority("urgent"));
-  setTaskCounter("deadlineDate", getNextDeadline());
+  revealText("amountOfToDo", getAmountOfTasksInStatus("todo"));
+  revealText("amountOfDone", getAmountOfTasksInStatus("done"));
+  revealText("amountOfInProgress", getAmountOfTasksInStatus("inprogress"));
+  revealText("amountOfAwaitingFeedback", getAmountOfTasksInStatus("awaitingfeedback"));
+  revealText("amountOfTotalTasks", tasks.length.toString());
+  revealText("amountOfUrgentTasks", getAmountOfTasksInPriority("urgent"));
+  revealText("deadlineDate", getNextDeadline());
 }
 
-function setTaskCounter(elementId, text) {
+function revealText(elementId, text) {
   const element = document.getElementById(elementId);
   element.classList.add("loaded");
   if (element) element.innerText = text;
