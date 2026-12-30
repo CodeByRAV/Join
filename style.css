@@ -39,8 +39,7 @@
 }
 
 .input-field:focus {
-    outline: 1px solid var(--color-primary);
-
+    outline: 2px solid var(--color-tertiary);
     transition: outline-color var(--transition-fast);
 }
 
@@ -54,9 +53,10 @@
     content: attr(data-error);
 
     padding-left: 8px;
+}
 
-    color: var(--color-error);
-    font-size: var(--fs-xs);
+button:disabled {
+    opacity: 0.6;
 }
 
 .contact-list {
@@ -83,5 +83,96 @@
 @supports not selector(::-webkit-scrollbar) {
     .contact-list {
         scrollbar-color: var(--sb-thumb-color) var(--sb-track-color);
+    }
+}
+
+.toast {
+    position: fixed;
+    left: 50%;
+    bottom: 90px;
+   
+    min-width: 250px;
+  
+    margin-left: -125px; /* Divide value of min-width by 2 */
+    border-radius: 8px;
+    padding: 16px;
+  
+    background-color: var(--color-primary);
+  
+    color: #fff;
+    text-align: center;
+    
+    visibility: hidden;
+  
+    z-index: 10;
+}
+
+.toast.show {
+    visibility: visible;
+  
+    animation:
+        fadein 0.5s,
+        fadeout 0.5s 2.5s;
+}
+
+@keyframes fadein {
+    from {
+        bottom: 0;
+        opacity: 0;
+    }
+
+    to {
+        bottom: 90px;
+        opacity: 1;
+    }
+}
+
+@keyframes fadeout {
+    from {
+        bottom: 90px;
+        opacity: 1;
+    }
+
+    to {
+        bottom: 0;
+        opacity: 0;
+    }
+}
+
+@keyframes slide-in {
+    0% {
+        transform: translateY(100%);
+    }
+    100% {
+        transform: translateY(0%);
+    }
+}
+
+@keyframes slide-out {
+    0% {
+        transform: translateY(0%);
+    }
+    100% {
+        transform: translateY(100%);
+    }
+}
+
+@media screen and (min-width: 1024px) {
+    @keyframes slide-in {
+        0% {
+            transform: translateX(100%);
+        }
+        100% {
+            transform: translateX(0%);
+        }
+    }
+
+    @keyframes slide-out {
+        0% {
+            transform: translateX(0%);
+        }
+        100% {
+            transform: translateX(100%);
+        }
     }
 }

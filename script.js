@@ -22,6 +22,7 @@ async function init() {
   await loadCurrentUser();
   renderUserInitials();
   await loadBoardDataFromDatabase();
+  addLoggedInUserToContacts();
 }
 
 /**
