@@ -137,7 +137,7 @@ function getStyledAdditionalTaskInformation(task) {
 function addExtraIconForHighAssignedCounter(task) {
   const overamount = task.assignedTo.length - 5;
   const icontext = overamount > 9 ? "9+" : `+${overamount}`;
-  return getSmallTaskUserIcon(icontext, "grey");
+  return getSmallTaskUserIcon(icontext, "grey", `${overamount} more contacts`);
 }
 
 function getContactSymbolsSelection(task) {
@@ -145,7 +145,7 @@ function getContactSymbolsSelection(task) {
   for (const contactId of task.assignedTo.slice(0, 5)) {
     const contact = getElementWithId(contacts, contactId);
     const initials = getInitials(contact.name);
-    listOfContactSymbols += getSmallTaskUserIcon(initials, contact.avatarColor);
+    listOfContactSymbols += getSmallTaskUserIcon(initials, contact.avatarColor, contact.name);
   }
   return listOfContactSymbols;
 }

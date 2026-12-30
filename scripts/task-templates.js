@@ -42,9 +42,9 @@ function getSubtaskProgress(completedTasks, totalTasks) {
             </label>`;
 }
 
-function getSmallTaskUserIcon(initials, backgroundcolor) {
+function getSmallTaskUserIcon(initials, backgroundcolor, label) {
   return `<li class="small-initials-icon avatar-bg-${backgroundcolor}">
-                <p>${initials}</p>
+                <p role="img" aria-label="${label}">${initials}</p>
             </li>`;
 }
 
@@ -53,7 +53,7 @@ function getAdditionalTaskInformation(icons, taskPriority) {
                 <ul id="assignedIcons" class="assigned-icons">
                     ${icons}
                 </ul>
-                <img class="priority-icon" src="../assets/icons/prio_${taskPriority}.svg" alt="" />
+                <img class="priority-icon" src="../assets/icons/prio_${taskPriority}.svg" alt="${taskPriority} priority" />
             </section>`;
 }
 
