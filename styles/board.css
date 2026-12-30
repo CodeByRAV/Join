@@ -7,64 +7,85 @@ body:has(dialog:modal[open]) {
     flex-direction: column;
 }
 
+/* Board header*/
 .board-header {
     display: flex;
+    flex-direction: column;
     justify-content: space-between;
+    align-items: stretch;
+    gap: 24px;
 
-    margin: 80px 64px;
+    margin: 32px 16px;
 }
 
+.board-header h1 {
+    font-size: var(--fs-2xl);
+    font-weight: 700;
+}
+
+/* Board container*/
 .board {
     display: flex;
-    flex-direction: row;
-    align-items: flex-start;
-    gap: 24px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: clamp(12px, 2vw, 24px);
 
     width: 100%;
 
-    overflow-x: auto;
+    overflow-x: visible;
 }
 
-
+/* Board column */
 .board-column {
     display: flex;
     flex-direction: column;
-    flex: 1 1 0;
+    flex: none;
 
-    min-width: 240px;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
 
-    padding-left: 34px;
+    margin-left: clamp(8px, 2vw, 34px);
+    padding-inline: 16px;
+}
+
+.board-column h2 {
+    font-size: var(--fs-md);
+    font-weight: bold;
+    margin-bottom: 8px;
 }
 
 .board-column:first-child {
-    padding-left: 64px;
+    margin-left: clamp(16px, 4vw, 64px);
 }
 
 .task-list {
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: 16px;
 
-    padding: 32px 24px;
+    align-items: stretch;
+    padding: 16px 0;
 }
 
+/* Taskcard */
 .task {
     display: flex;
     flex-direction: column;
     gap: 24px;
 
-    width: 250px;
+    width: 100%;
+    max-width: 280px;
 
     border-radius: 24px;
     padding: 16px;
 
     background-color: var(--color-bg-white);
-    box-shadow: 0px 0px 10px 3px rgba(0, 0, 0, 0.08);
+    box-shadow: var(--shadow-card);
 
     font-size: var(--fs-sm);
 
     text-align: left;
-    cursor: pointer;
 }
 
 .task-category {
@@ -92,9 +113,12 @@ body:has(dialog:modal[open]) {
 
 .task-description {
     display: -webkit-box;
+
     overflow: hidden;
+
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
+
     line-clamp: 2;
     color: var(--color-text-task);
 }
@@ -105,17 +129,22 @@ body:has(dialog:modal[open]) {
     align-items: center;
     flex-wrap: nowrap;
     gap: 8px;
+
     cursor: inherit;
 }
 
 .subtask-progress progress {
     flex: 1;
+
     min-width: 0;
     height: 8px;
+
+    border: none;
     border-radius: 8px;
+
     overflow: hidden;
     appearance: none;
-    border: none;
+
     color: var(--color-progress-bar-empty);
 }
 
@@ -170,7 +199,7 @@ body:has(dialog:modal[open]) {
     display: flex;
     position: relative;
 
-    width: 300px;
+    width: 100%;
     height: 50px;
 }
 
@@ -435,6 +464,7 @@ body:has(dialog:modal[open]) {
     transition: all var(--transition-fast);
 }
 
+/* Grabbing */
 [data-task-id] {
     cursor: grab;
     touch-action: pan-y;
@@ -463,35 +493,47 @@ body:has(dialog:modal[open]) {
     background-color: rgba(41, 171, 226, 0.06);
 }
 
-@media screen and (max-width: 1023px) {
-    .board {
-        flex-direction: column;
+/* Desktop */
+@media screen and (min-width: 1024px) {
+    .board-header {
+        flex-direction: row;
         align-items: center;
+        gap: 0;
 
-        overflow-x: visible;
+        margin: clamp(32px, 6vw, 80px) clamp(16px, 4vw, 64px);
+    }
+
+    .board-header h1 {
+        font-size: var(--fs-3xl);
+        font-weight: bold;
+    }
+
+    .input-wrapper {
+        width: 300px;
+    }
+
+    .board {
+        flex-direction: row;
+        align-items: flex-start;
+        overflow-x: auto;
     }
 
     .board-column {
-        flex: none;
+        flex: 1 1 clamp(200px, 22vw, 320px);
 
-        width: 100%;
-        max-width: 500px;
-        min-width: 0;
-
-        padding-left: 0;
-        margin: 0 auto;
+        width: auto;
+        padding-inline: 0;
     }
 
-    .board-column:first-child {
-        padding-left: 0;
+    .board-column h2 {
+        margin-bottom: 0;
     }
 
-    .board-column .task-list {
-        align-items: center;
+    .task-list {
+        padding-top: 8px;
+        padding-bottom: 0;
     }
-}
 
-@media screen and (min-width: 1024px) {
     .close-btn path {
         color: var(--color-primary);
     }
