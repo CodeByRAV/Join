@@ -14,8 +14,10 @@ h1 {
 }
 
 .main-content {
+    display: flex;
+    flex-direction: column;
     flex: 1;
-    padding: 32px 16px;
+    padding: 32px max(16px, calc((100% - 560px) / 2));
     overflow-y: auto;
     scrollbar-gutter: stable;
 }
@@ -25,6 +27,12 @@ h1 {
     flex-direction: column;
     gap: 8px;
     margin-bottom: 32px;
+}
+
+.header-styling {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
 }
 
 .header-subtitle {
@@ -223,48 +231,54 @@ h1 {
     transition: all var(--transition-fast);
 }
 
-.status-wrapper:hover::before, .status-wrapper:active::before {
+.status-wrapper:hover::before,
+.status-wrapper:active::before {
     box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.4);
 
     transition: all var(--transition-fast);
 }
 
-.to-do-wrapper:hover::before, .to-do-wrapper:active::before {
+.to-do-wrapper:hover::before,
+.to-do-wrapper:active::before {
     inset: 0px -8px -8px 0px;
 
     transition: all var(--transition-fast);
 }
 
-.done-wrapper:hover::before, .done-wrapper:active::before {
+.done-wrapper:hover::before,
+.done-wrapper:active::before {
     inset: 0px 0px -8px -8px;
 
     transition: all var(--transition-fast);
 }
 
-.urgent:hover::before, .urgent:active::before {
+.urgent:hover::before,
+.urgent:active::before {
     inset: -4px 0px;
 
     transition: all var(--transition-fast);
 }
 
-.in-board-wrapper:hover::before, .in-board-wrapper:active::before {
+.in-board-wrapper:hover::before,
+.in-board-wrapper:active::before {
     inset: -8px -8px 0px 0px;
 
     transition: all var(--transition-fast);
 }
 
-.in-progress-wrapper:hover::before, .in-progress-wrapper:active::before {
+.in-progress-wrapper:hover::before,
+.in-progress-wrapper:active::before {
     inset: -8px -4px 0px -4px;
 
     transition: all var(--transition-fast);
 }
 
-.awaiting-feedback-wrapper:hover::before, .awaiting-feedback-wrapper:active::before {
+.awaiting-feedback-wrapper:hover::before,
+.awaiting-feedback-wrapper:active::before {
     inset: -8px 0px 0px -8px;
 
     transition: all var(--transition-fast);
 }
-
 
 @keyframes fadeIn {
     from {
@@ -272,5 +286,30 @@ h1 {
     }
     to {
         opacity: 1;
+    }
+}
+
+@media screen and (min-width: 768px) {
+    .main-content {
+        padding: 32px max(24px, calc((100% - 560px) / 2));
+    }
+
+    .content-header {
+        flex-direction: row;
+        align-items: center;
+        gap: 20px;
+
+        margin-bottom: 56px;
+    }
+
+    .header-styling {
+        flex-direction: row-reverse;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .decorative-line {
+        width: 3px;
+        height: 59px;
     }
 }
