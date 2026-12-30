@@ -319,3 +319,14 @@ function stopToast() {
   if (!toast) return;
   toast.classList.remove("show");
 }
+
+/**
+ * Returns the word with the capitalized first letter.
+ *
+ * @param {string} word
+ * @returns {string}
+ */
+function capitalizeWord(word) {
+  const firstLetter = word.slice(0, 1).toUpperCase();
+  return firstLetter + word.slice(1);
+}
