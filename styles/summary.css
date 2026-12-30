@@ -61,6 +61,8 @@ h1 {
     align-items: center;
     gap: 8px;
 
+    position: relative;
+
     width: 100%;
     min-height: 110px;
     border-radius: var(--border-radius-lg);
@@ -70,8 +72,20 @@ h1 {
     box-shadow: 0px 0px 4px 0px rgba(0, 0, 0, 0.4);
 
     text-decoration: none;
+    isolation: isolate;
 
     transition: all var(--transition-fast);
+}
+
+.status-wrapper.urgent {
+    max-width: 560px;
+    justify-content: space-evenly;
+}
+
+.urgent-status {
+    display: flex;
+    align-items: center;
+    gap: 16px;
 }
 
 .logo-wrapper {
@@ -116,11 +130,10 @@ h1 {
     background-color: var(--color-urgent);
 }
 
-/* TODO change varaible for line */
 .vertical-divider {
     width: 2px;
     height: 68px;
-    background-color: var(--color-text-muted);
+    background-color: var(--color-contact-separator);
 }
 
 .deadline-wrapper {
@@ -148,7 +161,18 @@ h1 {
 .status-wrapper:hover {
     background-color: var(--color-primary);
 
-    box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.4);
+    box-shadow: none;
+
+    transition: all var(--transition-fast);
+}
+
+.status-wrapper:hover .logo-wrapper {
+    width: 50px;
+    height: 50px;
+}
+
+.status-wrapper:hover svg {
+    scale: 1.25;
 
     transition: all var(--transition-fast);
 }
@@ -171,8 +195,6 @@ h1 {
 .status-wrapper:active {
     background-color: var(--color-bg-white);
 
-    box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.4);
-
     transition: all var(--transition-fast);
 }
 
@@ -190,6 +212,59 @@ h1 {
 
     transition: all var(--transition-fast);
 }
+
+.status-wrapper::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: inherit;
+    border-radius: inherit;
+    z-index: -1;
+    transition: all var(--transition-fast);
+}
+
+.status-wrapper:hover::before, .status-wrapper:active::before {
+    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.4);
+
+    transition: all var(--transition-fast);
+}
+
+.to-do-wrapper:hover::before, .to-do-wrapper:active::before {
+    inset: 0px -8px -8px 0px;
+
+    transition: all var(--transition-fast);
+}
+
+.done-wrapper:hover::before, .done-wrapper:active::before {
+    inset: 0px 0px -8px -8px;
+
+    transition: all var(--transition-fast);
+}
+
+.urgent:hover::before, .urgent:active::before {
+    inset: -4px 0px;
+
+    transition: all var(--transition-fast);
+}
+
+.in-board-wrapper:hover::before, .in-board-wrapper:active::before {
+    inset: -8px -8px 0px 0px;
+
+    transition: all var(--transition-fast);
+}
+
+.in-progress-wrapper:hover::before, .in-progress-wrapper:active::before {
+    inset: -8px -4px 0px -4px;
+
+    transition: all var(--transition-fast);
+}
+
+.awaiting-feedback-wrapper:hover::before, .awaiting-feedback-wrapper:active::before {
+    inset: -8px 0px 0px -8px;
+
+    transition: all var(--transition-fast);
+}
+
 
 @keyframes fadeIn {
     from {

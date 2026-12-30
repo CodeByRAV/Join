@@ -90,26 +90,26 @@ button:disabled {
     position: fixed;
     left: 50%;
     bottom: 90px;
-   
+
     min-width: 250px;
-  
+
     margin-left: -125px; /* Divide value of min-width by 2 */
     border-radius: 8px;
     padding: 16px;
-  
+
     background-color: var(--color-primary);
-  
+
     color: #fff;
     text-align: center;
-    
+
     visibility: hidden;
-  
+
     z-index: 10;
 }
 
 .toast.show {
     visibility: visible;
-  
+
     animation:
         fadein 0.5s,
         fadeout 0.5s 2.5s;
