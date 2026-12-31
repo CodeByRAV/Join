@@ -131,9 +131,7 @@ async function createTask() {
     document.getElementById("create-task-btn").disabled = true;
     const task = getTaskFromForm();
     await addTaskToDatabase("tasks", tasks, task);
-    showToast("Task created successfully!");
-    clearForm(taskForm);
-    window.location.href = "/html/board.html"
+    finishTask();
   } catch (error) {
     showToast("Task could not be saved");
     console.error("Error creating task:", error);
@@ -141,6 +139,16 @@ async function createTask() {
     document.getElementById("create-task-btn").disabled = false;
   }
 }
+
+function loadBoard() {
+  window.location.href = "/html/board.html"
+}
+
+function finishTask() {
+  showToast("Task created successfully!");
+  clearForm(taskForm);
+  setTimeout(loadBoard, 1500);
+} 
 
 function getSelectedContactIds() {
   const checkedBoxes = document.querySelectorAll(
