@@ -135,9 +135,13 @@ input[type="date"]:invalid {
   padding: 8px 42px 8px 22px;
   border: 1.5px solid gray;
   border-radius: 10px;
-  background: var(--color-bg-white) url(../assets/icons/arrow-dropdown.svg)
+  background: var(--color-bg-white) url(../assets/icons/arrow-dropdown-open.svg)
     right 14px center no-repeat;
   text-align: left;
+}
+
+.dropdown:has(.content.d-none) .dropdown-btn {
+  background-image: url(../assets/icons/arrow-dropdown.svg);
 }
 
 .dropdown .content {
