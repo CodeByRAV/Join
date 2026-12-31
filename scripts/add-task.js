@@ -133,6 +133,7 @@ async function createTask() {
     await addTaskToDatabase("tasks", tasks, task);
     showToast("Task created successfully!");
     clearForm(taskForm);
+    window.location.href = "/html/board.html"
   } catch (error) {
     showToast("Task could not be saved");
     console.error("Error creating task:", error);
