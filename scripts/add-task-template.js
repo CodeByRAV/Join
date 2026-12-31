@@ -25,7 +25,7 @@ function getTemplateSubtask(subtask, i) {
 
 function getTemplateEditSubtask(i, subtask) {
     return `
-      <input type='text' id="subtask${i}" value="${subtask.name}">
+      <input type='text' onkeydown="replaceSubtaskWhenPressingEnter(event, ${i})" id="subtask${i}" value="${subtask.name}">
       <div class="subtask-edit-actions">
       <button type="button" class="subtask-delete-btn" onclick="removeSubtask(${i})">
         <img src="../assets/icons/delete.svg" alt="Delete subtask">
