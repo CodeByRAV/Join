@@ -1,29 +1,32 @@
-@media screen and (min-width: 800px) {
+@media screen and (min-width: 769px) {
+  .fixed-btns {
+    bottom: 0;
+    left: 232px;
+  }
 
-label,
-input {
+  label,
+  input {
     display: flex;
     width: 400px;
     padding: 10px;
-}
+  }
 
-.separator {
+  .separator {
     border: 1px solid #ccc;
     align-self: stretch;
     border-radius: 5px;
-}
+  }
 
-form {
+  form {
     display: flex;
     align-items: center;
     justify-content: center;
-}
+  }
 
-.form-container {
+  .form-container {
     width: 100%;
     display: flex;
     align-items: center;
     justify-content: space-evenly;
-}
-
+  }
 }
