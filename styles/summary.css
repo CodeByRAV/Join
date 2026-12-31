@@ -167,6 +167,10 @@ h1 {
     color: var(--color-text-dark);
 }
 
+.status-wrapper > * {
+    transition: translate var(--transition-fast);
+}
+
 .status-wrapper:hover {
     background-color: var(--color-primary);
 
@@ -279,6 +283,31 @@ h1 {
     inset: -8px 0px 0px -8px;
 
     transition: all var(--transition-fast);
+}
+
+.to-do-wrapper:hover > *,
+.to-do-wrapper:active > * {
+    translate: 4px 4px;
+}
+
+.done-wrapper:hover > *,
+.done-wrapper:active > * {
+    translate: -4px 4px;
+}
+
+.in-board-wrapper:hover > *,
+.in-board-wrapper:active > * {
+    translate: 4px -4px;
+}
+
+.in-progress-wrapper:hover > *,
+.in-progress-wrapper:active > * {
+    translate: 0px -4px;
+}
+
+.awaiting-feedback-wrapper:hover > *,
+.awaiting-feedback-wrapper:active > * {
+    translate: -4px -4px;
 }
 
 .greeting {
