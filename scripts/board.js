@@ -478,16 +478,24 @@ function bindBoardDragEvents() {
 }
 
 /**
- * Remembers the pressed task card. On touch, the drag starts after a short hold.
+ * Finds the task card that contains the event target.
  * @param {PointerEvent} event - Pointer down event inside the task list.
- * @returns {void}
+ * @returns {HTMLElement|null}
  */
-function startTaskPress(event) {
+function getPressedTaskCard(event) {
   const target = event.target;
   const card = target instanceof Element ? target.closest("[data-task-id]") : null;
-  if (!(card instanceof HTMLElement) || event.button > 0) return;
-  isClickSuppressed = false;
-  activeDrag = {
+  return card instanceof HTMLElement ? card : null;
+}
+
+/**
+ * Creates the state object for a pressed task card.
+ * @param {PointerEvent} event - Pointer down event.
+ * @param {HTMLElement} card - The pressed task card.
+ * @returns {ActiveDrag}
+ */
+function createActiveDrag(event, card) {
+  return {
     taskId: card.dataset.taskId ?? "",
     card,
     pointerId: event.pointerId,
@@ -497,6 +505,18 @@ function startTaskPress(event) {
     isDragging: false,
     pressTimer: undefined,
   };
+}
+
+/**
+ * Remembers the pressed task card. On touch, the drag starts after a short hold.
+ * @param {PointerEvent} event - Pointer down event inside the task list.
+ * @returns {void}
+ */
+function startTaskPress(event) {
+  const card = getPressedTaskCard(event);
+  if (!card || event.button > 0) return;
+  isClickSuppressed = false;
+  activeDrag = createActiveDrag(event, card);
   if (event.pointerType === "touch") {
     activeDrag.pressTimer = window.setTimeout(beginTaskDrag, LONG_PRESS_MS);
   }
