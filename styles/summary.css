@@ -27,6 +27,7 @@ h1 {
     display: flex;
     flex-direction: column;
     gap: 8px;
+
     margin-bottom: 32px;
 }
 
@@ -38,6 +39,7 @@ h1 {
 
 .header-subtitle {
     font-size: var(--fs-md);
+
     color: var(--color-primary);
 }
 
@@ -74,6 +76,7 @@ h1 {
 
     width: 100%;
     min-height: 110px;
+
     border-radius: var(--border-radius-lg);
     padding: 16px 4px;
 
@@ -120,6 +123,7 @@ h1 {
     font-size: var(--fs-2xl);
     font-weight: 600;
     line-height: 1;
+
     opacity: 0;
 
     transition: all var(--transition-fast);
@@ -142,6 +146,7 @@ h1 {
 .vertical-divider {
     width: 2px;
     height: 68px;
+
     background-color: var(--color-contact-separator);
 }
 
@@ -149,6 +154,7 @@ h1 {
     display: flex;
     flex-direction: column;
     gap: 4px;
+
     color: var(--color-primary);
 
     transition: all var(--transition-fast);
@@ -228,11 +234,16 @@ h1 {
 
 .status-wrapper::before {
     content: "";
+
     position: absolute;
-    inset: 0;
-    background-color: inherit;
-    border-radius: inherit;
     z-index: -1;
+
+    inset: 0;
+
+    background-color: inherit;
+
+    border-radius: inherit;
+
     transition: all var(--transition-fast);
 }
 
@@ -342,16 +353,19 @@ h1 {
 
 .greeting-phrase {
     font-size: var(--fs-xl);
+
     color: var(--color-primary);
 }
 
 .user-name {
     font-size: var(--fs-2xl);
     font-weight: 700;
+
     color: var(--color-tertiary);
 
-    text-align: center;
     padding: 0px 32px;
+
+    text-align: center;
 }
 
 .greeting-phrase,
@@ -384,8 +398,9 @@ h1 {
     }
 
     .status-wrapper {
-        min-height: 168px;
         gap: 24px;
+
+        min-height: 168px;
     }
 
     .logo-wrapper {
@@ -405,6 +420,7 @@ h1 {
 
     .status-wrapper:hover svg {
         scale: 1;
+        
         transition: all var(--transition-fast);
     }
 
