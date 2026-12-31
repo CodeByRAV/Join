@@ -52,7 +52,7 @@ function validateTaskFormTitle() {
   const title = document.getElementById("task-name");
   const titleError = document.getElementById("task-name-error");
   let isValid = true;
-  if (title.value === "") {
+  if (title.value.trim() === "") {
     titleError.classList.remove("hidden");
     isValid = false;
   } else {
