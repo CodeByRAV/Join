@@ -43,7 +43,7 @@
 .sidebar-logged-out .sidebar-nav {
     flex-direction: row;
     justify-content: space-between;
-    align-items: center;
+    align-items: stretch;
     gap: 12px;
 }
 
@@ -51,12 +51,21 @@
 .sidebar-logged-out .sidebar-legal-links {
     display: flex;
     flex-direction: row;
+    align-items: stretch;
     gap: 12px;
+
+    height: 100%;
 }
 
-.sidebar-logged-out .nav-item {
-    flex: 0 1 auto;
-    border-radius: 12px;
+.sidebar.sidebar-logged-out .sidebar-nav .nav-item {
+    height: 100%;
+
+    padding: 0 12px;
+    border-radius: 16px;
+}
+
+.sidebar.sidebar-logged-out .sidebar-nav .nav-item.active {
+    background-color: var(--color-secondary);
 }
 
 .sidebar-logged-out .nav-item img {
@@ -64,7 +73,6 @@
     height: 16px;
 }
 
-/* Desktop*/
 @media (min-width: 1024px) {
     .sidebar-logged-out .sidebar-nav {
         flex-direction: column;
@@ -75,8 +83,9 @@
 
     .sidebar-logged-out .sidebar-login,
     .sidebar-logged-out .sidebar-legal-links {
-        display: flex;
         flex-direction: column;
+
+        height: auto;
         gap: 8px;
     }
 
@@ -84,17 +93,17 @@
         margin-top: auto;
     }
 
-    .sidebar-logged-out .nav-item {
+    .sidebar.sidebar-logged-out .sidebar-nav .nav-item {
         flex: none;
+
         width: 100%;
+        height: auto;
+
+        padding: 12px 20px 12px 52px;
     }
 
     .sidebar-logged-out .nav-item img {
         width: auto;
         height: auto;
-    }
-
-    .sidebar-logged-out .legal-link {
-        font-size: var(--fs-xs);
     }
 }
