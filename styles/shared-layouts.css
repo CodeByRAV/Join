@@ -165,7 +165,9 @@
 
     cursor: pointer;
 
-    transition: background-color 0.15s ease, color 0.15s ease;
+    transition:
+        background-color 0.15s ease,
+        color 0.15s ease;
 }
 
 .dropdown-item:hover,
@@ -208,7 +210,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-
     .user-dropdown,
     .user-dropdown.closing {
         animation: none;
@@ -273,7 +274,9 @@
     text-align: center;
     white-space: nowrap;
 
-    transition: background-color 0.15s ease, color 0.15s ease;
+    transition:
+        background-color 0.15s ease,
+        color 0.15s ease;
 }
 
 .nav-item svg {
@@ -282,6 +285,7 @@
 
 .nav-item:hover,
 .nav-item.active {
+    border-radius: 16px;
     background-color: var(--color-secondary);
 
     color: var(--color-text-white);
@@ -400,5 +404,12 @@
     .sidebar-legal a:hover,
     .sidebar-legal a.active {
         color: var(--color-accent);
+    }
+}
+
+@media screen and (min-width: 1024px) {
+    .nav-item:hover,
+    .nav-item.active {
+        border-radius: unset;
     }
 }
