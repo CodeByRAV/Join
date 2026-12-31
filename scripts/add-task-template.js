@@ -11,14 +11,16 @@ function getTemplateContactDropdown(contact) {
 function getTemplateSubtask(subtask, i) {
   return `
     <li>
-      - ${subtask.name}
-      <button type="button" class="subtask-edit-btn" onclick="editSubtask(${i})">
+      <span class="subtask-name" ondblclick="editSubtask(${i})">• ${subtask.name}</span>
+      <div class="subtask-btn-wrapper">
+      <button type="button" class="subtask-btn" onclick="editSubtask(${i})">
         <img src="../assets/icons/edit.svg" alt="Edit subtask">
       </button>
       <div class="subtask-separator"></div>
-      <button type="button" class="subtask-delete-btn" onclick="removeSubtask(${i})">
+      <button type="button" class="subtask-btn" onclick="removeSubtask(${i})">
         <img src="../assets/icons/delete.svg" alt="Delete subtask">
       </button>
+      </div>
     </li>
     `;
 }
@@ -27,11 +29,11 @@ function getTemplateEditSubtask(i, subtask) {
     return `
       <input type='text' onkeydown="replaceSubtaskWhenPressingEnter(event, ${i})" id="subtask${i}" value="${subtask.name}">
       <div class="subtask-edit-actions">
-      <button type="button" class="subtask-delete-btn" onclick="removeSubtask(${i})">
+      <button type="button" class="subtask-btn" onclick="removeSubtask(${i})">
         <img src="../assets/icons/delete.svg" alt="Delete subtask">
       </button>
       <div class="subtask-separator"></div>
-      <button type="button" class="subtask-save-btn" onclick="replaceSubtask(${i})">
+      <button type="button" class="subtask-btn" onclick="replaceSubtask(${i})">
         <img src="../assets/icons/add-task/subtask-check.svg" alt="Save subtask">
       </button>
       </div>

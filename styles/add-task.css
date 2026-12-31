@@ -313,9 +313,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   cursor: pointer;
 }
 
-.subtask-edit-btn,
-.subtask-save-btn,
-.subtask-delete-btn {
+.subtask-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -327,10 +325,19 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   cursor: pointer;
 }
 
-.subtask-edit-btn:hover,
-.subtask-save-btn:hover,
-.subtask-delete-btn:hover {
+.subtask-btn:hover {
   background-color: var(--color-bg-hover-light);
+}
+
+.subtask-btn-wrapper {
+  display: flex;
+  gap: 6px;
+  margin-left: auto;
+  visibility: hidden;
+}
+
+.subtask-list li:hover .subtask-btn-wrapper {
+  visibility: visible;
 }
 
 .subtask-list li {
@@ -372,4 +379,8 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 
 .selected-contacts {
   margin-top: 8px;
+}
+
+.subtask-name {
+  flex-grow: 1;
 }
