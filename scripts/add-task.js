@@ -207,3 +207,20 @@ function removeSubtask(index) {
   allSubtasks.splice(index, 1);
   renderSubtasks();
 }
+
+function editSubtask(index) {
+  const items = document.querySelectorAll(".subtask-list li");
+  const subtask = allSubtasks[index];
+  items[index].innerHTML = getTemplateEditSubtask(index, subtask);
+}
+
+function replaceSubtask(index) {
+  const subtaskInput = document.getElementById(`subtask${index}`);
+  const subtask = subtaskInput.value.trim();
+  if (subtask === "") {
+    return;
+  } else {
+    allSubtasks[index].name = subtask;
+  }
+  renderSubtasks();
+}
