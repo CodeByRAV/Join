@@ -224,3 +224,9 @@ function replaceSubtask(index) {
   }
   renderSubtasks();
 }
+
+function preventSubmitOnEnter(event) {
+  if (event.key === "Enter") {
+    event.preventDefault();
+  }
+}

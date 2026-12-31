@@ -38,6 +38,7 @@
                 placeholder="Enter a title"
                 id="task-name"
                 name="task-name"
+                onkeydown="preventSubmitOnEnter(event)"
                 required
               />
               <span class="error-message hidden" id="task-name-error"
@@ -51,6 +52,7 @@
                 id="task-description"
                 name="task-description"
                 class="field-gap"
+                onkeydown="preventSubmitOnEnter(event)"
               />
 
               <label for="task-due-date"
@@ -63,6 +65,7 @@
                 id="task-due-date"
                 name="task-due-date"
                 onclick="this.showPicker()"
+                onkeydown="preventSubmitOnEnter(event)"
                 required
               />
               <span class="error-message hidden" id="task-due-date-error"
