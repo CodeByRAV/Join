@@ -304,6 +304,10 @@
     color: var(--color-accent);
 }
 
+.sidebar-logged-out .sidebar-legal {
+    display: flex;
+}
+
 /* Mobile */
 @media (max-width: 768px) {
     .content-wrapper {
