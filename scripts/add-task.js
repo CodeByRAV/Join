@@ -40,7 +40,11 @@ function clearForm(form) {
 function clearInputs(form) {
   const inputs = form.querySelectorAll("input, textarea");
   for (const input of inputs) {
-    if (input.type === "text" || input.type === "date" || input.type === "textarea") {
+    if (
+      input.type === "text" ||
+      input.type === "date" ||
+      input.type === "textarea"
+    ) {
       input.value = "";
     } else if (input.type === "radio" || input.type === "checkbox") {
       input.checked = false;
@@ -141,14 +145,14 @@ async function createTask() {
 }
 
 function loadBoard() {
-  window.location.href = "/html/board.html"
+  window.location.href = "/html/board.html";
 }
 
 function finishTask() {
   showToast("Task created successfully!");
   clearForm(taskForm);
   setTimeout(loadBoard, 1500);
-} 
+}
 
 function getSelectedContactIds() {
   const checkedBoxes = document.querySelectorAll(
