@@ -1,11 +1,11 @@
-showMobileAnimationAfterLogin();
 
 /**
  * Inits the summary page
- *
- * @returns {Promise<void>}
- */
+*
+* @returns {Promise<void>}
+*/
 async function initSummary() {
+  showMobileAnimationAfterLogin();
   await init();
   renderGreeting();
   renderTaskAmounts();
