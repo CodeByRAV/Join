@@ -25,19 +25,7 @@ function toggleDropdown(id) {
  */
 
 function clearForm(form) {
-  var inputs = form.getElementsByTagName("input");
-  for (var i = 0; i < inputs.length; i++) {
-    switch (inputs[i].type) {
-      // case 'hidden':
-      case "text":
-      case "date":
-        inputs[i].value = "";
-        break;
-      case "radio":
-      case "checkbox":
-        inputs[i].checked = false;
-    }
-  }
+  clearInputs(form);
   selectedCategory = "";
   document.getElementById("category-selection").innerText =
     "Select task category";
@@ -46,6 +34,17 @@ function clearForm(form) {
   renderSubtasks();
   showSubtaskBtn();
   return false;
+}
+
+function clearInputs(form) {
+  const inputs = form.querySelectorAll("input");
+  for (const input of inputs) {
+    if (input.type === "text" || input.type === "date") {
+      input.value = "";
+    } else if (input.type === "radio" || input.type === "checkbox") {
+      input.checked = false;
+    }
+  }
 }
 
 function validateTaskFormTitle() {
@@ -115,9 +114,8 @@ function populateContactDropdown() {
   const dropdown = document.getElementById("assigned-to-dropdown-content");
   dropdown.innerHTML = "";
 
-  for (contact in contacts) {
-    const dropdownHTML = getTemplateContactDropdown(contacts[contact]);
-    dropdown.innerHTML += dropdownHTML;
+  for (const contact of contacts) {
+    dropdown.innerHTML += getTemplateContactDropdown(contact);
   }
 }
 
@@ -132,7 +130,6 @@ async function createTask() {
     document.getElementById("create-task-btn").disabled = true;
     const task = getTaskFromForm();
     await addTaskToDatabase("tasks", tasks, task);
-
     showToast("Task created successfully!");
     clearForm(taskForm);
   } catch (error) {
