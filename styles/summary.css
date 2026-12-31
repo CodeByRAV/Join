@@ -420,7 +420,7 @@ h1 {
 
     .status-wrapper:hover svg {
         scale: 1;
-        
+
         transition: all var(--transition-fast);
     }
 
