@@ -1,9 +1,9 @@
 label,
 input[type="text"],
 [type="date"] {
+  width: 100%;
   display: flex;
   border-radius: 10px;
-  width: 250px;
 }
 
 label {
@@ -12,11 +12,14 @@ label {
 
 input[type="text"],
 [type="date"] {
-  padding: 4px 22px;
+  height: 40px;
+  display: flex;
+  justify-content: center;
+  padding: 0 23px;
   outline-color: black;
   border-style: solid;
   border-width: 1.5px;
-  border-color: gray;
+  border-color: var(--color-border-default);
 }
 
 .description {
@@ -39,8 +42,9 @@ input[type="text"],
 }
 
 h1 {
+  font-size: var(--fs-2xl);
+  font-weight: 700;
   margin: 30px 0;
-  padding-left: 20px;
 }
 
 form {
@@ -62,11 +66,17 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 }
 
 .calendar-icon {
+  display: flex;
+  justify-content: flex-start;
   background: var(--color-bg-white) url(../assets/icons/add-task/calendar.svg)
     right 10px center no-repeat;
   padding-right: 40px;
   background-size: 16px;
   cursor: pointer;
+}
+
+input[type="date"]:invalid {
+  color: var(--color-placeholder);
 }
 
 .button-row {
@@ -117,6 +127,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 
 .dropdown {
   position: relative;
+  width: 100%;
 }
 
 .dropdown-btn {
@@ -130,6 +141,9 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 }
 
 .dropdown .content {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
   position: absolute;
   z-index: 1;
   width: 100%;
@@ -139,6 +153,10 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   border-radius: 0 0 16px 16px;
   background-color: var(--color-bg-white);
   box-shadow: var(--shadow-card);
+}
+
+.dropdown .content.d-none {
+  display: none;
 }
 
 .category-option {
@@ -151,6 +169,11 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 
 .category-option:hover {
   background-color: #eeeeee;
+}
+
+.category-option:active {
+  background-color: var(--color-primary);
+  color: var(--color-text-white);
 }
 
 .clear-btn {
@@ -243,10 +266,10 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin-right: 12px;
   width: 42px;
   height: 42px;
   border-radius: 50%;
+  border: var(--color-bg-white) 2px solid;
   color: white;
 }
 
@@ -275,12 +298,26 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   background-image: url(../assets/icons/add-task/dropdown-checked.svg);
 }
 
+.contact-option {
+  gap: 16px;
+}
+
 .contact-option:hover {
   background-color: #eeeeee;
 }
 
-.checkbox input:hover {
-  background-color: #edf2fa;
+.contact-option:has(:checked) {
+  background-color: var(--color-primary);
+  color: var(--color-text-white);
+}
+
+.contact-option:has(:checked):hover {
+  background-color: var(--color-secondary);
+  color: var(--color-text-white);
+}
+
+.checkbox:has(:checked) {
+  background-image: url();
 }
 
 .create-task-btn:disabled {
@@ -292,12 +329,12 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   position: relative;
   display: flex;
   align-items: center;
-  width: 250px;
+  width: 100%;
   margin-bottom: 8px;
 }
 
 .subtask-list {
-  width: 250px;
+  width: 100%;
   margin-bottom: 24px;
 }
 
@@ -386,6 +423,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 }
 
 .subtask-name {
+  padding-left: 12px;
   flex-grow: 1;
 }
 
