@@ -46,14 +46,13 @@
               >
 
               <label for="task-description">Description</label>
-              <input
+              <textarea
                 type="text"
                 placeholder="Enter a description"
                 id="task-description"
                 name="task-description"
-                class="field-gap"
-                onkeydown="preventSubmitOnEnter(event)"
-              />
+                class="field-gap description"
+              ></textarea>
 
               <label for="task-due-date"
                 >Due date<span class="required">*</span></label

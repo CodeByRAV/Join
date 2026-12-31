@@ -38,9 +38,9 @@ function clearForm(form) {
 }
 
 function clearInputs(form) {
-  const inputs = form.querySelectorAll("input");
+  const inputs = form.querySelectorAll("input, textarea");
   for (const input of inputs) {
-    if (input.type === "text" || input.type === "date") {
+    if (input.type === "text" || input.type === "date" || input.type === "textarea") {
       input.value = "";
     } else if (input.type === "radio" || input.type === "checkbox") {
       input.checked = false;
