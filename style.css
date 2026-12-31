@@ -59,22 +59,25 @@ button:disabled {
     opacity: 0.6;
 }
 
-.contact-list {
+.contact-list, .summary-scrollbar {
     --sb-track-color: #ffffff;
     --sb-thumb-color: #e7e7e7;
     --sb-size: 12px;
 }
 
-.contact-list::-webkit-scrollbar {
+.contact-list::-webkit-scrollbar,
+.summary-scrollbar::-webkit-scrollbar {
     width: var(--sb-size);
 }
 
-.contact-list::-webkit-scrollbar-track {
+.contact-list::-webkit-scrollbar-track,
+.summary-scrollbar::-webkit-scrollbar-track {
     background: var(--sb-track-color);
     border-radius: 3px;
 }
 
-.contact-list::-webkit-scrollbar-thumb {
+.contact-list::-webkit-scrollbar-thumb,
+.summary-scrollbar::-webkit-scrollbar-thumb {
     background: var(--sb-thumb-color);
     border-radius: 3px;
     border: 4px solid #ffffff;
@@ -84,32 +87,35 @@ button:disabled {
     .contact-list {
         scrollbar-color: var(--sb-thumb-color) var(--sb-track-color);
     }
+    .summary-scrollbar {
+        scrollbar-color: var(--sb-thumb-color) var(--sb-track-color);
+    }
 }
 
 .toast {
     position: fixed;
     left: 50%;
     bottom: 90px;
-   
+
     min-width: 250px;
-  
+
     margin-left: -125px; /* Divide value of min-width by 2 */
     border-radius: 8px;
     padding: 16px;
-  
+
     background-color: var(--color-primary);
-  
+
     color: #fff;
     text-align: center;
-    
+
     visibility: hidden;
-  
+
     z-index: 10;
 }
 
 .toast.show {
     visibility: visible;
-  
+
     animation:
         fadein 0.5s,
         fadeout 0.5s 2.5s;
