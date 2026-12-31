@@ -3,7 +3,7 @@ function getTemplateContactDropdown(contact) {
     <label class="contact-option checkbox">
         <span class="contact-avatar avatar-bg-${contact.avatarColor}">${getInitials(contact.name)}</span>
             ${contact.name}
-        <input type="checkbox" name="assigned-to" value="${contact.id}">
+        <input type="checkbox" name="assigned-to" value="${contact.id}" onchange="renderSelectedContacts()">
     </label>
     `;
 }
@@ -36,4 +36,10 @@ function getTemplateEditSubtask(i, subtask) {
       </button>
       </div>
       `;
+}
+
+function getTemplateContactAvatar(contact) {
+    return `
+      <span class="contact-avatar avatar-bg-${contact.avatarColor}">${getInitials(contact.name)}</span>
+   `;
 }

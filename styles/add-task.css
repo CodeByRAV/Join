@@ -344,3 +344,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 .subtask-add-actions.d-none {
   display: none;
 }
+
+.selected-contacts {
+  margin-top: 8px;
+}

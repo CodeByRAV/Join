@@ -32,6 +32,7 @@ function clearForm(form) {
   document.getElementById("prio-medium").checked = true;
   allSubtasks = [];
   renderSubtasks();
+  renderSelectedContacts();
   showSubtaskBtn();
   return false;
 }
@@ -239,5 +240,17 @@ function replaceSubtaskWhenPressingEnter(event, index) {
   if (event.key === "Enter") {
     event.preventDefault();
     replaceSubtask(index);
+  }
+}
+
+function renderSelectedContacts() {
+  const container = document.getElementById("selected-contacts");
+  const selectedIds = getSelectedContactIds();
+  container.innerHTML = "";
+
+  for (const contact of contacts) {
+    if (selectedIds.includes(contact.id)) {
+      container.innerHTML += getTemplateContactAvatar(contact);
+    }
   }
 }
