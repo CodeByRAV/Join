@@ -24,6 +24,6 @@ function selectLegalComponents() {
   const suffix = hasActiveSession() ? "" : "-logged-out";
   const sidebarRef = document.querySelector('[data-include$="sidebar.html"], [data-include$="sidebar-logged-out.html"]');
   const headerRef = document.querySelector('[data-include$="header.html"], [data-include$="header-logged-out.html"]');
-  if (sidebarRef) sidebarRef.setAttribute("data-include", `../html/components/sidebar${suffix}.html`);
-  if (headerRef) headerRef.setAttribute("data-include", `../html/components/header${suffix}.html`);
+  if (sidebarRef) sidebarRef.setAttribute("data-include", `components/sidebar${suffix}.html`);
+  if (headerRef) headerRef.setAttribute("data-include", `components/header${suffix}.html`);
 }

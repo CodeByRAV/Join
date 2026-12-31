@@ -357,7 +357,7 @@
     .sidebar-nav {
         flex-direction: row;
         justify-content: space-around;
-        align-items: strech;
+        align-items: stretch;
         gap: 4px;
 
         width: 100%;
