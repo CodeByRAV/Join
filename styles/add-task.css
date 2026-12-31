@@ -181,26 +181,33 @@ input[type="date"]:invalid {
 }
 
 .clear-btn {
-  padding: 8px 16px;
+  height: 46px;
+  width: 100px;
+  padding: 8px 36px 8px 16px;
   border: 1px solid var(--color-primary);
   border-radius: 10px;
   background-color: var(--color-bg-white);
   color: var(--color-primary);
   cursor: pointer;
+  background:url(../assets/icons/add-task/clear.svg) right 8px center no-repeat;
 }
 
 .clear-btn:hover {
   border-color: var(--color-primary-hover);
   color: var(--color-primary-hover);
+  outline: 1px solid var(--color-tertiary);
+  box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
 }
 
 .create-task-btn {
+  height: 46px;
   padding: 8px 16px;
   border: 1px solid var(--color-primary);
   border-radius: 10px;
   background-color: var(--color-primary);
   color: white;
   cursor: pointer;
+  font-weight: 700;
 }
 
 .create-task-btn img {
@@ -208,7 +215,9 @@ input[type="date"]:invalid {
 }
 
 .create-task-btn:hover {
-  background-color: #124658;
+  background-color: var(--color-tertiary);
+  box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+
 }
 
 .prio-group {
@@ -439,6 +448,6 @@ input[type="date"]:invalid {
   width: 100%;
   height: 64px;
   bottom: 80px;
-  gap: 8px;
+  gap: 12px;
   background-color: var(--color-bg-main);
 }
