@@ -43,8 +43,8 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 }
 
 .calendar-icon {
-  background: url(../assets/icons/add-task/calendar.svg) right 10px center
-    no-repeat;
+  background: var(--color-bg-white) url(../assets/icons/add-task/calendar.svg)
+    right 10px center no-repeat;
   padding-right: 40px;
   background-size: 16px;
   cursor: pointer;
@@ -87,7 +87,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 }
 
 .dropdown {
-position: relative;
+  position: relative;
 }
 
 .dropdown-btn {
@@ -121,7 +121,7 @@ position: relative;
 }
 
 .category-option:hover {
-  background-color: #EEEEEE;
+  background-color: #eeeeee;
 }
 
 .clear-btn {
@@ -247,7 +247,7 @@ position: relative;
 }
 
 .contact-option:hover {
-  background-color: #EEEEEE;
+  background-color: #eeeeee;
 }
 
 .checkbox input:hover {
