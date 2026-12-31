@@ -52,29 +52,39 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 
 .button-row {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
   gap: 8px;
 }
 
 .priority-label {
-  padding-left: 16px;
   margin-bottom: 8px;
 }
 
 .prio-btn {
   display: flex;
+  justify-content: center;
   align-items: center;
   gap: 8px;
-  padding: 8px 6px;
   border: none;
   border-radius: 10px;
   background-color: white;
-  box-shadow: 0 0 4px rgba(0, 0, 0, 0.2);
+  box-shadow: 0px 0px 4px 0px rgba(0, 0, 0, 0.4);
   cursor: pointer;
   color: black;
-  width: 90px;
+  height: 40px;
+  width: 120px;
   justify-content: center;
   font-size: 16px;
+}
+
+.prio-btn:hover {
+  box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+}
+
+.prio-btn:has(:checked) {
+  box-shadow: none;
 }
 
 .prio-btn img {
