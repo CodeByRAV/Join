@@ -100,6 +100,7 @@
         height: auto;
 
         padding: 12px 20px 12px 52px;
+        border-radius: 0px;
     }
 
     .sidebar-logged-out .nav-item img {
