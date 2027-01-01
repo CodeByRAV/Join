@@ -1,9 +1,7 @@
-// @ts-nocheck
-
 /**
  * Inits all board functions.
  *
- * @returns {*}
+ * @returns {Promise<void>}
  */
 async function initBoard() {
   await init();
@@ -16,7 +14,7 @@ async function initBoard() {
 /**
  * Binds eventlisteners to board page.
  *
- * @returns {*}
+ * @returns {void}
  */
 function bindBoradPageEventListeners() {
   const dialogRef = document.getElementById("taskDialog");
@@ -28,12 +26,13 @@ function bindBoradPageEventListeners() {
 /**
  * Renders task previews into the matching status list at the board.
  *
- * @param {*} renderTasks
- * @returns {*}
+ * @param {Task[]} renderTasks
+ * @returns {void}
  */
 function renderTaskPreviews(renderTasks) {
   for (const task of renderTasks) {
     let listRef = document.getElementById(getTaskStatusId(task.status));
+    if (!listRef) continue;
     listRef.innerHTML += getTaskPreview(task);
   }
 }
@@ -41,11 +40,12 @@ function renderTaskPreviews(renderTasks) {
 /**
  * Renders all matching task previews. Empty columns get a placeholder.
  *
- * @returns {*}
+ * @returns {void}
  */
 function renderTasksToBoard() {
   clearAllLists();
   const searchbarRef = document.getElementById("searchbar");
+  if (!(searchbarRef instanceof HTMLInputElement)) return;
   const searchValue = searchbarRef.value.trim().toLowerCase();
   if (searchValue === "") {
     renderTaskPreviews(tasks);
@@ -59,13 +59,13 @@ function renderTasksToBoard() {
 /**
  * Returns all tasks that match the search value.
  *
- * @param {*} searchValue
- * @returns {*}
+ * @param {string} searchValue
+ * @returns {Task[]}
  */
 function getMatchingTasks(searchValue) {
   let matchingTasks = [];
   for (const task of tasks) {
-    if (task.description.toLowerCase().includes(searchValue) || task.title.toLowerCase().includes(searchValue)) {
+    if (task.description?.toLowerCase().includes(searchValue) || task.title.toLowerCase().includes(searchValue)) {
       matchingTasks.push(task);
     }
   }
@@ -75,36 +75,44 @@ function getMatchingTasks(searchValue) {
 /**
  * Clears all board lists.
  *
- * @returns {*}
+ * @returns {void}
  */
 function clearAllLists() {
-  document.getElementById("toDo").replaceChildren();
-  document.getElementById("inProgress").replaceChildren();
-  document.getElementById("awaitFeedback").replaceChildren();
-  document.getElementById("done").replaceChildren();
+  document.getElementById("toDo")?.replaceChildren();
+  document.getElementById("inProgress")?.replaceChildren();
+  document.getElementById("awaitFeedback")?.replaceChildren();
+  document.getElementById("done")?.replaceChildren();
 }
 
 /**
  * Adds a placeholder for a column, if there is no task preview inside.
  *
- * @returns {*}
+ * @returns {void}
  */
 function addPlaceholderForEmptySections() {
-  const toDoListRef = document.getElementById("toDo");
-  const inProgressListRef = document.getElementById("inProgress");
-  const awaitFeedbackListRef = document.getElementById("awaitFeedback");
-  const doneListRef = document.getElementById("done");
-  if (!toDoListRef.hasChildNodes()) toDoListRef.innerHTML += getEmptySectionPlaceholder("To do");
-  if (!inProgressListRef.hasChildNodes()) inProgressListRef.innerHTML += getEmptySectionPlaceholder("in progress");
-  if (!awaitFeedbackListRef.hasChildNodes()) awaitFeedbackListRef.innerHTML += getEmptySectionPlaceholder("in await feedback");
-  if (!doneListRef.hasChildNodes()) doneListRef.innerHTML += getEmptySectionPlaceholder("done");
+  addPlaceholderIfEmpty("toDo", "To do");
+  addPlaceholderIfEmpty("inProgress", "in progress");
+  addPlaceholderIfEmpty("awaitFeedback", "in await feedback");
+  addPlaceholderIfEmpty("done", "done");
+}
+
+/**
+ * Sets an palceholder when the list is empty.
+ *
+ * @param {string} listId
+ * @param {string} sectionName
+ * @returns {void}
+ */
+function addPlaceholderIfEmpty(listId, sectionName) {
+  const listRef = document.getElementById(listId);
+  if (listRef && !listRef.hasChildNodes()) listRef.innerHTML += getEmptySectionPlaceholder(sectionName);
 }
 
 /**
  * Returns the ID for the board lists according to the task status.
  *
- * @param {*} taskStatus
- * @returns {*}
+ * @param {string} taskStatus
+ * @returns {string}
  */
 function getTaskStatusId(taskStatus) {
   switch (taskStatus.toLowerCase()) {
@@ -116,14 +124,16 @@ function getTaskStatusId(taskStatus) {
       return "awaitFeedback";
     case "done":
       return "done";
+    default:
+      return "";
   }
 }
 
 /**
  * Returns the HTML of a task preview.
  *
- * @param {*} task
- * @returns {*}
+ * @param {Task} task
+ * @returns {string}
  */
 function getTaskPreview(task) {
   let taskHtml = "";
@@ -138,8 +148,8 @@ function getTaskPreview(task) {
 /**
  * Returns the styled category label of a task.
  *
- * @param {*} task
- * @returns {*}
+ * @param {Task} task
+ * @returns {string}
  */
 function getStyledTaskCategory(task) {
   switch (task.category) {
@@ -148,18 +158,17 @@ function getStyledTaskCategory(task) {
     case "userStory":
       return getTaskCategory("User Story", "blue");
     default:
-      return categoryHtml;
+      return "";
   }
 }
 
 /**
  * Returns the styled text of a task.
  *
- * @param {*} task
- * @returns {*}
+ * @param {Task} task
+ * @returns {string}
  */
 function getStyledTaskText(task) {
-  let textHtml = "";
   let title = getTaskTitle(task);
   let description = "";
   if (task.description ?? false) description = getTaskDescription(task);
@@ -169,8 +178,8 @@ function getStyledTaskText(task) {
 /**
  * Returns the styled subtask progress of a task. Returns an emptystring if there are no subtasks.
  *
- * @param {*} task
- * @returns {*}
+ * @param {Task} task
+ * @returns {string}
  */
 function getStyledSubtaskProgress(task) {
   let totalSubtasks = task.subtasks.length;
@@ -184,8 +193,8 @@ function getStyledSubtaskProgress(task) {
 /**
  * Returns the amount of completed subtasks of a task.
  *
- * @param {*} subtasks
- * @returns {*}
+ * @param {Subtask[]} subtasks
+ * @returns {number}
  */
 function getAmountOfCompletedSubtasks(subtasks) {
   let amountOfCompletedSubtasks = 0;
@@ -198,8 +207,8 @@ function getAmountOfCompletedSubtasks(subtasks) {
 /**
  * Returns the contact logos the task is assigned to. If there are more than 5 a placeholder for the exceeding icons is set.
  *
- * @param {*} task
- * @returns {*}
+ * @param {Task} task
+ * @returns {string}
  */
 function getAssigendContactLogos(task) {
   let listOfContactSymbols = "";
@@ -211,8 +220,8 @@ function getAssigendContactLogos(task) {
 /**
  * Returns the assigned contacts and priority as icons of a task.
  *
- * @param {*} task
- * @returns {*}
+ * @param {Task} task
+ * @returns {string}
  */
 function getStyledAdditionalTaskInformation(task) {
   const contactSymbols = getAssigendContactLogos(task);
@@ -223,8 +232,8 @@ function getStyledAdditionalTaskInformation(task) {
 /**
  * Returns an icon as placeholder for the overamount of contact that cannot be dispalyed.
  *
- * @param {*} task
- * @returns {*}
+ * @param {Task} task
+ * @returns {string}
  */
 function addExtraIconForHighAssignedCounter(task) {
   const overamount = task.assignedTo.length - 5;
@@ -235,13 +244,14 @@ function addExtraIconForHighAssignedCounter(task) {
 /**
  * Returns the contact symbols of a maximun of 5 contacts.
  *
- * @param {*} task
- * @returns {*}
+ * @param {Task} task
+ * @returns {string}
  */
 function getContactSymbolsSelection(task) {
   let listOfContactSymbols = "";
   for (const contactId of task.assignedTo.slice(0, 5)) {
     const contact = getElementWithId(contacts, contactId);
+    if (!contact) continue;
     const initials = getInitials(contact.name);
     listOfContactSymbols += getSmallTaskUserIcon(initials, contact.avatarColor, contact.name);
   }
@@ -251,8 +261,8 @@ function getContactSymbolsSelection(task) {
 /**
  * Returns the HTML of the task overview dialog.
  *
- * @param {*} task
- * @returns {*}
+ * @param {Task} task
+ * @returns {string}
  */
 function renderTaskOverviewDialog(task) {
   let dialogHtml = "";
@@ -267,8 +277,8 @@ function renderTaskOverviewDialog(task) {
 /**
  * Returns the task content for the overview dialog. If something doenst exist it will not be palced into the dialog.
  *
- * @param {*} task
- * @returns {*}
+ * @param {Task} task
+ * @returns {string}
  */
 function getTaskOverviewContent(task) {
   let taskContent = "";
@@ -276,7 +286,7 @@ function getTaskOverviewContent(task) {
   taskContent += getOverviewTaskTitle(task.title);
   if (task.description ?? false) taskContent += getOverviewTaskDescription(task.description);
   taskContent += getOverviewDueDate(task.dueDate);
-  taskContent += getOverviewPriority(task.priority, capitalizeWord(task.priority));
+  if (task.priority) taskContent += getOverviewPriority(task.priority, capitalizeWord(task.priority));
   if (task.assignedTo.length > 0) taskContent += getOverviewAssignedContactList(task);
   if (task.subtasks.length > 0) taskContent += getOverviewSubtaskList(task);
   return taskContent;
@@ -285,8 +295,8 @@ function getTaskOverviewContent(task) {
 /**
  * Returns the styled assigned to list for the task overview dialog.
  *
- * @param {*} task
- * @returns {*}
+ * @param {Task} task
+ * @returns {string}
  */
 function getOverviewAssignedContactList(task) {
   const assignedContacts = getAllAssingedContactsForTaskOverview(task);
@@ -296,13 +306,14 @@ function getOverviewAssignedContactList(task) {
 /**
  * Returns all assigned contacts with icon and name to the dialog.
  *
- * @param {*} task
- * @returns {*}
+ * @param {Task} task
+ * @returns {string}
  */
 function getAllAssingedContactsForTaskOverview(task) {
   let listOfAssignedContacts = "";
   for (const contactId of task.assignedTo) {
     const contact = getElementWithId(contacts, contactId);
+    if (!contact) continue;
     const initials = getInitials(contact.name);
     listOfAssignedContacts += getOverviewAssignedEntry(initials, contact);
   }
@@ -312,8 +323,8 @@ function getAllAssingedContactsForTaskOverview(task) {
 /**
  * Returns the styled list with all subtasks.
  *
- * @param {*} task
- * @returns {*}
+ * @param {Task} task
+ * @returns {string}
  */
 function getOverviewSubtaskList(task) {
   const subtaskList = getStyledOverviewSubtasks(task);
@@ -323,8 +334,8 @@ function getOverviewSubtaskList(task) {
 /**
  * Returns all subtasks with its status.
  *
- * @param {*} task
- * @returns {*}
+ * @param {Task} task
+ * @returns {string}
  */
 function getStyledOverviewSubtasks(task) {
   let styledSubtasks = "";
@@ -338,13 +349,13 @@ function getStyledOverviewSubtasks(task) {
 /**
  * Opens the task overview dialog.
  *
- * @param {*} taskId
- * @returns {*}
+ * @param {string} taskId
+ * @returns {void}
  */
 function openTaskOverview(taskId) {
   const task = getElementWithId(tasks, taskId);
   let dialogRef = document.getElementById("taskDialog");
-  if (!(dialogRef instanceof HTMLDialogElement)) return;
+  if (!(dialogRef instanceof HTMLDialogElement) || !task) return;
   dialogRef.innerHTML = renderTaskOverviewDialog(task);
   openDialog("taskDialog");
 }
@@ -353,12 +364,13 @@ function openTaskOverview(taskId) {
  * Returns an copy of the task with the inverted subtask status of the chosen subtask if the subtask exists.
  *
  *
- * @param {*} id
- * @param {*} subtaskIndex
- * @returns {*}
+ * @param {string} id
+ * @param {number} subtaskIndex
+ * @returns {Task|undefined}
  */
 function changeSubtaskStatus(id, subtaskIndex) {
   const task = structuredClone(getElementWithId(tasks, id));
+  if (!task) return;
   let subtaskStatus = task.subtasks[subtaskIndex]?.isDone;
   if (subtaskStatus === undefined) return;
   task.subtasks[subtaskIndex].isDone = subtaskStatus === true ? false : true;
@@ -368,24 +380,26 @@ function changeSubtaskStatus(id, subtaskIndex) {
 /**
  * Reverts the subtaskstatuschange in the HTML.
  *
- * @param {*} subtaskIndex
- * @returns {*}
+ * @param {number} subtaskIndex
+ * @returns {void}
  */
 function revetSubtaskStatuschangeOnUpdateError(subtaskIndex) {
   const subtaskInputs = document.querySelectorAll(".overview-subtask-checkbox");
   const subtaskStatus = subtaskInputs[subtaskIndex];
+  if (!(subtaskStatus instanceof HTMLInputElement)) return;
   subtaskStatus.checked = !subtaskStatus.checked;
 }
 
 /**
  * Updates the subtask status in the db and the local array. If it fails it resets the checkbox change and sohws an error toast.
  *
- * @param {*} id
- * @param {*} subtaskIndex
- * @returns {*}
+ * @param {string} id
+ * @param {number} subtaskIndex
+ * @returns {Promise<void>}
  */
 async function updateSubtaskStatus(id, subtaskIndex) {
   const changedTask = changeSubtaskStatus(id, subtaskIndex);
+  if(!changedTask) return;
   try {
     await updateTaskInDatabase("tasks", tasks, changedTask);
     renderTasksToBoard();
@@ -399,8 +413,8 @@ async function updateSubtaskStatus(id, subtaskIndex) {
  * Deletes the task from the board, the db and the local array.
  * When it fails it shows a toast and enables the button.
  *
- * @param {*} taskId
- * @returns {*}
+ * @param {string} taskId
+ * @returns {Promise<void>}
  */
 async function delteTaskFromBoard(taskId) {
   const task = getElementWithId(tasks, taskId);
@@ -434,13 +448,51 @@ function setButtonsDisabledStatus(disabledStatus, querySelector) {
 /**
  * Opens the Taskdialog with enter and space.
  *
- * @param {*} event
- * @param {*} taskId
- * @returns {*}
+ * @param {KeyboardEvent} event
+ * @param {string} taskId
+ * @returns {void}
  */
 function openTaskWithKeyboard(event, taskId) {
   if (event.key === "Enter" || event.key === " ") {
     event.preventDefault();
     openTaskOverview(taskId);
   }
+}
+
+/**
+ * Closes the dialog, when clicking on the backdrop.
+ *
+ * @param {MouseEvent} event
+ * @param {string} dialogId
+ * @returns {void}
+ */
+function closeDialogOnOutsideClick(event, dialogId) {
+  const dialogRef = document.getElementById(dialogId);
+  if (event.target === dialogRef) closeAnimatedDialog(dialogId);
+}
+
+/**
+ * Animates the closing progress of an HTML dialog.
+ *
+ * @param {string} dialogId
+ * @returns {void}
+ */
+function closeAnimatedDialog(dialogId) {
+  const dialogRef = document.getElementById(dialogId);
+  if (dialogRef instanceof HTMLDialogElement && dialogRef.open) {
+    dialogRef.classList.add("close");
+    dialogRef.addEventListener("animationend", () => closeDialog(dialogId), { once: true });
+  }
+}
+
+/**
+ * Closes the dialog animated on cancel event.
+ *
+ * @param {Event} event
+ * @param {string} dialogId
+ * @returns {void}
+ */
+function closeDialogAnimatedOnCancel(event, dialogId) {
+  event.preventDefault();
+  closeAnimatedDialog(dialogId);
 }
