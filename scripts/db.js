@@ -269,10 +269,11 @@ async function addTaskToDatabase(tablename, array, task) {
 /**
  * Adds a new entry to the database and to the local array.
  *
+ * @template {Object} T
  * @async
  * @param {string} tablename - The name of the target collection in the database, e.g. "contacts".
- * @param {Object[]} array - The local array the new entry is added to, e.g. `contacts`.
- * @param {{id?: string}} entry - The new entry without `id`.
+ * @param {(T & {id: string})[]} array - The local array the new entry is added to.
+ * @param {T} entry - The new entry without `id`.
  * @returns {Promise<void>} Resolves when the entry has been stored and added to the array.
  */
 async function addDataToDatabase(tablename, array, entry) {
