@@ -30,6 +30,8 @@ body:has(dialog:modal[open]) {
     align-items: stretch;
     gap: clamp(12px, 2vw, 24px);
 
+    position: relative;
+
     width: 100%;
 
     overflow-x: visible;
@@ -44,6 +46,7 @@ body:has(dialog:modal[open]) {
     width: 100%;
     max-width: none;
     min-width: 0;
+    min-height: 100%;
 
     margin-left: clamp(8px, 2vw, 34px);
     padding-inline: 16px;
@@ -59,13 +62,18 @@ body:has(dialog:modal[open]) {
     margin-left: clamp(16px, 4vw, 64px);
 }
 
+.board-column .task-list {
+    flex: 1;
+    min-height: 60vh;
+}
+
 .task-list {
     display: flex;
     flex-direction: column;
     gap: 16px;
 
     align-items: stretch;
-    padding: 16px 0;
+    padding: 16px;
 }
 
 /* Taskcard */
@@ -473,24 +481,45 @@ body:has(dialog:modal[open]) {
     -webkit-touch-callout: none;
 }
 
-[data-task-id].dragging {
+.drag-ghost {
+    position: fixed;
+
     opacity: 0.9;
     box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
 
     cursor: grabbing;
-    position: relative;
     pointer-events: none;
 
     transition: none;
 
-    z-index: 40;
+    z-index: 100;
+}
+
+.drag-source {
+    visibility: hidden;
 }
 
 .board-column.drop-target {
     outline: 2px dashed var(--color-accent);
-    outline-offset: -8px;
+    outline-offset: -2px;
 
     background-color: rgba(41, 171, 226, 0.06);
+}
+
+.board-column.drop-target::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    pointer-events: none;
+
+    z-index: 0;
+}
+
+.board-column .task-list>* {
+    position: relative;
+    z-index: 1;
 }
 
 /* Desktop */
