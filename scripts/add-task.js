@@ -3,13 +3,17 @@ const dropdowns = document.querySelectorAll(".dropdown");
 let selectedCategory = "";
 let allSubtasks = [];
 
+/**
+ * Loads the data and fills the contact dropdown when the page opens.
+ * @returns {Promise<void>}
+ */
 async function initAddTask() {
   await init();
   populateContactDropdown();
 }
 
 /**
- * When an onclick has this function, it opens or closes a dropwdown list.
+ * When an onclick has this function, it opens or closes a dropdown list.
  * It adds the "d-none" class if the dropdown list is visible and removes it if it is hidden.
  *
  * @param {string} id - The id of the dropdown list to open or close.
@@ -284,11 +288,12 @@ function removeSubtask(index) {
   allSubtasks.splice(index, 1);
   renderSubtasks();
 }
+
 /**
  * Turns the subtask into an input field so it can be edited.
  * @param {number} index - The index of the subtask
  */
-  function editSubtask(index) {
+function editSubtask(index) {
   const items = document.querySelectorAll(".subtask-list li");
   const subtask = allSubtasks[index];
   items[index].innerHTML = getTemplateEditSubtask(index, subtask);
