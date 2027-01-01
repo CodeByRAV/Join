@@ -82,6 +82,7 @@ function createActiveDrag(event, card) {
     startY: event.clientY,
     isDragging: false,
     pressTimer: undefined,
+    ghost: null,
   };
 }
 
@@ -115,6 +116,7 @@ function beginTaskDrag() {
     autoScrollFrameId = requestAnimationFrame(runAutoScrollLoop);
   }
 }
+
 /**
  * Prevents the page from scrolling while a card is dragged.
  * @param {TouchEvent} event - Touch move event.
@@ -125,22 +127,46 @@ function blockScrollDuringDrag(event) {
 }
 
 /**
+ * Decides whether a pointer move starts a drag, cancels a touch press or is ignored.
+ * @param {ActiveDrag} drag - The current drag state.
+ * @param {PointerEvent} event - Pointer move event.
+ * @returns {boolean} True when the move should be processed further.
+ */
+function shouldProcessPointerMove(drag, event) {
+  if (drag.isDragging) return true;
+  const distanceX = event.clientX - drag.startX;
+  const distanceY = event.clientY - drag.startY;
+  if (Math.hypot(distanceX, distanceY) < DRAG_START_DISTANCE_PX) return false;
+  if (drag.pointerType === "touch") {
+    resetDragState();
+    return false;
+  }
+  beginTaskDrag();
+  return true;
+}
+
+/**
+ * Moves the ghost copy of the dragged card with the pointer.
+ * @param {ActiveDrag} drag - The current drag state.
+ * @param {PointerEvent} event - Pointer move event.
+ * @returns {void}
+ */
+function moveDragGhost(drag, event) {
+  if (!drag.ghost) return;
+  const distanceX = event.clientX - drag.startX;
+  const distanceY = event.clientY - drag.startY;
+  drag.ghost.style.transform = `translate(${distanceX}px, ${distanceY}px) rotate(3deg)`;
+}
+
+/**
  * Moves the dragged card with the pointer and highlights the column below it.
  * @param {PointerEvent} event - Pointer move event.
  * @returns {void}
  */
 function moveTaskDrag(event) {
   const drag = activeDrag;
-  if (!drag) return;
-  const distanceX = event.clientX - drag.startX;
-  const distanceY = event.clientY - drag.startY;
-  if (!drag.isDragging && Math.hypot(distanceX, distanceY) < DRAG_START_DISTANCE_PX) return;
-  if (!drag.isDragging && drag.pointerType === "touch") {
-    resetDragState();
-    return;
-  }
-  if (!drag.isDragging) beginTaskDrag();
-  drag.ghost.style.transform = `translate(${distanceX}px, ${distanceY}px) rotate(3deg)`;
+  if (!drag || !shouldProcessPointerMove(drag, event)) return;
+  moveDragGhost(drag, event);
   highlightDropTarget(event.clientX, event.clientY);
   lastPointerY = event.clientY;
 }
@@ -164,20 +190,27 @@ async function endTaskDrag(event) {
 }
 
 /**
- * Moves the task to the new status: shows the change at once and reverts it if saving fails.
- * @async
+ * Returns the task if its status has to change to the target status.
  * @param {string} taskId - Id of the dragged task.
  * @param {string|null} targetStatus - Status of the column the task was dropped on.
+ * @returns {Task|undefined}
+ */
+function getTaskToMove(taskId, targetStatus) {
+  const task = getElementWithId(tasks, taskId);
+  if (!task || !targetStatus || task.status === targetStatus) return undefined;
+  return task;
+}
+
+/**
+ * Saves a status change. Shows it at once and reverts it if saving fails.
+ * @async
+ * @param {Task} task - The task to update.
+ * @param {string} newStatus - The new status.
  * @returns {Promise<void>}
  */
-async function moveTaskToStatus(taskId, targetStatus) {
-  const task = getElementWithId(tasks, taskId);
-  if (!task || !targetStatus || task.status === targetStatus) {
-    renderTasksToBoard();
-    return;
-  }
+async function saveTaskStatus(task, newStatus) {
   const previousStatus = task.status;
-  task.status = targetStatus;
+  task.status = newStatus;
   renderTasksToBoard();
   try {
     await updateTaskInDatabase("tasks", tasks, task);
@@ -186,6 +219,22 @@ async function moveTaskToStatus(taskId, targetStatus) {
     renderTasksToBoard();
     showToast("Something went wrong. Please try again later.");
   }
+}
+
+/**
+ * Moves the task to the new status when the target differs from the current one.
+ * @async
+ * @param {string} taskId - Id of the dragged task.
+ * @param {string|null} targetStatus - Status of the column the task was dropped on.
+ * @returns {Promise<void>}
+ */
+async function moveTaskToStatus(taskId, targetStatus) {
+  const task = getTaskToMove(taskId, targetStatus);
+  if (!task || !targetStatus) {
+    renderTasksToBoard();
+    return;
+  }
+  await saveTaskStatus(task, targetStatus);
 }
 
 /**
@@ -242,6 +291,7 @@ function resetDragState() {
   window.clearTimeout(drag.pressTimer);
   removeDragGhost(drag);
 }
+
 /**
  * Swallows the click that follows a completed drag, so the task overview does not open.
  * @param {MouseEvent} event - Click event in the capture phase.
@@ -261,7 +311,7 @@ function suppressClickAfterDrag(event) {
  */
 function createDragGhost(card) {
   const rect = card.getBoundingClientRect();
-  const ghost = card.cloneNode(true);
+  const ghost = /** @type {HTMLElement} */ (card.cloneNode(true));
   ghost.classList.add("drag-ghost");
   ghost.style.left = `${rect.left}px`;
   ghost.style.top = `${rect.top}px`;

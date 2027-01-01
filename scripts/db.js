@@ -20,6 +20,7 @@ let contacts = [];
  * @typedef {Object} Task
  * @property {string} id - Firebase ID of the entry.
  * @property {string} title - Title of the task.
+ * @property {string} status - Board status of the task, e.g. "todo" or "inProgress".
  * @property {string|null} description - Description, null when unset.
  * @property {Object[]} subtasks - Subtasks, empty array when unset.
  * @property {string[]} assignedTo - Assigned contact IDs, empty array when unset.
