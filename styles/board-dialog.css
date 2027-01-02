@@ -1,0 +1,214 @@
+body:has(dialog:modal[open]) {
+    overflow: hidden;
+}
+
+.task-dialog {
+    width: 100%;
+    max-width: min(90vw, 520px);
+    height: 90dvh;
+
+    margin: auto;
+    border: unset;
+    border-radius: 30px;
+
+    padding: 32px 8px 16px 24px;
+
+    overflow-y: hidden;
+}
+
+.task-dialog:open {
+    animation: slide-in 250ms ease-in-out 1;
+}
+
+.task-dialog.close {
+    animation: slide-out 250ms ease-in-out 1 backwards;
+}
+
+.dialog-content-wrapper {
+    display: flex;
+    flex-direction: column;
+
+    position: relative;
+
+    width: 100%;
+    height: calc(100% - 40px);
+
+    padding: 0px;
+
+    scrollbar-gutter: stable;
+    overflow-y: scroll;
+}
+
+.close-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    position: absolute;
+    top: 32px;
+    right: 24px;
+    z-index: 1;
+
+    width: 32px;
+    height: 32px;
+
+    border: unset;
+    border-radius: 50%;
+
+    background-color: unset;
+}
+
+.close-btn path {
+    color: var(--color-primary);
+}
+
+.close-btn:hover {
+    background-color: var(--color-tertiary);
+}
+
+.close-btn:hover path {
+    color: var(--color-bg-white);
+}
+
+.task-overview {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    font-size: var(--fs-md);
+}
+
+.overview-title {
+    font-size: var(--fs-3xl);
+    font-weight: 700;
+
+    overflow-wrap: break-word;
+    hyphens: auto;
+}
+
+.overview-description {
+    font-size: var(--fs-md);
+
+    overflow-wrap: break-word;
+    hyphens: auto;
+}
+
+.property-wrapper-horizontal {
+    display: flex;
+    gap: 24px;
+}
+
+.property-heading {
+    color: var(--color-primary);
+    width: 100px;
+}
+
+.overview-status-wrapper {
+    display: flex;
+    justify-content: center;
+}
+
+.overview-status-wrapper img {
+    width: 18px;
+
+    margin-left: 10px;
+}
+
+.medium-initials-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+
+    width: 42px;
+    height: 42px;
+
+    border-radius: 50%;
+    color: var(--color-text-white);
+}
+
+.overview-assigned-contact {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.overview-contact-name {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    padding-right: 32px;
+}
+
+.overview-assigned-contact-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    padding: 24px 16px;
+}
+
+.overview-subtasks-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    padding: 16px 16px;
+}
+
+.overview-subtask {
+    display: flex;
+    gap: 8px;
+
+    padding: 6px 16px;
+    border-radius: var(--border-radius-sm);
+
+    transition: all var(--transition-fast);
+}
+
+.overview-subtask:hover {
+    background-color: var(--color-bg-hover-light);
+
+    transition: all var(--transition-fast);
+}
+.task-options {
+    display: flex;
+    justify-content: space-between;
+    justify-self: flex-end;
+
+    width: 160px;
+
+    margin-right: 16px;
+}
+
+.task-options-btn {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 8px;
+
+    height: 24px;
+
+    border-radius: 8px;
+
+    background: transparent;
+    text-align: left;
+
+    font-size: var(--fs-sm);
+    color: var(--color-primary);
+
+    transition: background-color var(--transition-fast);
+}
+
+.task-options li:first-child {
+    border-right: 1px solid var(--color-contact-separator);
+    padding-right: 14px;
+}
+
+.task-options-btn:hover {
+    -webkit-text-stroke: 0.5px currentColor;
+    color: var(--color-tertiary);
+
+    transition: all var(--transition-fast);
+}
