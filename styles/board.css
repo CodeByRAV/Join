@@ -9,9 +9,7 @@ body:has(dialog:modal[open]) {
 
 .board-styling-container {
     width: 100%;
-    height: calc(var(--min-viewport-height) - 160px);
-    overflow-y: auto;
-    overflow-x: clip;
+    min-height: var(--min-viewport-height);
 }
 
 /* Board header*/
@@ -630,7 +628,7 @@ body:has(dialog:modal[open]) {
     z-index: 0;
 }
 
-.board-column .task-list > * {
+.board-column .task-list>* {
     position: relative;
     z-index: 1;
 }
@@ -708,6 +706,7 @@ body:has(dialog:modal[open]) {
         flex: 1;
         min-height: 60vh;
     }
+
     .task-list {
         padding-top: 8px;
         padding-bottom: 0;
