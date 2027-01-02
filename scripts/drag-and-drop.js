@@ -338,9 +338,9 @@ function removeDragGhost(drag) {
  */
 function autoScrollNearEdges(pointerY) {
   if (pointerY > window.innerHeight - AUTO_SCROLL_EDGE_PX) {
-    window.scrollBy(0, AUTO_SCROLL_STEP_PX);
+    scrollPageInstantly(AUTO_SCROLL_STEP_PX);
   } else if (pointerY < AUTO_SCROLL_EDGE_PX) {
-    window.scrollBy(0, -AUTO_SCROLL_STEP_PX);
+    scrollPageInstantly(-AUTO_SCROLL_STEP_PX);
   }
 }
 
@@ -355,4 +355,13 @@ function runAutoScrollLoop() {
   }
   autoScrollNearEdges(lastPointerY);
   autoScrollFrameId = requestAnimationFrame(runAutoScrollLoop);
+}
+
+/**
+ * Scrolls the page by the given distance immediately, without smooth animation.
+ * @param {number} distanceY - Vertical distance in pixels, negative scrolls up.
+ * @returns {void}
+ */
+function scrollPageInstantly(distanceY) {
+  window.scrollBy({ top: distanceY, behavior: "instant" });
 }
