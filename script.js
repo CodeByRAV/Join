@@ -49,32 +49,27 @@ async function loadCurrentUser() {
 }
 
 /**
- * Renders stored user initials inside the header user button.
+ * Renders the initials of the logged-in user inside the header user button.
  * @returns {void}
  */
 function renderUserInitials() {
-  const userBtn = document.getElementById("user-btn");
-  const initials = localStorage.getItem("userInitials");
-  if (userBtn && initials) {
-    userBtn.textContent = initials;
-  }
+  const userButton = document.getElementById("user-btn");
+  if (!userButton || !currentUser) return;
+  userButton.textContent = getInitials(currentUser.name);
 }
 
 /**
- * Returns initials of a full name. Use first letter of first name and last name.
- * Single names return one letter.
- *
- * @param {string} name
+ * Returns the initials of a full name: first letter of the first and the last name part.
+ * A single name returns one letter.
+ * @param {string} fullName - Name such as "Anton Mayer".
  * @returns {string}
  */
-function getInitials(name) {
-  let splittedName = name.split(" ");
-  let initials = "";
-  initials += splittedName[0].toUpperCase().slice(0, 1);
-  if (splittedName.length > 1) {
-    initials += splittedName[splittedName.length - 1].toUpperCase().slice(0, 1);
-  }
-  return initials;
+function getInitials(fullName) {
+  const nameParts = fullName.trim().split(/\s+/);
+  const firstInitial = nameParts[0].charAt(0).toUpperCase();
+  if (nameParts.length === 1) return firstInitial;
+  const lastInitial = nameParts[nameParts.length - 1].charAt(0).toUpperCase();
+  return firstInitial + lastInitial;
 }
 
 /**
