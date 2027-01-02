@@ -4,9 +4,10 @@
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-        <link rel="shortcut icon" href="../assets/icons/main-logo.svg" type="image/x-icon" />
+        <link rel="shortcut icon" href="../assets/icons/favicon.svg" type="image/x-icon" />
 
         <script src="../scripts/task-templates.js"></script>
+        <script src="../scripts/drag-and-drop.js"></script>
         <script src="../scripts/board.js"></script>
         <script src="../scripts/include.js"></script>
         <script src="../scripts/db.js"></script>
@@ -21,40 +22,85 @@
         <title>Join - Board</title>
     </head>
 
-    <body style="background-color: var(--color-bg-main)" onload="initBoard()">
+    <body onload="initBoard()">
         <div data-include="../html/components/sidebar.html"></div>
 
         <div class="content-wrapper">
             <div data-include="../html/components/header.html"></div>
 
             <main class="main-content">
-                <label class="input-wrapper">
-                    <input type="text" class="input-field" id="searchbar" placeholder="Find Task" oninput="renderTasksToBoard()" aria-label="Find task" />
-                    <img src="../assets/icons/search.svg" alt="" />
-                    <div class="search-decorative-line"></div>
-                </label>
-                <div class="task-list" id="taskList">
-                    <section>
-                        <h2>ToDo</h2>
-                        <div class="task-list" id="toDo">
+                <div class="board-styling-container">
+                    <div class="board-header">
+                        <div class="mobile-board-header">
+                            <h1>Board</h1>
+                            <button class="primary-add-button-mobile">
+                                <svg width="20" height="20" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M8.5 1V16" stroke-width="2" stroke-linecap="round" stroke="currentColor" />
+                                    <path d="M16 8.6416L1 8.6416" stroke-width="2" stroke-linecap="round" stroke="currentColor" />
+                                </svg>
+                            </button>
                         </div>
-                    </section>
-                    <section>
-                        <h2>In Progress</h2>
-                        <div class="task-list" id="inProgress"></div>
-                    </section>
-                    <section>
-                        <h2>Await Feedback</h2>
-                        <div class="task-list" id="awaitFeedback"></div>
-                    </section>
-                    <section>
-                        <h2>Done</h2>
-                        <div class="task-list" id="done"></div>
-                    </section>
+                        <div class="desktop-header-stlying">
+                            <label class="input-wrapper">
+                                <input
+                                    type="text"
+                                    class="input-field"
+                                    id="searchbar"
+                                    placeholder="Find Task"
+                                    oninput="renderTasksToBoard()"
+                                    aria-label="Find task"
+                                />
+                                <img src="../assets/icons/search.svg" alt="" />
+                                <div class="search-decorative-line"></div>
+                            </label>
+                            <button class="primary-add-button-desktop">
+                                <span>Add task</span>
+                                <svg width="20" height="20" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M8.5 1V16" stroke-width="2" stroke-linecap="round" stroke="currentColor" />
+                                    <path d="M16 8.6416L1 8.6416" stroke-width="2" stroke-linecap="round" stroke="currentColor" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="board" id="taskList">
+                        <section class="board-column" data-status="todo">
+                            <div class="column-header">
+                                <h2>ToDo</h2>
+                                <button class="secondary-add-task-button">
+                                    <img src="../assets/icons/plus.svg" alt="" />
+                                </button>
+                            </div>
+                            <div class="task-list" id="toDo"></div>
+                        </section>
+                        <section class="board-column" data-status="inProgress">
+                            <div class="column-header">
+                                <h2>In Progress</h2>
+                                <button class="secondary-add-task-button">
+                                    <img src="../assets/icons/plus.svg" alt="" />
+                                </button>
+                            </div>
+                            <div class="task-list" id="inProgress"></div>
+                        </section>
+                        <section class="board-column" data-status="awaitFeedback">
+                            <div class="column-header">
+                                <h2>Await Feedback</h2>
+                                <button class="secondary-add-task-button">
+                                    <img src="../assets/icons/plus.svg" alt="" />
+                                </button>
+                            </div>
+                            <div class="task-list" id="awaitFeedback"></div>
+                        </section>
+                        <section class="board-column" data-status="done">
+                            <div class="column-header">
+                                <h2>Done</h2>
+                            </div>
+                            <div class="task-list" id="done"></div>
+                        </section>
+                    </div>
                 </div>
                 <dialog class="task-dialog" id="taskDialog" aria-labelledby="taskDialogTitle"></dialog>
             </main>
-            <div class="toast" id="toast" role="status"></div>
         </div>
+        <div class="toast" id="toast" role="status"></div>
     </body>
 </html>

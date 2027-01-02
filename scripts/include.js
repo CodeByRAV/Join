@@ -50,11 +50,11 @@ function extractBodyHtml(componentDocumentHtml) {
 }
 
 /**
- * Highlights navigation links matching the current page filename.
+ * Highlights navigation links matching the current page path.
  * @returns {void}
  */
 function setActiveNavLink() {
-  const currentPage = window.location.pathname.split("/").pop() || "index.html";
+  const currentPage = window.location.pathname;
   const navLinks = document.querySelectorAll(".nav-item, .sidebar-legal a, .dropdown-item");
   navLinks.forEach((link) => {
     if (link instanceof HTMLAnchorElement) toggleActiveClass(link, currentPage);
@@ -64,7 +64,7 @@ function setActiveNavLink() {
 /**
  * Adds the active class when a link href matches the current page.
  * @param {HTMLAnchorElement} link - Navigation link element.
- * @param {string} currentPage - Current page filename.
+ * @param {string} currentPage - Current page path.
  * @returns {void}
  */
 function toggleActiveClass(link, currentPage) {

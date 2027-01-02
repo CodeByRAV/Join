@@ -5,9 +5,9 @@
  */
 async function initBoard() {
   await init();
-  await loadBoardDataFromDatabase();
   renderTasksToBoard();
   bindBoradPageEventListeners();
+  bindBoardDragEvents();
 }
 
 /**
@@ -212,7 +212,7 @@ function getAmountOfCompletedSubtasks(subtasks) {
 function getAssigendContactLogos(task) {
   let listOfContactSymbols = "";
   listOfContactSymbols = getContactSymbolsSelection(task);
-  if (task.assignedTo.length > 5) listOfContactSymbols += addExtraIconForHighAssignedCounter(task);
+  if (task.assignedTo.length > 3) listOfContactSymbols += addExtraIconForHighAssignedCounter(task);
   return listOfContactSymbols;
 }
 
@@ -235,7 +235,7 @@ function getStyledAdditionalTaskInformation(task) {
  * @returns {string}
  */
 function addExtraIconForHighAssignedCounter(task) {
-  const overamount = task.assignedTo.length - 5;
+  const overamount = task.assignedTo.length - 3;
   const icontext = overamount > 9 ? "9+" : `+${overamount}`;
   return getSmallTaskUserIcon(icontext, "grey", `${overamount} more contacts`);
 }
@@ -248,7 +248,7 @@ function addExtraIconForHighAssignedCounter(task) {
  */
 function getContactSymbolsSelection(task) {
   let listOfContactSymbols = "";
-  for (const contactId of task.assignedTo.slice(0, 5)) {
+  for (const contactId of task.assignedTo.slice(0, 3)) {
     const contact = getElementWithId(contacts, contactId);
     if (!contact) continue;
     const initials = getInitials(contact.name);

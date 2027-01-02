@@ -49,32 +49,27 @@ async function loadCurrentUser() {
 }
 
 /**
- * Renders stored user initials inside the header user button.
+ * Renders the initials of the logged-in user inside the header user button.
  * @returns {void}
  */
 function renderUserInitials() {
-  const userBtn = document.getElementById("user-btn");
-  const initials = localStorage.getItem("userInitials");
-  if (userBtn && initials) {
-    userBtn.textContent = initials;
-  }
+  const userButton = document.getElementById("user-btn");
+  if (!userButton || !currentUser) return;
+  userButton.textContent = getInitials(currentUser.name);
 }
 
 /**
- * Returns initials of a full name. Use first letter of first name and last name.
- * Single names return one letter.
- *
- * @param {string} name
+ * Returns the initials of a full name: first letter of the first and the last name part.
+ * A single name returns one letter.
+ * @param {string} fullName - Name such as "Anton Mayer".
  * @returns {string}
  */
-function getInitials(name) {
-  let splittedName = name.split(" ");
-  let initials = "";
-  initials += splittedName[0].toUpperCase().slice(0, 1);
-  if (splittedName.length > 1) {
-    initials += splittedName[splittedName.length - 1].toUpperCase().slice(0, 1);
-  }
-  return initials;
+function getInitials(fullName) {
+  const nameParts = fullName.trim().split(/\s+/);
+  const firstInitial = nameParts[0].charAt(0).toUpperCase();
+  if (nameParts.length === 1) return firstInitial;
+  const lastInitial = nameParts[nameParts.length - 1].charAt(0).toUpperCase();
+  return firstInitial + lastInitial;
 }
 
 /**
@@ -90,32 +85,6 @@ function initHeaderEvents() {
 }
 
 /**
- * Toggles visibility of the user dropdown menu.
- * @param {MouseEvent} event - Click event from the user button.
- * @returns {void}
- */
-function toggleUserMenu(event) {
-  event.stopPropagation();
-  const menu = document.getElementById("user-dropdown");
-  if (menu) {
-    menu.classList.toggle("display-none");
-  }
-}
-
-/**
- * Closes the user dropdown menu when clicking outside its wrapper.
- * @param {MouseEvent} event - Document click event.
- * @returns {void}
- */
-function closeMenuOnOutsideClick(event) {
-  const menu = document.getElementById("user-dropdown");
-  const wrapper = document.querySelector(".user-menu-wrapper");
-  if (menu && wrapper && event.target instanceof Node && !wrapper.contains(event.target)) {
-    menu.classList.add("display-none");
-  }
-}
-
-/**
  * Clears session state from localStorage and redirects to the login page.
  * @returns {void}
  */
@@ -123,7 +92,31 @@ function handleLogout() {
   localStorage.removeItem("userId");
   localStorage.removeItem("isGuest");
   currentUser = undefined;
-  window.location.href = "/index.html";
+  window.location.href = "../index.html";
+}
+
+/**
+ * Marks the navigation link whose href matches the current page as active.
+ * @returns {void}
+ */
+function setActiveNavLink() {
+  const currentPage = window.location.pathname.split("/").pop() || "index.html";
+  const navLinks = document.querySelectorAll(".nav-item, .dropdown-item");
+  navLinks.forEach((link) => {
+    if (link instanceof HTMLAnchorElement) toggleActiveClass(link, currentPage);
+  });
+}
+
+/**
+ * Adds the active class when a link href matches the current page.
+ * @param {HTMLAnchorElement} link - Navigation link element.
+ * @param {string} currentPage - Current page filename.
+ * @returns {void}
+ */
+function toggleActiveClass(link, currentPage) {
+  if (link.getAttribute("href") === currentPage) {
+    link.classList.add("active");
+  }
 }
 
 /**
@@ -149,45 +142,6 @@ function getElementWithId(array, id) {
       return element;
     }
   }
-}
-
-/**
- * Adds logged in user to contacts, if someone is logged in.
- *
- * @returns {void}
- */
-function addLoggedInUserToContacts() {
-  if (currentUser) {
-    let loggedInUser = getElementWithId(users, currentUser.id);
-    if (loggedInUser) {
-      contacts.push({ ...loggedInUser, avatarColor: "teal" });
-    }
-  }
-}
-
-/**
- * Opens HTML dialog with given id.
- *
- * @param {string} elementId - Id of HTML element.
- * @returns {void}
- */
-function openDialog(elementId) {
-  let dialogRef = document.getElementById(elementId);
-  if (!(dialogRef instanceof HTMLDialogElement)) return;
-  dialogRef.showModal();
-}
-
-/**
- * Closes HTML dialog with given id. Remove class for clsoing animation.
- *
- * @param {string} elementId - Id of HTML element
- * @returns {void}
- */
-function closeDialog(elementId) {
-  let dialogRef = document.getElementById(elementId);
-  if (!(dialogRef instanceof HTMLDialogElement)) return;
-  dialogRef.close();
-  dialogRef.classList.remove("close");
 }
 
 /**
@@ -298,6 +252,114 @@ function applyFieldResult(wrapperId, isValid, errorMessage) {
 }
 
 /**
+ * Finds an element by its id in an array. Returns the element or undefined if nothing is found.
+ *
+ * @template {{id: string}} T
+ * @param {T[]} array - array to search through.
+ * @param {string} id - Id of element to find.
+ * @returns {T|undefined} Found element or undefined.
+ */
+function getElementWithId(array, id) {
+  for (const element of array) {
+    if (element.id === id) {
+      return element;
+    }
+  }
+}
+
+/**
+ * Adds logged in user to contacts, if someone is logged in.
+ *
+ * @returns {void}
+ */
+function addLoggedInUserToContacts() {
+  if (currentUser) {
+    let loggedInUser = getElementWithId(users, currentUser.id);
+    if (loggedInUser) {
+      contacts.push({ ...loggedInUser, avatarColor: "teal" });
+    }
+  }
+}
+
+/**
+ * Returns the word with the capitalized first letter.
+ *
+ * @param {string} word
+ * @returns
+ */
+function capitalizeWord(word) {
+  let firstLetter = word.slice(0, 1).toUpperCase();
+  word = firstLetter + word.slice(1);
+  return word;
+}
+
+/**
+ * Opens HTML dialog with given id.
+ *
+ * @param {string} elementId - Id of HTML element.
+ * @returns {void}
+ */
+function openDialog(elementId) {
+  let dialogRef = document.getElementById(elementId);
+  if (!(dialogRef instanceof HTMLDialogElement)) return;
+  dialogRef.showModal();
+}
+
+/**
+ * Closes HTML dialog with given id. Remove class for clsoing animation.
+ *
+ * @param {string} elementId - Id of HTML element
+ * @returns {void}
+ */
+function closeDialog(elementId) {
+  let dialogRef = document.getElementById(elementId);
+  if (!(dialogRef instanceof HTMLDialogElement)) return;
+  dialogRef.close();
+  dialogRef.classList.remove("close");
+}
+
+/**
+ * Closes the dialog, when clicking on the backdrop.
+ *
+ * @param {MouseEvent} event
+ * @param {string} dialogId
+ * @returns {void}
+ */
+function closeDialogOnOutsideClick(event, dialogId) {
+  const dialogRef = document.getElementById(dialogId);
+  if (event.target === dialogRef) {
+    closeAnimatedDialog(dialogId);
+  }
+}
+
+/**
+ * Animates the closing progress of an HTML dialog.
+ *
+ * @param {string} dialogId
+ * @returns {void}
+ */
+function closeAnimatedDialog(dialogId) {
+  const dialogRef = document.getElementById(dialogId);
+  // resetInputFormErrorMessages();
+  if (dialogRef instanceof HTMLDialogElement && dialogRef.open) {
+    dialogRef.classList.add("close");
+    dialogRef.addEventListener("animationend", () => closeDialog(dialogId), { once: true });
+  }
+}
+
+/**
+ * Closes the dialog animated on cancel event.
+ *
+ * @param {Event} event
+ * @param {string} dialogId
+ * @returns {void}
+ */
+function closeDialogAnimatedOnCancel(event, dialogId) {
+  event.preventDefault();
+  closeAnimatedDialog(dialogId);
+}
+
+/**
  * Shows a toast message for a short time and hides it again automatically.
  * @param {string} message - Text shown in the toast element.
  * @returns {void}
@@ -318,15 +380,4 @@ function stopToast() {
   const toast = document.getElementById("toast");
   if (!toast) return;
   toast.classList.remove("show");
-}
-
-/**
- * Returns the word with the capitalized first letter.
- *
- * @param {string} word
- * @returns {string}
- */
-function capitalizeWord(word) {
-  const firstLetter = word.slice(0, 1).toUpperCase();
-  return firstLetter + word.slice(1);
 }
