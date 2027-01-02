@@ -30,6 +30,68 @@ body:has(dialog:modal[open]) {
     font-weight: 700;
 }
 
+.mobile-board-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.primary-add-button-mobile {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 40px;
+    height: 40px;
+    border-radius: var(--border-radius-md);
+
+    background-color: var(--color-primary);
+    color: var(--color-bg-white);
+
+    transition: all var(--transition-fast);
+}
+
+.primary-add-button:hover {
+    background-color: var(--color-tertiary);
+
+    transition: all var(--transition-fast);
+}
+
+.primary-add-button:active {
+    background-color: var(--color-secondary);
+
+    transition: all var(--transition-fast);
+}
+
+.primary-add-button-desktop {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+
+    width: 160px;
+    height: 50px;
+
+    border-radius: var(--border-radius-md);
+
+    color: var(--color-text-white);
+    background-color: var(--color-primary);
+
+    font-size: var(--fs-md);
+
+    transition: all var(--transition-fast);
+}
+
+.primary-add-button-desktop:hover {
+    background-color: var(--color-accent);
+    transition: all var(--transition-fast);
+}
+
+.primary-add-button-desktop:active {
+    background-color: var(--color-secondary);
+    transition: all var(--transition-fast);
+}
+
 /* Board container*/
 .board {
     display: flex;
@@ -59,32 +121,55 @@ body:has(dialog:modal[open]) {
     padding-inline: 16px;
 }
 
-.board-column h2 {
-    font-size: var(--fs-md);
-    font-weight: bold;
-    margin-bottom: 8px;
+.column-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    height: 32px;
 }
 
-.board-column:first-child {
-    margin-left: clamp(16px, 4vw, 64px);
+.secondary-add-task-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 30px;
+    height: 30px;
+
+    border-radius: var(--border-radius-md);
+    border: 2px solid var(--color-primary);
+}
+
+.secondary-add-task-button img {
+    width: 16px;
+    height: 16px;
+}
+
+.secondary-add-task-button:hover {
+    color: var(--color-tertiary);
+    border-color: var(--color-tertiary);
+}
+
+.board-column h2 {
+    font-size: var(--fs-lg);
+    font-weight: bold;
 }
 
 .board-column:last-child {
     margin-right: 16px;
 }
 
-.board-column .task-list {
-    flex: 1;
-    min-height: 60vh;
-}
-
 .task-list {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     gap: 16px;
 
     align-items: stretch;
     padding: 16px 0px;
+
+    overflow-x: scroll;
+    scrollbar-width: none;
 }
 
 /* Taskcard */
@@ -528,7 +613,7 @@ body:has(dialog:modal[open]) {
     z-index: 0;
 }
 
-.board-column .task-list>* {
+.board-column .task-list > * {
     position: relative;
     z-index: 1;
 }
@@ -546,6 +631,10 @@ body:has(dialog:modal[open]) {
     .board-header h1 {
         font-size: var(--fs-3xl);
         font-weight: bold;
+    }
+
+    .primary-add-button-mobile {
+        display: none;
     }
 
     .input-wrapper {
@@ -569,6 +658,14 @@ body:has(dialog:modal[open]) {
         margin-bottom: 0;
     }
 
+    .board-column:first-child {
+        margin-left: clamp(16px, 4vw, 64px);
+    }
+
+    .board-column .task-list {
+        flex: 1;
+        min-height: 60vh;
+    }
     .task-list {
         padding-top: 8px;
         padding-bottom: 0;
