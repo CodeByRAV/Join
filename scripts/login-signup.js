@@ -224,6 +224,7 @@ function findUserByCredentials(emailAddress, password) {
 function startUserSession(user) {
   localStorage.removeItem("isGuest");
   localStorage.setItem("userId", user.id);
+  localStorage.setItem("showGreeting", "true");
   window.location.href = "html/summary.html";
 }
 
@@ -234,6 +235,7 @@ function startUserSession(user) {
 function startGuestSession() {
   localStorage.removeItem("userId");
   localStorage.setItem("isGuest", "true");
+  localStorage.setItem("showGreeting", "true");
   window.location.href = "html/summary.html";
 }
 
