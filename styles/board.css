@@ -22,6 +22,8 @@ body:has(dialog:modal[open]) {
     align-items: stretch;
     gap: 24px;
 
+    max-width: 1080px;
+
     margin: 32px 16px;
 }
 
@@ -51,20 +53,25 @@ body:has(dialog:modal[open]) {
     transition: all var(--transition-fast);
 }
 
-.primary-add-button:hover {
+.primary-add-button-mobile:hover {
     background-color: var(--color-tertiary);
 
     transition: all var(--transition-fast);
 }
 
-.primary-add-button:active {
+.primary-add-button-mobile:active {
     background-color: var(--color-secondary);
 
     transition: all var(--transition-fast);
 }
 
-.primary-add-button-desktop {
+.desktop-header-stlying {
     display: flex;
+    gap: 32px;
+}
+
+.primary-add-button-desktop {
+    display: none;
     justify-content: center;
     align-items: center;
     gap: 16px;
@@ -79,16 +86,24 @@ body:has(dialog:modal[open]) {
 
     font-size: var(--fs-md);
 
+    box-shadow: unset;
+
     transition: all var(--transition-fast);
 }
 
 .primary-add-button-desktop:hover {
     background-color: var(--color-accent);
+
+    box-shadow: var(--shadow-button-hover);
+
     transition: all var(--transition-fast);
 }
 
 .primary-add-button-desktop:active {
     background-color: var(--color-secondary);
+
+    box-shadow: unset;
+
     transition: all var(--transition-fast);
 }
 
@@ -124,7 +139,8 @@ body:has(dialog:modal[open]) {
 .column-header {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: flex-end;
+    gap: 8px;
 
     height: 32px;
 }
@@ -620,12 +636,17 @@ body:has(dialog:modal[open]) {
 
 /* Desktop */
 @media screen and (min-width: 1024px) {
+    .board-styling-container {
+        width: 100%;
+        height: calc(var(--min-viewport-height) - 100px);
+    }
+    
     .board-header {
         flex-direction: row;
         align-items: center;
         gap: 0;
 
-        margin: 80px clamp(16px, 4vw, 64px);
+        margin: 70px clamp(16px, 4vw, 64px);
     }
 
     .board-header h1 {
@@ -635,6 +656,10 @@ body:has(dialog:modal[open]) {
 
     .primary-add-button-mobile {
         display: none;
+    }
+
+    .primary-add-button-desktop {
+        display: flex;
     }
 
     .input-wrapper {
@@ -647,6 +672,10 @@ body:has(dialog:modal[open]) {
         overflow-x: auto;
     }
 
+    .column-header {
+        height: 48px;
+    }
+
     .board-column {
         flex: 1 1 clamp(200px, 22vw, 320px);
 
@@ -655,7 +684,18 @@ body:has(dialog:modal[open]) {
     }
 
     .board-column h2 {
+        font-size: var(--fs-md);
         margin-bottom: 0;
+    }
+
+    .secondary-add-task-button {
+        width: 24px;
+        height: 24px;
+    }
+
+    .secondary-add-task-button img {
+        width: 12px;
+        height: 12px;
     }
 
     .board-column:first-child {
