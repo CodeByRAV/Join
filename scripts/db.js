@@ -27,14 +27,13 @@ let contacts = [];
  * @typedef {Object} Task
  * @property {string} id - Firebase ID of the entry.
  * @property {string} title - Title of the task.
- * @property {string} status - Board status of the task, e.g. "todo" or "inProgress".
+ * @property {string} dueDate - Due date of the task.
  * @property {string|null} description - Description, null when unset.
  * @property {Subtask[]} subtasks - Subtasks, empty array when unset.
  * @property {string[]} assignedTo - Assigned contact IDs, empty array when unset.
  * @property {string|null} priority - Priority, null when unset.
  * @property {string} category - Category, e.g. "userStory".
  * @property {string} status - Board status, e.g. "inProgress".
- * @property {string} dueDate - Due date, e.g. "2029-05-12".
  */
 /** @type {Task[]} */
 let tasks = [];

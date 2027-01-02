@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help</title>
+
+    <link rel="shortcut icon" href="/assets/icons/main-logo.svg" type="image/x-icon">
+
+    <link rel="stylesheet" href="../styles/variables.css" />
+    <link rel="stylesheet" href="../styles/fonts.css" />
+    <link rel="stylesheet" href="../styles/standards.css" />
+    <link rel="stylesheet" href="../styles/shared-layouts.css" />
+    <link rel="stylesheet" href="../styles/legals.css">
+    <link rel="stylesheet" href="../style.css" />
+
+    <script src="../scripts/include.js"></script>
+    <script src="../scripts/db.js"></script>
+    <script src="../script.js"></script>
+    <script src="../scripts/legals.js"></script>
+</head>
+
+<body onload="init()">
+    <div data-include="components/sidebar.html"></div>
+
+    <div class="content-wrapper">
+        <div data-include="components/header.html"></div>
+
+        <main class="main-content legal-content">
+            <h1>Help</h1>
+
+            <p>
+                Welcome to the help page for Join, your guide to using our kanban project management tool.
+                Here you will find an overview of what Join is, how it can be used and how to get started.
+            </p>
+
+            <h2>What is Join?</h2>
+            <p>
+                Join is a kanban-based project management tool. It helps you organise work, keep track of
+                tasks and see at a glance where each task stands. Join was built as a training project at
+                the Developer Akademie.
+            </p>
+            <p>
+                Kanban is a method that visualises work on a board. Tasks move through columns such as
+                "To do", "In progress", "Await feedback" and "Done", which makes the workflow transparent.
+            </p>
+
+            <h2>How to use it</h2>
+            <p>Here is a step-by-step guide to get started with Join:</p>
+
+            <ol>
+                <li>
+                    <strong>Summary:</strong> The summary page shows the number of tasks per status, the
+                    number of urgent tasks and the next upcoming deadline.
+                </li>
+                <li>
+                    <strong>Add Task:</strong> Create a new task with a title, description, due date,
+                    priority and category. You can assign contacts and add subtasks.
+                </li>
+                <li>
+                    <strong>Board:</strong> All tasks are shown in four columns. Search for tasks with the
+                    search field, open a task to see its details, or edit and delete it. You can also move
+                    a task to another column by dragging it.
+                </li>
+                <li>
+                    <strong>Contacts:</strong> Add, edit and delete contacts. Contacts can be assigned to
+                    tasks. Deleting a contact also removes it from all tasks it was assigned to.
+                </li>
+                <li>
+                    <strong>Your profile:</strong> Your own user is listed as a contact. You can change your
+                    details there. Deleting your own user logs you out.
+                </li>
+            </ol>
+
+            <h2>Need more help?</h2>
+            <p>
+                If something does not work as expected, check the browser console for error messages or
+                contact the project team at [E-mail address].
+            </p>
+        </main>
+    </div>
+</body>
+
+</html>
