@@ -8,7 +8,7 @@ const AUTO_SCROLL_EDGE_PX = 80;
  * Distance in pixels the page scrolls per animation frame while the pointer is near an edge.
  * @type {number}
  */
-const AUTO_SCROLL_STEP_PX = 36;
+const AUTO_SCROLL_STEP_PX = 24;
 
 /**
  * Id of the animation frame that runs the auto-scroll loop, or null when the loop is stopped.
