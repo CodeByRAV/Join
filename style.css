@@ -22,6 +22,18 @@
     background-color: var(--color-avatar-coral);
 }
 
+.avatar-bg-grey {
+    background-color: var(--color-text-muted);
+}
+
+.taskcategory-bg-blue {
+    background-color: var(--color-cat-user-story);
+}
+
+.taskcategory-bg-cyan {
+    background-color: var(--color-cat-technical);
+}
+
 .input-field {
     border: unset;
     outline: 1px solid var(--color-border-default);
@@ -53,35 +65,62 @@
     content: attr(data-error);
 
     padding-left: 8px;
+
+    color: var(--color-error);
 }
 
 button:disabled {
     opacity: 0.6;
 }
 
-.contact-list, .description, .content {
+.contact-list,
+.description,
+.content,
+.dialog-content-wrapper,
+.summary-scrollbar,
+.board-styling-container {
     --sb-track-color: #ffffff;
     --sb-thumb-color: #e7e7e7;
     --sb-size: 12px;
 }
 
-.contact-list::-webkit-scrollbar, .description::-webkit-scrollbar, .content::-webkit-scrollbar {
+.contact-list::-webkit-scrollbar,
+.dialog-content-wrapper::-webkit-scrollbar,
+.summary-scrollbar::-webkit-scrollbar,
+.board-styling-container::-webkit-scrollbar,
+.description::-webkit-scrollbar, 
+.content::-webkit-scrollbar {
     width: var(--sb-size);
 }
 
-.contact-list::-webkit-scrollbar-track, .description::-webkit-scrollbar-track, .content::-webkit-scrollbar-track {
+.contact-list::-webkit-scrollbar-track,
+.dialog-content-wrapper::-webkit-scrollbar-track,
+.summary-scrollbar::-webkit-scrollbar-track,
+.board-styling-container::-webkit-scrollbar-track,
+.description::-webkit-scrollbar-track,
+.content::-webkit-scrollbar-track {
     background: var(--sb-track-color);
     border-radius: 3px;
 }
 
-.contact-list::-webkit-scrollbar-thumb, .description::-webkit-scrollbar-thumb, .content::-webkit-scrollbar-thumb {
+.contact-list::-webkit-scrollbar-thumb,
+.dialog-content-wrapper::-webkit-scrollbar-thumb,
+.summary-scrollbar::-webkit-scrollbar-thumb,
+.board-styling-container::-webkit-scrollbar-thumb,
+.description::-webkit-scrollbar-thumb,
+.content::-webkit-scrollbar-thumb {
     background: var(--sb-thumb-color);
     border-radius: 3px;
     border: 4px solid #ffffff;
 }
 
 @supports not selector(::-webkit-scrollbar) {
-    .contact-list, .description, .content {
+    .contact-list,
+    .summary-scrollbar,
+    .dialog-content-wrapper,
+    .board-styling-container,
+    .description,
+    .content {
         scrollbar-color: var(--sb-thumb-color) var(--sb-track-color);
     }
 }
@@ -94,30 +133,56 @@ button:disabled {
   display: none;
 }
 
+.checkbox {
+    display: flex;
+    align-items: center;
+}
+
+.checkbox input {
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    background: url(assets/icons/dropdown-unchecked.svg) center no-repeat;
+}
+
+.checkbox input:hover {
+    background-image: url(assets/icons/dropdown-unchecked-hover.svg);
+}
+
+.checkbox input:checked {
+    background-image: url(assets/icons/dropdown-checked.svg);
+}
+
+.checkbox input:checked:hover {
+    background-image: url(assets/icons/dropdown-checked-hover.svg);
+}
+
 .toast {
     position: fixed;
     left: 50%;
     bottom: 90px;
-   
+
     min-width: 250px;
-  
-    margin-left: -125px; /* Divide value of min-width by 2 */
+
+    margin-left: -125px;
+    /* Divide value of min-width by 2 */
     border-radius: 8px;
     padding: 16px;
-  
+
     background-color: var(--color-primary);
-  
+
     color: #fff;
     text-align: center;
-    
+
     visibility: hidden;
-  
+
     z-index: 10;
 }
 
 .toast.show {
     visibility: visible;
-  
+
     animation:
         fadein 0.5s,
         fadeout 0.5s 2.5s;
@@ -151,6 +216,7 @@ button:disabled {
     0% {
         transform: translateY(100%);
     }
+
     100% {
         transform: translateY(0%);
     }
@@ -160,6 +226,7 @@ button:disabled {
     0% {
         transform: translateY(0%);
     }
+
     100% {
         transform: translateY(100%);
     }
@@ -170,6 +237,7 @@ button:disabled {
         0% {
             transform: translateX(100%);
         }
+
         100% {
             transform: translateX(0%);
         }
@@ -179,6 +247,7 @@ button:disabled {
         0% {
             transform: translateX(0%);
         }
+
         100% {
             transform: translateX(100%);
         }
