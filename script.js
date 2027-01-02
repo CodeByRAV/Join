@@ -90,32 +90,6 @@ function initHeaderEvents() {
 }
 
 /**
- * Toggles visibility of the user dropdown menu.
- * @param {MouseEvent} event - Click event from the user button.
- * @returns {void}
- */
-function toggleUserMenu(event) {
-  event.stopPropagation();
-  const menu = document.getElementById("user-dropdown");
-  if (menu) {
-    menu.classList.toggle("display-none");
-  }
-}
-
-/**
- * Closes the user dropdown menu when clicking outside its wrapper.
- * @param {MouseEvent} event - Document click event.
- * @returns {void}
- */
-function closeMenuOnOutsideClick(event) {
-  const menu = document.getElementById("user-dropdown");
-  const wrapper = document.querySelector(".user-menu-wrapper");
-  if (menu && wrapper && event.target instanceof Node && !wrapper.contains(event.target)) {
-    menu.classList.add("display-none");
-  }
-}
-
-/**
  * Clears session state from localStorage and redirects to the login page.
  * @returns {void}
  */
