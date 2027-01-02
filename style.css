@@ -123,6 +123,7 @@ button:disabled {
 
 .checkbox input {
     appearance: none;
+    flex-shrink: 0;
     width: 18px;
     height: 18px;
     cursor: pointer;
