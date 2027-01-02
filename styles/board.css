@@ -7,6 +7,13 @@ body:has(dialog:modal[open]) {
     flex-direction: column;
 }
 
+.board-styling-container {
+    width: 100%;
+    height: calc(var(--min-viewport-height) - 160px);
+    overflow-y: auto;
+    overflow-x: clip;
+}
+
 /* Board header*/
 .board-header {
     display: flex;

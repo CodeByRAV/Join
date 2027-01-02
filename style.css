@@ -72,7 +72,9 @@ button:disabled {
 }
 
 .contact-list,
-.dialog-content-wrapper, .summary-scrollbar {
+.dialog-content-wrapper,
+.summary-scrollbar,
+.board-styling-container {
     --sb-track-color: #ffffff;
     --sb-thumb-color: #e7e7e7;
     --sb-size: 12px;
@@ -80,23 +82,35 @@ button:disabled {
 
 .contact-list::-webkit-scrollbar,
 .dialog-content-wrapper::-webkit-scrollbar,
-.summary-scrollbar::-webkit-scrollbar {
+.summary-scrollbar::-webkit-scrollbar,
+.board-styling-container::-webkit-scrollbar {
     width: var(--sb-size);
 }
 
 .contact-list::-webkit-scrollbar-track,
 .dialog-content-wrapper::-webkit-scrollbar-track,
-.summary-scrollbar::-webkit-scrollbar-track {
+.summary-scrollbar::-webkit-scrollbar-track,
+.board-styling-container::-webkit-scrollbar-track {
     background: var(--sb-track-color);
     border-radius: 3px;
 }
 
 .contact-list::-webkit-scrollbar-thumb,
 .dialog-content-wrapper::-webkit-scrollbar-thumb,
-.summary-scrollbar::-webkit-scrollbar-thumb {
+.summary-scrollbar::-webkit-scrollbar-thumb,
+.board-styling-container::-webkit-scrollbar-thumb {
     background: var(--sb-thumb-color);
     border-radius: 3px;
     border: 4px solid #ffffff;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+    .contact-list,
+    .summary-scrollbar,
+    .dialog-content-wrapper,
+    .board-styling-container {
+        scrollbar-color: var(--sb-thumb-color) var(--sb-track-color);
+    }
 }
 
 .checkbox {
@@ -122,12 +136,6 @@ button:disabled {
 
 .checkbox input:checked:hover {
     background-image: url(../assets/icons/dropdown-checked-hover.svg);
-}
-
-@supports not selector(::-webkit-scrollbar) {
-    .contact-list, .summary-scrollbar, .dialog-content-wrapper {
-        scrollbar-color: var(--sb-thumb-color) var(--sb-track-color);
-    }
 }
 
 .toast {
