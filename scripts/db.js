@@ -16,16 +16,24 @@ let currentUser = undefined;
 let contacts = [];
 
 /**
+ * A subtask of a task.
+ * @typedef {Object} Subtask
+ * @property {string} name - Text of the subtask.
+ * @property {boolean} isDone - Whether the subtask is completed.
+ */
+
+/**
  * A task as stored in the local array.
  * @typedef {Object} Task
  * @property {string} id - Firebase ID of the entry.
  * @property {string} title - Title of the task.
  * @property {string} dueDate - Due date of the task.
  * @property {string|null} description - Description, null when unset.
- * @property {Object[]} subtasks - Subtasks, empty array when unset.
+ * @property {Subtask[]} subtasks - Subtasks, empty array when unset.
  * @property {string[]} assignedTo - Assigned contact IDs, empty array when unset.
  * @property {string|null} priority - Priority, null when unset.
- * @property {string} status - Status of the task
+ * @property {string} category - Category, e.g. "userStory".
+ * @property {string} status - Board status, e.g. "inProgress".
  */
 /** @type {Task[]} */
 let tasks = [];
